@@ -1,0 +1,23 @@
+{
+ "task": "rest",
+ "subjects_expected": 14,
+ "subjects_evidence": "Release DATA_SOURCE.md: fourteen participants (Subj33 through Subj51), one resting.snirf each; the zip holds 14 distinct resting.snirf files.",
+ "name": "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'",
+ "authors": [
+  "von Lühmann, Alexander",
+  "Li, Xinge",
+  "Gilmore, Natalie",
+  "Boas, David A.",
+  "Yücel, Meryem A.",
+  "Sobeh, Aial"
+ ],
+ "paper_doi": "10.3389/fnins.2020.579353",
+ "license": "CC-BY-4.0",
+ "events_note": "Resting-state recordings without events. Each SNIRF has one empty stim group named '1', kept as in the source; there are no events.tsv files.",
+ "not_converted_note": "The release's R analysis scripts (code/), result tables (Result Tables/*.xlsx), figures (Figures/*.png), README.md / DATA_SOURCE.md and macOS metadata files are not included. The upstream synthetic-HRF recordings (resting_hrf_*.snirf) are not part of this release.",
+ "known_gaps": [
+  "Provenance: the release redistributes resting-state files of the open dataset by von Lühmann et al. (2020, doi:10.3389/fnins.2020.579353, NITRC); its DATA_SOURCE.md states they are redistributed under that dataset's original terms. Please cite the original dataset.",
+  "The release holds 14 recordings (Subj33-Subj51); recordings of Subj39, Subj40, Subj41, Subj43, Subj46 and Subj49 are not yet converted in this copy (remove this line once all 14 are converted).",
+  "Each SNIRF carries 8 unnamed auxiliary channels (aux1-aux8), copied unchanged; their content is not described in the release."
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "cid": "mendeley:8h3693r3rc",
+ "code": "census-2026-11-04c",
+ "target_dir": "/voyager/ceph/groups/sdp190/bpinto/fnirs500-20261103/data/mendeley/8h3693r3rc",
+ "time": "2026-11-04T13:52:13Z",
+ "recordings": [
+  {
+   "format": "snirf",
+   "block": "nirs/data1",
+   "n_samples": 15350,
+   "n_series": 68,
+   "fs": 50.0,
+   "fp": "ea13479fb4304c2e",
+   "duration_s": 307.0,
+   "n_pairs": 34,
+   "n_sources": 8,
+   "n_detectors": 20,
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "data_types": [
+    1
+   ],
+   "conditions": [
+    "1"
+   ],
+   "n_events": 0,
+   "path": "Study_Materials.zip!Study_Materials/data/Subj51/resting.snirf",
+   "size": 11949976
+  },
+  {
+   "format": "snirf",
+   "block": "nirs/data1",
+   "n_samples": 12850,
+   "n_series": 68,
+   "fs": 50.0,
+   "fp": "02c1e5912d5263d6",
+   "duration_s": 257.0,
+   "n_pairs": 34,
+   "n_sources": 8,
+   "n_detectors": 20,
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "data_types": [
+    1
+   ],
+   "conditions": [
+    "1"
+   ],
+   "n_events": 0,
+   "path": "Study_Materials.zip!Study_Materials/data/Subj34/resting.snirf",
+   "size": 10249976
+  },
+  {
+   "format": "snirf",
+   "block": "nirs/data1",
+   "n_samples": 15100,
+   "n_series": 68,
+   "fs": 50.0,
+   "fp": "95f4a58dbf9e1894",
+   "duration_s": 302.0,
+   "n_pairs": 34,
+   "n_sources": 8,
+   "n_detectors": 20,
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "data_types": [
+    1
+   ],
+   "conditions": [
+    "1"
+   ],
+   "n_events": 0,
+   "path": "Study_Materials.zip!Study_Materials/data/Subj33/resting.snirf",
+   "size": 11779976
+  },
+  {
+   "format": "snirf",
+   "block": "nirs/data1",
+   "n_samples": 15150,
+   "n_series": 68,
+   "fs": 50.0,
+   "fp": "cb21c493f08eb43b",
+   "duration_s": 303.0,
+   "n_pairs": 34,
+   "n_sources": 8,
+   "n_detectors": 20,
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "data_types": [
+    1
+   ],
+   "conditions": [
+    "1"
+   ],
+   "n_events": 0,
+   "path": "Study_Materials.zip!Study_Materials/data/Subj44/resting.snirf",
+   "size": 11813976
+  },
+  {
+   "format": "snirf",
+   "block": "nirs/data1",
+   "n_samples": 15300,
+   "n_series": 68,
+   "fs": 50.0,
+   "fp": "bb1db0ad34fe1ace",
+   "duration_s": 306.0,
+   "n_pairs": 34,
+   "n_sources": 8,
+   "n_detectors": 20,
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "data_types": [
+    1
+   ],
+   "conditions": [
+    "1"
+   ],
+   "n_events": 0,
+   "path": "Study_Materials.zip!Study_Materials/data/Subj37/resting.snirf",
+   "size": 11915976
+  },
+  {
+   "format": "snirf",
+   "block": "nirs/data1",
+   "n_samples": 15000,
+   "n_series": 68,
+   "fs": 50.0,
+   "fp": "7d033c67e1859621",
+   "duration_s": 300.0,
+   "n_pairs": 34,
+   "n_sources": 8,
+   "n_detectors": 20,
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "data_types": [
+    1
+   ],
+   "conditions": [
+    "1"
+   ],
+   "n_events": 0,
+   "path": "Study_Materials.zip!Study_Materials/data/Subj38/resting.snirf",
+   "size": 11711976
+  },
+  {
+   "format": "snirf",
+   "block": "nirs/data1",
+   "n_samples": 15400,
+   "n_series": 68,
+   "fs": 50.0,
+   "fp": "f6d92ca2ebc0f459",
+   "duration_s": 308.0,
+   "n_pairs": 34,
+   "n_sources": 8,
+   "n_detectors": 20,
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "data_types": [
+    1
+   ],
+   "conditions": [
+    "1"
+   ],
+   "n_events": 0,
+   "path": "Study_Materials.zip!Study_Materials/data/Subj36/resting.snirf",
+   "size": 11983976
+  },
+  {
+   "format": "snirf",
+   "block": "nirs/data1",
+   "n_samples": 15050,
+   "n_series": 68,
+   "fs": 50.0,
+   "fp": "de6ea32dad1ba78d",
+   "duration_s": 301.0,
+   "n_pairs": 34,
+   "n_sources": 8,
+   "n_detectors": 20,
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "data_types": [
+    1
+   ],
+   "conditions": [
+    "1"
+   ],
+   "n_events": 0,
+   "path": "Study_Materials.zip!Study_Materials/data/Subj47/resting.snirf",
+   "size": 11745976
+  }
+ ],
+ "sidecars": [],
+ "participants": [],
+ "channels_tsv": [],
+ "events_types": {},
+ "errors": [],
+ "exts": {
+  "snirf": 14,
+  "r": 7,
+  "xlsx": 6,
+  "ds_store": 5,
+  "png": 3,
+  "md": 2,
+  "rhistory": 1
+ },
+ "n_files": 1,
+ "bytes": 126251925,
+ "n_entries": 38,
+ "bids_dirs": [],
+ "dup_skipped": 6,
+ "kind_counts": {
+  "readme": 1,
+  "generic": 6,
+  "snirf": 8
+ },
+ "state": "measured",
+ "seconds": 0.7,
+ "_enrich_note": "fields names_sample/readme and per-recording meta (acquisition metadata) left out; not read by the converter"
+}

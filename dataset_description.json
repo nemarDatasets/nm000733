@@ -1,5 +1,5 @@
 {
-  "Name": "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'",
+  "Name": "Event-related fNIRS responses for wavelet detection (Sobeh 2026)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",

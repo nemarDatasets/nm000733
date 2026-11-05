@@ -1,0 +1,395 @@
+{
+ "id": "mendeley_8h3693r3rc",
+ "n_files": 14,
+ "checked": 14,
+ "files": [
+  {
+   "file": "sub-33/nirs/sub-33_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15100,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 216070.41199054391
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-34/nirs/sub-34_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 12850,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 77025.45181174454
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-36/nirs/sub-36_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15400,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 173918.56960879976
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-37/nirs/sub-37_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15300,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 89958.86360678673
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-38/nirs/sub-38_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15000,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 49129.76000505678
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-39/nirs/sub-39_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15100,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 43540.91128868333
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-40/nirs/sub-40_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15400,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 17876.571930491154
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-41/nirs/sub-41_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15350,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 60261.50559340912
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-43/nirs/sub-43_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15350,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 103031.08043795303
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-44/nirs/sub-44_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15150,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 117440.45732616294
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-46/nirs/sub-46_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15350,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 105255.23148115553
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-47/nirs/sub-47_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15050,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 91714.13926137019
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-49/nirs/sub-49_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15350,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 58598.42875464057
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  },
+  {
+   "file": "sub-51/nirs/sub-51_task-rest_nirs.snirf",
+   "warnings": [
+    "The data only contains 2D location information for the optode positions. It is highly recommended that data is used whic"
+   ],
+   "n_ch": 68,
+   "types": {
+    "fnirs_cw_amplitude": 68
+   },
+   "n_fnirs": 68,
+   "sfreq": 50.0,
+   "n_times": 15350,
+   "sidecar_sfreq": 50.0,
+   "sfreq_match": true,
+   "events_tsv": null,
+   "annotations": 0,
+   "events_match": true,
+   "finite_frac": 1.0,
+   "median_abs": {
+    "fnirs_cw_amplitude": 37850.680537870256
+   },
+   "wavelengths": [
+    690.0,
+    830.0
+   ],
+   "problems": []
+  }
+ ],
+ "n_bad": 0,
+ "types_total": {
+  "fnirs_cw_amplitude": 952
+ },
+ "sfreqs": [
+  50.0
+ ],
+ "annotations_total": 0,
+ "verdict": "LOAD_OK",
+ "seconds": 6.4
+}

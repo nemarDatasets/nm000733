@@ -1,4 +1,4 @@
-# Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'
+# Event-related fNIRS responses for wavelet detection (Sobeh 2026)
 
 Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
 
@@ -57,3 +57,9 @@ Code and data to reproduce the analyses in "Phase-restricted wavelet detection o
 - The release holds 14 recordings (Subj33-Subj51); recordings of Subj39, Subj40, Subj41, Subj43, Subj46 and Subj49 are not yet converted in this copy (remove this line once all 14 are converted)..
 - Each SNIRF carries 8 unnamed auxiliary channels (aux1-aux8), copied unchanged; their content is not described in the release..
 
+## Source data, code and quality checks (version 1.0.1)
+
+- sourcedata/mendeley_8h3693r3rc/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
+- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
+- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
+- code/qc/: unit check OK; channel layout CONSISTENT, 0 outlier recordings.

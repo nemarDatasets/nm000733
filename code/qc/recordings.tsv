@@ -1,0 +1,15 @@
+file	subject	n_channels	layout_sig	sci_median	cardiac_frac_median	pct_channels_flat_gt50	pct_channels_nan_gt50	pct_channels_saturated_gt5	log10_median_sd	z_sci_median	z_cardiac_frac_median	z_log10_median_sd
+sub-33/nirs/sub-33_task-rest_nirs.snirf	33	68	685b79e80d45	0.659179	0.136545	0.0	0.0	0.0	3.92026	1.49	-0.34	1.97
+sub-34/nirs/sub-34_task-rest_nirs.snirf	34	68	685b79e80d45	0.237475	0.177932	0.0	0.0	0.0	3.40729	-0.88	0.53	-0.74
+sub-36/nirs/sub-36_task-rest_nirs.snirf	36	68	685b79e80d45	0.408618	0.148787	0.0	0.0	0.0	3.85201	0.09	-0.08	1.61
+sub-37/nirs/sub-37_task-rest_nirs.snirf	37	68	685b79e80d45	0.408223	0.118582	0.0	0.0	0.0	3.44892	0.08	-0.72	-0.52
+sub-38/nirs/sub-38_task-rest_nirs.snirf	38	68	685b79e80d45	0.221672	0.0928895	0.0	0.0	0.0	3.69874	-0.97	-1.25	0.8
+sub-39/nirs/sub-39_task-rest_nirs.snirf	39	68	685b79e80d45	0.428659	0.191565	0.0	0.0	0.0	3.44504	0.2	0.81	-0.54
+sub-40/nirs/sub-40_task-rest_nirs.snirf	40	68	685b79e80d45	0.0393933	0.183001	0.0	0.0	0.0	3.25221	-1.99	0.63	-1.56
+sub-41/nirs/sub-41_task-rest_nirs.snirf	41	68	685b79e80d45	0.494531	0.15671	0.0	0.0	0.0	3.54885	0.57	0.08	0.01
+sub-43/nirs/sub-43_task-rest_nirs.snirf	43	68	685b79e80d45	0.378772	0.217081	0.0	0.0	0.0	3.4792	-0.08	1.35	-0.36
+sub-44/nirs/sub-44_task-rest_nirs.snirf	44	68	685b79e80d45	0.641482	0.113623	0.0	0.0	0.0	3.77707	1.4	-0.82	1.22
+sub-46/nirs/sub-46_task-rest_nirs.snirf	46	68	685b79e80d45	0.361056	0.123212	0.0	0.0	0.0	3.66272	-0.18	-0.62	0.61
+sub-47/nirs/sub-47_task-rest_nirs.snirf	47	68	685b79e80d45	0.470666	0.0929487	0.0	0.0	0.0	3.61828	0.43	-1.25	0.38
+sub-49/nirs/sub-49_task-rest_nirs.snirf	49	68	685b79e80d45	0.254751	0.191428	0.0	0.0	0.0	3.54455	-0.78	0.81	-0.01
+sub-51/nirs/sub-51_task-rest_nirs.snirf	51	68	685b79e80d45	0.0557115	0.166408	0.0	0.0	0.0	3.26699	-1.9	0.29	-1.48
