@@ -1,0 +1,72 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "enriched",
+  "authors": {
+    "von Lühmann, Alexander": {},
+    "Li, Xinge": {},
+    "Gilmore, Natalie": {},
+    "Boas, David A.": {},
+    "Yücel, Meryem A.": {},
+    "Sobeh, Aial": {}
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.17632/8h3693r3rc",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.3389/fnins.2020.579353",
+      "identifier_type": "DOI",
+      "relation_type": "References"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm000733",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm000733",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "nirs"
+  ],
+  "resource_type_specific": "fNIRS Dataset",
+  "sizes": [
+    "156 MB (15 files)"
+  ],
+  "formats": [
+    ".json",
+    ".snirf",
+    ".tsv"
+  ],
+  "description": "Fourteen resting-state functional near-infrared spectroscopy (fNIRS) recordings (Subj33-Subj51) from the open dataset of von Lühmann et al. (2020, doi:10.3389/fnins.2020.579353), as redistributed in a Mendeley Data bundle (doi:10.17632/8h3693r3rc) accompanying a study of phase-restricted wavelet detection of event-related fNIRS responses. Data are continuous-wave raw intensity recordings at 690 and 830 nm, stored in BIDS-NIRS (SNIRF format). The BIDS dataset contains 14 recordings from 14 subjects (about 1.17 hours in total); the 6 files missing from the census inventory were recovered from the archive listing and converted, and all 14 files open with MNE-Python. The recordings contain no event markers. Each file includes 8 auxiliary channels whose content is not documented in the source release. The data are redistributed under the original CC-BY-4.0 terms; please cite the original dataset and paper.",
+  "methods_description": "Continuous-wave fNIRS recorded at two wavelengths (690 and 830 nm) during rest, stored as raw CW intensity in SNIRF with a flat 2-D probe layout. Conversion to BIDS-NIRS copied the SNIRF data without filtering, resampling or rescaling. All 14 source recordings (8 from the census inventory and 6 recovered from the archive listing) were converted. Every output file was verified by re-reading and comparing samples, time vector and channel list with the source, and by loading with MNE-Python.",
+  "keywords": [
+    {
+      "term": "fNIRS"
+    },
+    {
+      "term": "resting state"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+    },
+    {
+      "term": "SNIRF"
+    },
+    {
+      "term": "BIDS-NIRS"
+    }
+  ],
+  "source_hash": "a77bc288a00a167f01f4fa9f8eb47a2e6bc33ac4420044fb93bd935b212662c6"
+}
