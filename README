@@ -1,0 +1,59 @@
+# Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'
+
+Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
+
+## Original description (repository metadata, shortened)
+
+Code and data to reproduce the analyses in "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise." The bundle contains three fully commented R scripts and the fourteen resting-state fNIRS recordings used in the paper. [...]
+
+## Source
+
+- Repository: mendeley (mendeley:8h3693r3rc)
+- Dataset DOI: https://doi.org/10.17632/8h3693r3rc
+- URL: https://data.mendeley.com/datasets/8h3693r3rc
+- Authors (from the source dataset description; the repository account list differs): von Lühmann, Alexander; Li, Xinge; Gilmore, Natalie; Boas, David A.; Yücel, Meryem A.; Sobeh, Aial
+- Publication year: 2026
+- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)
+- Associated paper: doi:10.3389/fnins.2020.579353 [dataset config (reviewed)]
+
+## Contents of this copy
+
+- Recordings converted: 14 of 14 selected (snirf files in the release); subjects: 14; total duration: 1.173 h.
+- fNIRS recording files found by the census, by format: {'snirf': 8, 'added_from_listing': 6}. Only the snirf files were converted.
+- 6 snirf files missing from the census inventory (same name and size as another file but different content) were found in the archive listing and converted.
+- Other files in the release, not converted (file type: count, from the census inventory): {'r': 7, 'xlsx': 6, 'ds_store': 5, 'png': 3, 'rhistory': 1}. They stay available from the source repository.
+- The release's R analysis scripts (code/), result tables (Result Tables/*.xlsx), figures (Figures/*.png), README.md / DATA_SOURCE.md and macOS metadata files are not included. The upstream synthetic-HRF recordings (resting_hrf_*.snirf) are not part of this release.
+- Tasks (BIDS task labels): rest.
+- Wavelengths (census, nm): 690; 830.
+- Signal type (census): raw CW intensity (SNIRF dataType 1).
+- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 952}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.
+
+## Participants
+
+- participants.tsv lists the 14 converted subjects. No per-subject demographic table was found in the release, so only participant_id is given.
+
+## Conversion
+
+- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged). Only /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate reduced to year-month-01 (or set to unknown when the tag held no date), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.
+- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
+- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
+- 14 of 14 converted files open with mne.io.read_raw_snirf (MNE-Python).
+- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
+
+## Optode positions
+
+- The source files store a flat 2-D probe layout (z = 0 or 2-D arrays only). optodes.tsv gives x, y of that layout with z n/a; these are layout coordinates, not anatomical positions.
+- Census position class: (c) 2D layout only.
+
+## Events
+
+- 0 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.
+- The fNIRS files of this release carry no event markers. Resting-state recordings without events. Each SNIRF has one empty stim group named '1', kept as in the source; there are no events.tsv files.
+- Condition labels found by the census: 1.
+
+## Known gaps
+
+- Provenance: the release redistributes resting-state files of the open dataset by von Lühmann et al. (2020, doi:10.3389/fnins.2020.579353, NITRC); its DATA_SOURCE.md states they are redistributed under that dataset's original terms. Please cite the original dataset..
+- The release holds 14 recordings (Subj33-Subj51); recordings of Subj39, Subj40, Subj41, Subj43, Subj46 and Subj49 are not yet converted in this copy (remove this line once all 14 are converted)..
+- Each SNIRF carries 8 unnamed auxiliary channels (aux1-aux8), copied unchanged; their content is not described in the release..
+
