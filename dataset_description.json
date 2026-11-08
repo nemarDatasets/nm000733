@@ -30,5 +30,8 @@
       "URL": "https://data.mendeley.com/datasets/8h3693r3rc"
     }
   ],
-  "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3389/fnins.2020.579353)."
+  "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3389/fnins.2020.579353).",
+  "EthicsApprovals": [
+    "The studies involving human participants were reviewed and approved by Boston University IRB."
+  ]
 }

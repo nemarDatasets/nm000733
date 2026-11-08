@@ -1,3 +1,10 @@
+1.0.3
+  - Paper/report match (Bruno 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit 14c499f6f0d5; MATCH.md: fact by fact, deposit value, paper value, verdict, quote, source/page) and the README section "Paper and verification".
+  - sourcedata/paper/ added: 10.3389_fnins.2020.579353.pdf, 10.3389_fnins.2020.579353.txt, LICENSE.txt (CC-BY).
+  - dataset_description.json: EthicsApprovals added (only fields that were missing).
+  - *_nirs.json: CapManufacturer, Manufacturer, ManufacturersModelName added to 14 sidecar files (descriptive fields stated by the paper); no value from the data changed.
+  - README Known issues: 2 disagreement(s) between the paper and the data recorded; the data were kept.
+
 1.0.2
   - README Known issues: the 14 recordings are the same files as nm000920 (von Lühmann et al. 2020, dataset I; byte-identical SNIRF files, same annex keys); this copy adds the redistributor's analysis scripts (fix1108 lane, Bruno 8 Nov 2026). Nothing removed or renamed; data unchanged.
 

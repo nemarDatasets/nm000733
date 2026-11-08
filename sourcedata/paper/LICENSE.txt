@@ -1,0 +1,9 @@
+Paper: Open Access Multimodal fNIRS Resting State Dataset With and Without Synthetic Hemodynamic Responses
+DOI: https://doi.org/10.3389/fnins.2020.579353
+Journal / year: Frontiers in Neuroscience 2020
+File: 10.3389_fnins.2020.579353.pdf (sha256 e4099a031937ed2a23dd3e49c4f58418be23a81e6ed9b74d0625871658a3c6ff, 846169 bytes), included unchanged.
+PDF downloaded from: https://pmc-oa-opendata.s3.amazonaws.com/PMC7550457.1/PMC7550457.1.pdf (publishedVersion (PMC)).
+PDF licence: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed. Source of the licence statement: NCBI PMC Article Datasets on AWS, metadata s3://pmc-oa-opendata/PMC7550457.1/PMC7550457.1.json field "license_code" = 'CC BY' (is_pmc_openaccess true).
+File: 10.3389_fnins.2020.579353.txt: plain text of the copy at https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 (publishedVersion (PMC)); spans flagged by the privacy screen replaced by "[screened]".
+Text licence: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed. Source of the licence statement: text/nm000733.meta.json (licence_of_this_copy); text record text/nm000733.txt; retrieved 2026-11-08T15:35:19Z.
+Please cite the paper; the licence terms above apply to these files.
