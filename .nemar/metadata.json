@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Event-related fNIRS responses for wavelet detection (Sobeh 2026)",
-  "description": "This dataset provides fourteen resting-state fNIRS recordings (690 and 830 nm continuous-wave intensity, SNIRF) converted to BIDS-NIRS. The recordings were used to evaluate phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. They are redistributed from the open multimodal fNIRS resting-state dataset of von Lühmann et al. (2020), and contain no event markers.",
-  "methods_description": "Continuous-wave fNIRS resting-state recordings at 690 and 830 nm from 14 subjects (about 1.17 h in total), stored as SNIRF with a flat 2-D probe layout and 8 unnamed auxiliary channels. Conversion to BIDS-NIRS copied the signals unchanged, without filtering or resampling, and rewrote only the metadata tags.",
+  "description": "This dataset contains 14 five-minute resting-state continuous-wave fNIRS recordings (690/830 nm, TechEn CW6) from healthy participants, converted to BIDS-NIRS with SNIRF files. The recordings are redistributed from the open multimodal fNIRS resting-state dataset of von Lühmann et al. (2020) and accompany a 2026 analysis bundle on phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The files contain no event markers. The 14 SNIRF recordings are byte-identical to those in NEMAR dataset nm000920; this copy additionally includes the redistributor's analysis scripts, result tables and figures under sourcedata/.",
+  "methods_description": "Resting-state fNIRS was recorded with a TechEn CW6 system at 690 and 830 nm, using 8 sources, long- and short-separation detectors, and 8 auxiliary channels. Participants were healthy adults who viewed a fixation cross for about 5 minutes. SNIRF files were copied unchanged into BIDS-NIRS, with only the metadata tags rewritten for privacy.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -19,6 +19,11 @@
       "term": "fNIRS"
     },
     {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+    },
+    {
       "term": "resting state"
     },
     {
@@ -26,11 +31,6 @@
     },
     {
       "term": "hemodynamic response"
-    },
-    {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
       "term": "SNIRF"
@@ -45,7 +45,7 @@
     {
       "identifier": "10.3389/fnins.2020.579353",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
     },
     {
       "identifier": "https://github.com/nemarDatasets/nm000733",
@@ -64,11 +64,12 @@
     "nirs"
   ],
   "sizes": [
-    "276 MB (16 files)"
+    "277 MB (17 files)"
   ],
   "formats": [
     ".json",
     ".md",
+    ".pdf",
     ".png",
     ".py",
     ".sh",
@@ -77,5 +78,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "1fd332ee669959a099f3278811fa1c7f072ccde5d110016bad086ad20b887e73"
+  "source_hash": "f856e80c17f128d3bb9faf58b2892d94182351346c0de106549d22033acd3add"
 }
