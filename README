@@ -40,6 +40,10 @@ Code and data to reproduce the analyses in "Phase-restricted wavelet detection o
 - 14 of 14 converted files open with mne.io.read_raw_snirf (MNE-Python).
 - Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
 
+## Known issues
+
+- Duplicate recordings: the recordings are the same files as nm000920 (von Lühmann et al. 2020, dataset I): all 14 converted SNIRF files are byte-identical to nm000920's (same annex keys). This copy adds the redistributor's analysis scripts (three R scripts, result tables and figures inside the original release archive under sourcedata/), which nm000920 does not hold.
+
 ## Optode positions
 
 - The source files store a flat 2-D probe layout (z = 0 or 2-D arrays only). optodes.tsv gives x, y of that layout with z n/a; these are layout coordinates, not anatomical positions.

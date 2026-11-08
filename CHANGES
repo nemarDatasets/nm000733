@@ -1,3 +1,6 @@
+1.0.2
+  - README Known issues: the 14 recordings are the same files as nm000920 (von Lühmann et al. 2020, dataset I; byte-identical SNIRF files, same annex keys); this copy adds the redistributor's analysis scripts (fix1108 lane, Bruno 8 Nov 2026). Nothing removed or renamed; data unchanged.
+
 1.0.1
   - sourcedata/ added: the original release files exactly as downloaded (1 files, 126,251,925 bytes; 0 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README).
   - code/ added: converter snapshot 911207ec88, dataset config, census inputs, run.sh, gate/QC scripts, review and gate reports.
