@@ -33,5 +33,9 @@
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3389/fnins.2020.579353).",
   "EthicsApprovals": [
     "The studies involving human participants were reviewed and approved by Boston University IRB."
+  ],
+  "Funding": [
+    "Facebook",
+    "Foundation for the National Institutes of Health"
   ]
 }
