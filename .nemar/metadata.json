@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Event-related fNIRS responses for wavelet detection (Sobeh 2026)",
-  "description": "This dataset contains 14 five-minute resting-state continuous-wave fNIRS recordings (690/830 nm, TechEn CW6) from healthy participants, converted to BIDS-NIRS with SNIRF files. The recordings are redistributed from the open multimodal fNIRS resting-state dataset of von Lühmann et al. (2020) and accompany a 2026 analysis bundle on phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The files contain no event markers. The 14 SNIRF recordings are byte-identical to those in NEMAR dataset nm000920; this copy additionally includes the redistributor's analysis scripts, result tables and figures under sourcedata/.",
-  "methods_description": "Resting-state fNIRS was recorded with a TechEn CW6 system at 690 and 830 nm, using 8 sources, long- and short-separation detectors, and 8 auxiliary channels. Participants were healthy adults who viewed a fixation cross for about 5 minutes. SNIRF files were copied unchanged into BIDS-NIRS, with only the metadata tags rewritten for privacy.",
+  "description": "This dataset is a BIDS-NIRS (SNIRF) conversion of 14 resting-state continuous-wave fNIRS recordings of healthy participants, each about 5 minutes long, acquired at 690 and 830 nm. The recordings were originally released by von Lühmann et al. (2020) and were redistributed in a 2026 bundle that accompanies work on phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The files contain raw CW intensity data, short- and long-separation channels, and auxiliary channels, and have no event markers.",
+  "methods_description": "Resting-state fNIRS was recorded with a TechEn CW6 system at 690 and 830 nm, using 8 sources and long- and short-separation detectors. Participants fixated on a cross for about 5 minutes. The SNIRF files were converted to BIDS-NIRS without filtering, resampling or rescaling, and only the metadata tags were rewritten.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -19,12 +19,10 @@
       "term": "fNIRS"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+      "term": "resting state"
     },
     {
-      "term": "resting state"
+      "term": "SNIRF"
     },
     {
       "term": "wavelet detection"
@@ -33,7 +31,7 @@
       "term": "hemodynamic response"
     },
     {
-      "term": "SNIRF"
+      "term": "short-separation channels"
     }
   ],
   "related_identifiers": [
@@ -78,5 +76,13 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "f856e80c17f128d3bb9faf58b2892d94182351346c0de106549d22033acd3add"
+  "funding_references": [
+    {
+      "funder_name": "Facebook"
+    },
+    {
+      "funder_name": "Foundation for the National Institutes of Health"
+    }
+  ],
+  "source_hash": "2bf5f5a0c7eb7bcb2e87871bbc956c97d52abedeedc9990198ca052c50e901f1"
 }
