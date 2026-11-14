@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Event-related fNIRS responses for wavelet detection (Sobeh 2026)",
-  "description": "This dataset is a BIDS-NIRS (SNIRF) conversion of 14 resting-state continuous-wave fNIRS recordings of healthy participants, each about 5 minutes long, acquired at 690 and 830 nm. The recordings were originally released by von Lühmann et al. (2020) and were redistributed in a 2026 bundle that accompanies work on phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The files contain raw CW intensity data, short- and long-separation channels, and auxiliary channels, and have no event markers.",
-  "methods_description": "Resting-state fNIRS was recorded with a TechEn CW6 system at 690 and 830 nm, using 8 sources and long- and short-separation detectors. Participants fixated on a cross for about 5 minutes. The SNIRF files were converted to BIDS-NIRS without filtering, resampling or rescaling, and only the metadata tags were rewritten.",
+  "title": "Resting-state fNIRS, PPG, blood pressure, respiration and motion reused for wavelet detection (von Lühmann et al. 2020)",
+  "description": "This dataset contains resting-state functional near-infrared spectroscopy (fNIRS) recordings from 14 healthy participants (about 5 minutes each), acquired with a continuous-wave TechEn CW6 system at 690 and 830 nm alongside auxiliary measurements. It is a BIDS-NIRS (SNIRF) conversion of a public release originally described by von Lühmann et al. (2020) and reused for phase-restricted wavelet detection of event-related fNIRS responses under physiological noise.",
+  "methods_description": "Raw continuous-wave fNIRS intensity (690/830 nm, 50 Hz) was recorded with a TechEn CW6 system using 8 sources and long- and short-separation detectors during fixation-cross resting state, together with auxiliary channels. Files were converted to SNIRF/BIDS-NIRS without filtering, resampling, or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -22,16 +22,16 @@
       "term": "resting state"
     },
     {
-      "term": "SNIRF"
+      "term": "Near-Infrared Spectroscopy"
+    },
+    {
+      "term": "short-separation channels"
     },
     {
       "term": "wavelet detection"
     },
     {
-      "term": "hemodynamic response"
-    },
-    {
-      "term": "short-separation channels"
+      "term": "physiological noise"
     }
   ],
   "related_identifiers": [
@@ -56,6 +56,14 @@
       "relation_type": "IsDescribedBy"
     }
   ],
+  "funding_references": [
+    {
+      "funder_name": "Facebook"
+    },
+    {
+      "funder_name": "Foundation for the National Institutes of Health"
+    }
+  ],
   "resource_type_general": "Dataset",
   "resource_type_specific": "fNIRS Dataset",
   "modalities": [
@@ -76,13 +84,5 @@
     ".txt",
     ".zip"
   ],
-  "funding_references": [
-    {
-      "funder_name": "Facebook"
-    },
-    {
-      "funder_name": "Foundation for the National Institutes of Health"
-    }
-  ],
-  "source_hash": "2bf5f5a0c7eb7bcb2e87871bbc956c97d52abedeedc9990198ca052c50e901f1"
+  "source_hash": "603a1a8fdf91f89a4e57acec091eb575ff4d5b51870709034cc7b38fc5bb5c89"
 }
