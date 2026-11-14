@@ -1,4 +1,6 @@
-# Event-related fNIRS responses for wavelet detection (Sobeh 2026)
+# Resting-state fNIRS, PPG, blood pressure, respiration and motion reused for wavelet detection (von Lühmann et al. 2020)
+
+[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3389%2Ffnins.2020.579353-blue)](https://doi.org/10.3389/fnins.2020.579353)
 
 Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
 
