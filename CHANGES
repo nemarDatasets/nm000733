@@ -1,3 +1,6 @@
+1.0.7
+  - Documented the time unit of recordings whose SNIRF files declare it as 'unknown' (read as seconds) in Known issues; signal data were not changed
+
 1.0.6
   - Name changed to "Resting-state fNIRS, PPG, blood pressure, respiration and motion reused for wavelet detection (von Lühmann et al. 2020)" (was "Event-related fNIRS responses for wavelet detection (Sobeh 2026)"); README title updated to match
   - GeneratedBy CodeURL now points to the conversion code kept in this deposit (code/); the previous URL did not resolve

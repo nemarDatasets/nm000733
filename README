@@ -47,6 +47,7 @@ Code and data to reproduce the analyses in "Phase-restricted wavelet detection o
 - Duplicate recordings: the recordings are the same files as nm000920 (von Lühmann et al. 2020, dataset I): all 14 converted SNIRF files are byte-identical to nm000920's (same annex keys). This copy adds the redistributor's analysis scripts (three R scripts, result tables and figures inside the original release archive under sourcedata/), which nm000920 does not hold.
 - Paper/report check, placement.n_detectors: the paper states 12 (doi:10.3389/fnins.2020.579353, Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9); the deposited data show 20 (match note: 12 long-separation detectors plus 2 short-separation detectors (14)). The data were kept as released (raw data are the reference).
 - Paper/report check, placement.n_channels: the paper states 26 (doi:10.3389/fnins.2020.579353, Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9); the deposited data show 34 (match note: 26 long + 2 short-separation channels). The data were kept as released (raw data are the reference).
+- Time unit: the SNIRF files of all 14 recordings declare the time unit 'unknown'. Read as seconds, their time axes give a sampling rate of 50 Hz; no evidence supports milliseconds, and the time axes can be read as seconds. Signal data were not changed.
 
 ## Optode positions
 
