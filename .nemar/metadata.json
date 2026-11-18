@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Resting-state fNIRS, PPG, blood pressure, respiration and motion reused for wavelet detection (von Lühmann et al. 2020)",
-  "description": "This dataset contains fourteen five-minute resting-state fNIRS recordings acquired with a TechEn CW6 system (690/830 nm, 50 Hz), converted to BIDS-NIRS (SNIRF). The recordings were originally released with auxiliary measurements including PPG, blood pressure, respiration and motion. This copy was reused for phase-restricted wavelet detection of event-related fNIRS responses under physiological noise.",
-  "methods_description": "Fourteen healthy participants underwent a 5-minute resting-state fNIRS recording with a fixation cross, using a TechEn CW6 continuous-wave system at 690 and 830 nm and a 50 Hz sampling rate. The array had 8 sources and long- and short-separation detectors. Files were converted to SNIRF/BIDS-NIRS without filtering or resampling.",
+  "description": "Fourteen five-minute resting-state functional near-infrared spectroscopy (fNIRS) recordings acquired with a TechEn CW6 system at 690 and 830 nm and 50 Hz, with auxiliary channels. The data are converted to BIDS-NIRS (SNIRF) from the open release of von Lühmann et al. (2020). They are redistributed with analysis scripts for phase-restricted wavelet detection of event-related fNIRS responses under physiological noise.",
+  "methods_description": "Resting-state recordings from 14 healthy participants (fixation cross, about 5 min each) were acquired with a TechEn CW6 continuous-wave fNIRS system at 690/830 nm and 50 Hz. The array had 8 sources and 12 long plus 2 short-separation detectors. Eight auxiliary channels were recorded. The SNIRF files were converted to BIDS without filtering or resampling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -22,13 +22,15 @@
       "term": "resting state"
     },
     {
-      "term": "physiological noise"
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
       "term": "wavelet detection"
     },
     {
-      "term": "hemodynamic response"
+      "term": "physiological noise"
     },
     {
       "term": "SNIRF"
@@ -84,5 +86,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "4072de0ab42d5c4ca6ce43be6cd06b8aac8e9a270343b99140a9d8c8002754db"
+  "source_hash": "5ee45936742c99ba939609423d22e03f78880d544fae9170e87cbaceadc01ad5"
 }
