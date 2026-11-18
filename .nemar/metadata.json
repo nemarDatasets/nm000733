@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Resting-state fNIRS, PPG, blood pressure, respiration and motion reused for wavelet detection (von Lühmann et al. 2020)",
-  "description": "This dataset contains resting-state functional near-infrared spectroscopy (fNIRS) recordings from 14 healthy participants (about 5 minutes each), acquired with a continuous-wave TechEn CW6 system at 690 and 830 nm alongside auxiliary measurements. It is a BIDS-NIRS (SNIRF) conversion of a public release originally described by von Lühmann et al. (2020) and reused for phase-restricted wavelet detection of event-related fNIRS responses under physiological noise.",
-  "methods_description": "Raw continuous-wave fNIRS intensity (690/830 nm, 50 Hz) was recorded with a TechEn CW6 system using 8 sources and long- and short-separation detectors during fixation-cross resting state, together with auxiliary channels. Files were converted to SNIRF/BIDS-NIRS without filtering, resampling, or rescaling.",
+  "description": "This dataset contains fourteen five-minute resting-state fNIRS recordings acquired with a TechEn CW6 system (690/830 nm, 50 Hz), converted to BIDS-NIRS (SNIRF). The recordings were originally released with auxiliary measurements including PPG, blood pressure, respiration and motion. This copy was reused for phase-restricted wavelet detection of event-related fNIRS responses under physiological noise.",
+  "methods_description": "Fourteen healthy participants underwent a 5-minute resting-state fNIRS recording with a fixation cross, using a TechEn CW6 continuous-wave system at 690 and 830 nm and a 50 Hz sampling rate. The array had 8 sources and long- and short-separation detectors. Files were converted to SNIRF/BIDS-NIRS without filtering or resampling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -22,16 +22,16 @@
       "term": "resting state"
     },
     {
-      "term": "Near-Infrared Spectroscopy"
-    },
-    {
-      "term": "short-separation channels"
+      "term": "physiological noise"
     },
     {
       "term": "wavelet detection"
     },
     {
-      "term": "physiological noise"
+      "term": "hemodynamic response"
+    },
+    {
+      "term": "SNIRF"
     }
   ],
   "related_identifiers": [
@@ -84,5 +84,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "603a1a8fdf91f89a4e57acec091eb575ff4d5b51870709034cc7b38fc5bb5c89"
+  "source_hash": "4072de0ab42d5c4ca6ce43be6cd06b8aac8e9a270343b99140a9d8c8002754db"
 }
