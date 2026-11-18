@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Resting-state fNIRS, PPG, blood pressure, respiration and motion reused for wavelet detection (von Lühmann et al. 2020)",
-  "description": "Fourteen five-minute resting-state functional near-infrared spectroscopy (fNIRS) recordings acquired with a TechEn CW6 system at 690 and 830 nm and 50 Hz, with auxiliary channels. The data are converted to BIDS-NIRS (SNIRF) from the open release of von Lühmann et al. (2020). They are redistributed with analysis scripts for phase-restricted wavelet detection of event-related fNIRS responses under physiological noise.",
-  "methods_description": "Resting-state recordings from 14 healthy participants (fixation cross, about 5 min each) were acquired with a TechEn CW6 continuous-wave fNIRS system at 690/830 nm and 50 Hz. The array had 8 sources and 12 long plus 2 short-separation detectors. Eight auxiliary channels were recorded. The SNIRF files were converted to BIDS without filtering or resampling.",
+  "description": "Fourteen five-minute resting-state continuous-wave fNIRS recordings (690/830 nm, 50 Hz) from healthy participants, acquired with a TechEn CW6 system together with auxiliary channels. The recordings are converted to BIDS-NIRS (SNIRF) from the open dataset of von Lühmann et al. (2020), which was redistributed in a bundle used to test phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The recordings contain no event markers.",
+  "methods_description": "Resting-state fNIRS was acquired with a TechEn CW6 system at 690 and 830 nm and a 50 Hz sampling rate. The optode array had 8 sources and long- and short-separation detectors. Eight auxiliary channels were recorded. Participants viewed a fixation cross for about 5 minutes each. Files were converted to SNIRF/BIDS without filtering or resampling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -86,5 +86,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "5ee45936742c99ba939609423d22e03f78880d544fae9170e87cbaceadc01ad5"
+  "source_hash": "1fa907b1d79dd8727db6ad03995db79751be6e59b62eff20d5143e0129256088"
 }
