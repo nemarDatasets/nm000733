@@ -1,5 +1,5 @@
 {
-  "Name": "Resting-state fNIRS, PPG, blood pressure, respiration and motion reused for wavelet detection (von Lühmann et al. 2020)",
+  "Name": "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
