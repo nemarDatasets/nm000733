@@ -1,3 +1,15 @@
+1.0.14 2026-11-29
+  - sourcedata/mendeley_8h3693r3rc/Study_Materials.zip: rewritten; 6 spreadsheet entries replaced by .tsv text (xlsx) or removed (numbers/xls). Other entries unchanged.
+  - Version in dataset_description.json set to 1.0.14 (was 1.0.13).
+
+1.0.13 2026-11-29
+  - SNIRF metadata scrubbed in 14 BIDS recording(s): MeasurementDate set to 1 January of the recording year (28 tag(s) over tree and archives). Signal data unchanged.
+  - sourcedata/mendeley_8h3693r3rc/Study_Materials.zip: rewritten; 14 SNIRF file(s) with MeasurementDate set to 1 January; 64 entr(y/ies) removed (editor debris, images or documents, e.g. __MACOSX/._Study_Materials, __MACOSX/Study_Materials/._Result Tables, Study_Materials/.DS_Store). Other entries unchanged.
+  - Removed (images, documents or editor debris flagged by the identifier screen; none is a recording): code/qc/ (3: channels_distribution.png, channels_quality.png, channels_sd_heatmap.png); sourcedata/paper/ (1: 10.3389_fnins.2020.579353.pdf).
+  - The QC plots in code/qc/ can be regenerated with the conversion code; the QC summary in the README is unchanged.
+  - The paper PDF copy was removed; the paper stays cited by DOI in ReferencesAndLinks.
+  - Version in dataset_description.json set to 1.0.13 (was 1.0.12).
+
 1.0.12
   - Removed the remaining notes that described this dataset as unpublished (sourcedata/README, code/ notes); the licence of the source permits redistribution
 
