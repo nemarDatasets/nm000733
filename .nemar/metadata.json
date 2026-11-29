@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'",
-  "description": "Fourteen resting-state functional near-infrared spectroscopy (fNIRS) recordings of healthy participants, about 5 minutes each, acquired with a continuous-wave TechEn CW6 system at 690 and 830 nm and 50 Hz. The recordings come from the von Lühmann et al. (2020) open-access resting-state dataset. They are redistributed in BIDS-NIRS (SNIRF) format alongside a study on phase-restricted wavelet detection of event-related fNIRS responses under physiological noise.",
-  "methods_description": "Continuous-wave fNIRS (TechEn CW6, 690/830 nm, 50 Hz) was recorded during 5-minute resting state with a fixation cross. The montage had 8 sources and long- and short-separation detectors, plus auxiliary channels. Files were converted to BIDS-NIRS without filtering, resampling or rescaling.",
+  "description": "Fourteen five-minute resting-state fNIRS recordings from healthy participants, acquired with a TechEn CW6 system at 690 and 830 nm and 50 Hz, with short-separation channels and auxiliary measurements. The data were originally released by von Lühmann et al. (2020) and are redistributed in BIDS-NIRS (SNIRF) format with the analysis bundle for phase-restricted wavelet detection of event-related fNIRS responses. The recordings contain no event markers and are suited to noise characterization and to benchmarking hemodynamic response detection methods.",
+  "methods_description": "Continuous-wave fNIRS recorded with a TechEn CW6 system (8 sources, 12 long and 2 short-separation detectors, 690/830 nm, 50 Hz) while 14 healthy participants rested for about 5 minutes while viewing a fixation cross. Raw CW intensity SNIRF files were converted to BIDS-NIRS without filtering, resampling or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -34,6 +34,9 @@
     },
     {
       "term": "short-separation channels"
+    },
+    {
+      "term": "SNIRF"
     }
   ],
   "related_identifiers": [
@@ -72,7 +75,7 @@
     "nirs"
   ],
   "sizes": [
-    "277 MB (17 files)"
+    "545 MB (32 files)"
   ],
   "formats": [
     ".json",
