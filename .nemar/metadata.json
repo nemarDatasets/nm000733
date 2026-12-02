@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise",
-  "description": "This dataset contains fourteen resting-state continuous-wave fNIRS recordings (TechEn CW6, 690 and 830 nm, 50 Hz) converted to BIDS-NIRS/SNIRF. The recordings support the evaluation of phase-restricted wavelet detection of event-related fNIRS responses, with calibrated and latency-robust detection under physiological noise. The recordings come from an open multimodal fNIRS resting-state dataset and are signal-identical to the source release. They contain no event markers.",
-  "methods_description": "Resting-state continuous-wave fNIRS was recorded with a TechEn CW6 system at 690 and 830 nm and a 50 Hz sampling rate, with long- and short-separation channels and 8 auxiliary channels. The raw CW intensity SNIRF files were converted to BIDS-NIRS without filtering, resampling or rescaling.",
+  "description": "This dataset provides fourteen resting-state continuous-wave fNIRS recordings (690 and 830 nm, 50 Hz, TechEn CW6) in BIDS-NIRS/SNIRF format. The recordings support analyses of phase-restricted wavelet detection of event-related fNIRS responses, with a focus on calibrated and latency-robust detection under physiological noise. The data are a BIDS conversion of a Mendeley Data release that redistributes resting-state files from an earlier open multimodal fNIRS dataset.",
+  "methods_description": "Resting-state continuous-wave fNIRS was recorded from 14 participants with a TechEn CW6 system at two wavelengths (690 and 830 nm), sampled at 50 Hz, with long and short-separation channels and auxiliary channels. Raw CW intensity SNIRF files were converted to BIDS without filtering, resampling or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -22,7 +22,7 @@
       "term": "resting state"
     },
     {
-      "term": "wavelet detection"
+      "term": "wavelet analysis"
     },
     {
       "term": "hemodynamic response"
@@ -31,12 +31,7 @@
       "term": "physiological noise"
     },
     {
-      "term": "short-separation channels"
-    },
-    {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+      "term": "SNIRF"
     }
   ],
   "related_identifiers": [
@@ -88,5 +83,5 @@
     ".yml",
     ".zip"
   ],
-  "source_hash": "a137411ae9511945899a6765d1a092111878fb46d06ae0502e33ce28ec62263e"
+  "source_hash": "d947109ec6a4ccf085dae062d046a844920278b18d048ca51321fd3e497f669b"
 }
