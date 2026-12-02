@@ -27,7 +27,7 @@ von Lühmann, Alexander, Li, Xinge, Gilmore, Natalie, Boas, David A., Yücel, Me
 ## Licence and ethics status (2026-12-01)
 
 - Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
-- Ethics approvals recorded in dataset_description.json: The studies involving human participants were reviewed and approved by Boston University IRB..
+- Ethics approvals recorded in dataset_description.json: The studies involving human participants were reviewed and approved by Boston University IRB.
 
 
 ## At a glance
@@ -77,9 +77,8 @@ von Lühmann, Alexander, Li, Xinge, Gilmore, Natalie, Boas, David A., Yücel, Me
 
 ## Known gaps
 
-- Provenance: the release redistributes resting-state files of the open dataset by von Lühmann et al. (2020, doi:10.3389/fnins.2020.579353, NITRC); its DATA_SOURCE.md states they are redistributed under that dataset's original terms. Please cite the original dataset..
-- The release holds 14 recordings (Subj33-Subj51); recordings of Subj39, Subj40, Subj41, Subj43, Subj46 and Subj49 are not yet converted in this copy (remove this line once all 14 are converted)..
-- Each SNIRF carries 8 unnamed auxiliary channels (aux1-aux8), copied unchanged; their content is not described in the release..
+- Provenance: the release redistributes resting-state files of the open dataset by von Lühmann et al. (2020, doi:10.3389/fnins.2020.579353, NITRC); its DATA_SOURCE.md states they are redistributed under that dataset's original terms. Please cite the original dataset.
+- Each SNIRF carries 8 unnamed auxiliary channels (aux1-aux8), copied unchanged; their content is not described in the release.
 
 ## Source data, code and quality checks (version 1.0.1)
 

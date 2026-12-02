@@ -1,3 +1,7 @@
+1.0.17 2026-12-02
+  - README: removed stale Known gaps placeholder line stating that 6 of the 14 recordings were not yet converted (all 14 subjects, Subj33-Subj51, are present and converted).
+  - Version in dataset_description.json set to 1.0.17 (was 1.0.16). No data file changed.
+
 1.0.16 2026-12-02
   - Enrichment: Name "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'" -> author title.
   - Enrichment: SourceDatasets DOI bare.
