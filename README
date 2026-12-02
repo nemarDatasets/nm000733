@@ -1,4 +1,4 @@
-# Resting-state fNIRS, PPG, blood pressure, respiration and motion reused for wavelet detection (von Lühmann et al. 2020)
+# Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise
 
 [![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3389%2Ffnins.2020.579353-blue)](https://doi.org/10.3389/fnins.2020.579353)
 
@@ -7,6 +7,11 @@ NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SN
 ## Original description (repository metadata, shortened)
 
 Code and data to reproduce the analyses in "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise." The bundle contains three fully commented R scripts and the fourteen resting-state fNIRS recordings used in the paper. [...]
+
+
+## Citation and contact
+
+von Lühmann, Alexander, Li, Xinge, Gilmore, Natalie, Boas, David A., Yücel, Meryem A., Sobeh, Aial. "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise". https://data.mendeley.com/datasets/8h3693r3rc. This deposit is a signal-identical BIDS conversion of that release.
 
 ## Source
 
@@ -17,6 +22,17 @@ Code and data to reproduce the analyses in "Phase-restricted wavelet detection o
 - Publication year: 2026
 - Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)
 - Associated paper: doi:10.3389/fnins.2020.579353 [dataset config (reviewed)]
+
+
+## Licence and ethics status (2026-12-01)
+
+- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Ethics approvals recorded in dataset_description.json: The studies involving human participants were reviewed and approved by Boston University IRB..
+
+
+## At a glance
+
+- 14 participant(s); 14 SNIRF recording(s); task(s): rest; device (sidecar): TechEn CW6; sampling 50.0 Hz (conversion is signal-identical; details in Conversion below).
 
 ## Contents of this copy
 

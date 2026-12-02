@@ -1,5 +1,5 @@
 {
-  "Name": "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'",
+  "Name": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
@@ -26,7 +26,7 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "doi:10.17632/8h3693r3rc",
+      "DOI": "10.17632/8h3693r3rc",
       "URL": "https://data.mendeley.com/datasets/8h3693r3rc"
     }
   ],
@@ -38,5 +38,5 @@
     "Facebook",
     "Foundation for the National Institutes of Health"
   ],
-  "Version": "1.0.15"
+  "Version": "1.0.16"
 }
