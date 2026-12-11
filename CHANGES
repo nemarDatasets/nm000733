@@ -1,6 +1,11 @@
+1.0.19 2026-12-11
+  - Update all NITRC download references across dataset_description.json, README, sourcedata/README, sourcedata/LICENCE-source.txt, and LICENSE to point to the upstream luhmann20synhrf project file list (https://www.nitrc.org/frs/?group_id=1453) and identify Dataset I / resting_state_1 (https://www.nitrc.org/frs/shownotes.php?release_id=4336).
+  - Record the generic BSD License declared on the NITRC luhmann20synhrf project record (without specifying a clause-numbered BSD variant) and retain NITRC's verbatim BSD License notice covering the 14 resting-state fNIRS recordings separately from the Mendeley Data v2 (10.17632/8h3693r3rc.2) citation and its CC-BY-4.0 licence. No data file changed.
+  - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise".
+
 1.0.18 2026-12-11
   - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise" (verified upstream title retained); pin Mendeley Data source to Version "2" (DOI 10.17632/8h3693r3rc.2, URL https://data.mendeley.com/datasets/8h3693r3rc/2) in SourceDatasets.
-  - Add the original NITRC repository citation (https://www.nitrc.org/projects/luhmann20synhrf/, https://www.nitrc.org/frs/?group_id=1071; von Lühmann et al., 2020, doi:10.3389/fnins.2020.579353) and BSD 2-Clause ("BSD License") open-access recording terms referenced by Study_Materials/DATA_SOURCE.md to ReferencesAndLinks, HowToAcknowledge, README, sourcedata/README, and LICENSE, distinguishing them from the Mendeley v2 package's CC-BY-4.0 licence and retaining the full BSD 2-Clause notice.
+  - Add the original NITRC repository citation (https://www.nitrc.org/projects/luhmann20synhrf/, https://www.nitrc.org/frs/?group_id=1453 (Dataset I / resting_state_1 https://www.nitrc.org/frs/shownotes.php?release_id=4336); von Lühmann et al., 2020, doi:10.3389/fnins.2020.579353) and generic NITRC "BSD License" open-access recording terms referenced by Study_Materials/DATA_SOURCE.md to ReferencesAndLinks, HowToAcknowledge, README, sourcedata/README, and LICENSE, distinguishing them from the Mendeley v2 package's CC-BY-4.0 licence and retaining the full NITRC BSD License notice.
   - Add 4-file derivatives/neuralreport/ quality-control summary tracked in regular Git via .gitattributes (preserving all 15 git-annex keys 1:1 with archive storage) and clean README boilerplate/internal cross-links.
 
 1.0.17 2026-12-02

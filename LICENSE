@@ -1,37 +1,26 @@
-License: CC-BY-4.0 (with retained BSD 2-Clause notice for the original NITRC resting-state fNIRS recordings)
+License: CC-BY-4.0 (Mendeley Data v2 package and BIDS conversion; original 14 NITRC Dataset I / resting_state_1 fNIRS recordings retained under NITRC's BSD License)
 
-This BIDS conversion is derived from Mendeley Data v2 (https://doi.org/10.17632/8h3693r3rc.2, Version 2, creator Aial Sobeh, distributed under CC-BY-4.0). As stated in Mendeley Data v2 and its Study_Materials/DATA_SOURCE.md, the 14 reused empirical resting-state fNIRS recordings originate from Dataset I (resting_state_1) of von Lühmann, Li, Gilmore, Boas, and Yücel (2020) on NITRC (https://www.nitrc.org/projects/luhmann20synhrf/, https://www.nitrc.org/frs/?group_id=1071; paper https://doi.org/10.3389/fnins.2020.579353) and remain governed by their original permissive BSD 2-Clause ("BSD License") open-access terms, which permit redistribution in source and binary forms with or without modification provided the notice below is retained.
+1. Mendeley Data v2 package and BIDS-NIRS conversion (CC-BY-4.0):
+   This BIDS-NIRS dataset is converted from Mendeley Data Version 2 (Sobeh, Aial, 2026, "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise", https://doi.org/10.17632/8h3693r3rc.2, https://data.mendeley.com/datasets/8h3693r3rc/2), which is licensed under Creative Commons Attribution 4.0 International (CC-BY-4.0; full legal text below).
+
+2. Original 14 empirical resting-state fNIRS recordings (NITRC generic BSD License):
+   As stated in Mendeley Data v2 (Study_Materials/DATA_SOURCE.md), the 14 reused empirical resting-state fNIRS recordings originate from Dataset I (resting_state_1; release notes https://www.nitrc.org/frs/shownotes.php?release_id=4336) of von Lühmann, Alexander; Li, Xinge; Gilmore, Natalie; Boas, David A.; and Yücel, Meryem A. (2020), "Open access multimodal fNIRS resting state dataset with and without synthetic hemodynamic responses", hosted on NITRC project luhmann20synhrf (https://www.nitrc.org/projects/luhmann20synhrf/, project file list https://www.nitrc.org/frs/?group_id=1453; primary data paper https://doi.org/10.3389/fnins.2020.579353). Those 14 recordings remain governed by the generic BSD License declared on the NITRC project record, retained verbatim below (no specific BSD clause variant is asserted because the upstream NITRC release lists the generic NITRC BSD License notice).
 
 ------------------------------------------------------------------------
-Retained Original Recording Notice — BSD 2-Clause License
-Upstream source project: https://www.nitrc.org/projects/luhmann20synhrf/
-Copyright (c) 2020, Alexander von Lühmann, Xinge Li, Natalie Gilmore, David A. Boas, Meryem A. Yücel
-("BSD License" declared on the NITRC project record; von Lühmann et al., 2020)
+Retained Original Recording License Notice (NITRC project luhmann20synhrf)
+Dataset: Open access multimodal fNIRS resting state dataset with and without synthetic hemodynamic responses — Dataset I (resting_state_1)
+Authors: Alexander von Lühmann, Xinge Li, Natalie Gilmore, David A. Boas, Meryem A. Yücel (2020)
+Project URL: https://www.nitrc.org/projects/luhmann20synhrf/
+File List URL: https://www.nitrc.org/frs/?group_id=1453
+Dataset I (resting_state_1) Release URL: https://www.nitrc.org/frs/shownotes.php?release_id=4336
+Declared NITRC License: BSD License (License > BSD/MIT-Style Open Source License > BSD License; NeuroLex: birnlex_2350)
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
+BSD or BSD-style license: http://www.opensource.org/licenses/bsd-license.php
 
-1. Redistributions of source code must retain the above copyright notice, this
-   list of conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright notice,
-   this list of conditions and the following disclaimer in the documentation
-   and/or other materials provided with the distribution.
-
-THIS SOFTWARE AND DATA ARE PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
-THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
-LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE OR DATA, EVEN IF ADVISED OF
-THE POSSIBILITY OF SUCH DAMAGE.
+The BSD license is fairly permissive, placing few restrictions on the developer or user. As a developer, you may distribute source or binaries (with or without source code). As a tool user, you may modify and redistribute this tool or resource. If source code is distributed, a user may browse the source code to understand the tool's workings, modify the tool to better suit local needs, and share a modified version. If source code is not distributed, a user may still redistribute the tool as part of another package.
 ------------------------------------------------------------------------
 
-The full text of CC-BY-4.0 follows.
+The full text of CC-BY-4.0 (covering the Mendeley Data v2 bundle and this BIDS conversion) follows.
 
 Creative Commons Attribution 4.0 International
 
