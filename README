@@ -57,7 +57,7 @@ Redistributed study-materials bundle (separate citation and licence): Sobeh, Aia
 ## Conversion
 
 - SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged). Only /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate reduced to year-month-01 at conversion and later set to 1 January of the recording year (see CHANGES; set to unknown when the tag held no date), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.
-- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The mapping from source codes to BIDS labels is included as sourcedata/subject_map.tsv (columns source_code and bids_label; the source codes are the folder or file codes of the public release).
+- Subject labels: the 14 plain numeric participant codes of Dataset I (33, 34, 36, 37, 38, 39, 40, 41, 43, 44, 46, 47, 49, and 51) are preserved 1:1 as sub-33..sub-51; the redundant identity table sourcedata/subject_map.tsv is omitted from the release tree.
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
 - 14 of 14 converted files open with mne.io.read_raw_snirf (MNE-Python).
 

@@ -1,3 +1,7 @@
+1.0.20 2026-12-11
+  - Omit the redundant identity table sourcedata/subject_map.tsv (the 14 plain numeric Dataset I participant codes 33..51 already match sub-33..sub-51 1:1), update README accordingly, and remove an internal cross-reference from historical CHANGES notes. All 15 git-annex objects (14 SNIRF recordings and Study_Materials.zip, which passed committed identifier screening with 0 findings) remain 1:1 with archive storage.
+  - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise".
+
 1.0.19 2026-12-11
   - Update all NITRC download references across dataset_description.json, README, sourcedata/README, sourcedata/LICENCE-source.txt, and LICENSE to point to the upstream luhmann20synhrf project file list (https://www.nitrc.org/frs/?group_id=1453) and identify Dataset I / resting_state_1 (https://www.nitrc.org/frs/shownotes.php?release_id=4336).
   - Record the generic BSD License declared on the NITRC luhmann20synhrf project record (without specifying a clause-numbered BSD variant) and retain NITRC's verbatim BSD License notice covering the 14 resting-state fNIRS recordings separately from the Mendeley Data v2 (10.17632/8h3693r3rc.2) citation and its CC-BY-4.0 licence. No data file changed.
@@ -80,7 +84,7 @@
   - README Known issues: 2 disagreement(s) between the paper and the data recorded; the data were kept.
 
 1.0.2
-  - README Known issues: the 14 recordings are the same files as nm000920 (von Lühmann et al. 2020, dataset I; byte-identical SNIRF files, same annex keys); this copy adds the redistributor's analysis scripts (fix1108 lane, Bruno 8 Nov 2026). Nothing removed or renamed; data unchanged.
+  - README Known issues: the 14 recordings are the same files as Dataset I (resting_state_1) of von Lühmann et al. (2020; https://www.nitrc.org/frs/shownotes.php?release_id=4336; byte-identical SNIRF files); this copy was converted from the Mendeley Data redistribution bundling the redistributor's analysis scripts. Nothing removed or renamed; data unchanged.
 
 1.0.1
   - sourcedata/ added: the original release files exactly as downloaded (1 files, 126,251,925 bytes; 0 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README).
