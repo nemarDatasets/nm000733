@@ -12,8 +12,10 @@
     "Sobeh, Aial"
   ],
   "ReferencesAndLinks": [
-    "https://doi.org/10.17632/8h3693r3rc",
-    "https://data.mendeley.com/datasets/8h3693r3rc",
+    "https://doi.org/10.17632/8h3693r3rc.2",
+    "https://data.mendeley.com/datasets/8h3693r3rc/2",
+    "https://www.nitrc.org/projects/luhmann20synhrf/",
+    "https://www.nitrc.org/frs/?group_id=1071",
     "https://doi.org/10.3389/fnins.2020.579353"
   ],
   "GeneratedBy": [
@@ -26,11 +28,12 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "10.17632/8h3693r3rc",
-      "URL": "https://data.mendeley.com/datasets/8h3693r3rc"
+      "DOI": "10.17632/8h3693r3rc.2",
+      "URL": "https://data.mendeley.com/datasets/8h3693r3rc/2",
+      "Version": "2"
     }
   ],
-  "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3389/fnins.2020.579353).",
+  "HowToAcknowledge": "Please cite the original open-access resting-state fNIRS dataset on NITRC (von Lühmann, Li, Gilmore, Boas, & Yücel, 2020, https://www.nitrc.org/projects/luhmann20synhrf/, BSD-2-Clause; paper doi:10.3389/fnins.2020.579353) and the Mendeley Data v2 wavelet-detection package (Sobeh, 2026, doi:10.17632/8h3693r3rc.2, CC-BY-4.0).",
   "EthicsApprovals": [
     "The studies involving human participants were reviewed and approved by Boston University IRB."
   ],
@@ -38,5 +41,5 @@
     "Facebook",
     "Foundation for the National Institutes of Health"
   ],
-  "Version": "1.0.17"
+  "Version": "1.0.18"
 }

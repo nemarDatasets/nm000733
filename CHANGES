@@ -1,3 +1,8 @@
+1.0.18 2026-12-11
+  - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise" (verified upstream title retained); pin Mendeley Data source to Version "2" (DOI 10.17632/8h3693r3rc.2, URL https://data.mendeley.com/datasets/8h3693r3rc/2) in SourceDatasets.
+  - Add the original NITRC repository citation (https://www.nitrc.org/projects/luhmann20synhrf/, https://www.nitrc.org/frs/?group_id=1071; von Lühmann et al., 2020, doi:10.3389/fnins.2020.579353) and BSD 2-Clause ("BSD License") open-access recording terms referenced by Study_Materials/DATA_SOURCE.md to ReferencesAndLinks, HowToAcknowledge, README, sourcedata/README, and LICENSE, distinguishing them from the Mendeley v2 package's CC-BY-4.0 licence and retaining the full BSD 2-Clause notice.
+  - Add 4-file derivatives/neuralreport/ quality-control summary tracked in regular Git via .gitattributes (preserving all 15 git-annex keys 1:1 with archive storage) and clean README boilerplate/internal cross-links.
+
 1.0.17 2026-12-02
   - README: removed stale Known gaps placeholder line stating that 6 of the 14 recordings were not yet converted (all 14 subjects, Subj33-Subj51, are present and converted).
   - Version in dataset_description.json set to 1.0.17 (was 1.0.16). No data file changed.

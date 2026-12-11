@@ -1,4 +1,2 @@
-Licence of the original release (mendeley:8h3693r3rc) as stated by the source: CC-BY-4.0
-Licence URL: https://creativecommons.org/licenses/by/4.0/legalcode
-Licence statement source: DataCite rightsList
-Redistribution (census reading of the licence): open
+Mendeley Data v2 package (https://doi.org/10.17632/8h3693r3rc.2, Version 2, Sobeh 2026): CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
+Original 14 reused resting-state fNIRS recordings cited in Study_Materials/DATA_SOURCE.md (von Lühmann et al., 2020, NITRC project https://www.nitrc.org/projects/luhmann20synhrf/, https://www.nitrc.org/frs/?group_id=1071, paper https://doi.org/10.3389/fnins.2020.579353): BSD 2-Clause License ("BSD License" declared on NITRC), permitting redistribution with or without modification; full notice retained in root LICENSE.

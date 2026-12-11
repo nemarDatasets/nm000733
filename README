@@ -11,28 +11,32 @@ Code and data to reproduce the analyses in "Phase-restricted wavelet detection o
 
 ## Citation and contact
 
-von Lühmann, Alexander, Li, Xinge, Gilmore, Natalie, Boas, David A., Yücel, Meryem A., Sobeh, Aial. "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise". https://data.mendeley.com/datasets/8h3693r3rc. This deposit is a signal-identical BIDS conversion of that release.
+Original resting-state fNIRS dataset: von Lühmann, Alexander; Li, Xinge; Gilmore, Natalie; Boas, David A.; Yücel, Meryem A. (2020). "Open access multimodal fNIRS resting state dataset with and without synthetic hemodynamic responses" (Dataset I: resting_state_1). NITRC (luhmann20synhrf), https://www.nitrc.org/projects/luhmann20synhrf/ (download: https://www.nitrc.org/frs/?group_id=1071; paper: https://doi.org/10.3389/fnins.2020.579353; BSD-2-Clause).
+
+Redistributed study-materials bundle: Sobeh, Aial (2026). "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise" (Version 2). Mendeley Data, https://doi.org/10.17632/8h3693r3rc.2 (https://data.mendeley.com/datasets/8h3693r3rc/2; CC-BY-4.0). This deposit is a BIDS-NIRS conversion preserving all raw continuous-wave SNIRF signal samples.
 
 ## Source
 
-- Repository: mendeley (mendeley:8h3693r3rc)
-- Dataset DOI: https://doi.org/10.17632/8h3693r3rc
-- URL: https://data.mendeley.com/datasets/8h3693r3rc
-- Authors (from the source dataset description; the repository account list differs): von Lühmann, Alexander; Li, Xinge; Gilmore, Natalie; Boas, David A.; Yücel, Meryem A.; Sobeh, Aial
-- Publication year: 2026
-- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)
-- Associated paper: doi:10.3389/fnins.2020.579353 [dataset config (reviewed)]
+- Input package converted (`SourceDatasets`, pinned Version 2): Sobeh, Aial (2026). "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise", Mendeley Data, Version 2, https://doi.org/10.17632/8h3693r3rc.2 (https://data.mendeley.com/datasets/8h3693r3rc/2; DataCite creator: `Sobeh, Aial`; package licence: `CC-BY-4.0`).
+- Original fNIRS recording repository (`ReferencesAndLinks`, cited in `Study_Materials/DATA_SOURCE.md`): von Lühmann, Alexander; Li, Xinge; Gilmore, Natalie; Boas, David A.; Yücel, Meryem A. (2020). "Open access multimodal fNIRS resting state dataset with and without synthetic hemodynamic responses" (Dataset I: `resting_state_1`, 14 participants). NITRC project `luhmann20synhrf`, https://www.nitrc.org/projects/luhmann20synhrf/ (archive download: https://www.nitrc.org/frs/?group_id=1071; original recording licence declared on NITRC: `BSD License` / `BSD-2-Clause`).
+- Associated primary data paper: von Lühmann, A., Li, X., Gilmore, N., Boas, D. A., & Yücel, M. A. (2020). *Open Access Multimodal fNIRS Resting State Dataset With and Without Synthetic Hemodynamic Responses*. *Frontiers in Neuroscience*, 14, 579353, https://doi.org/10.3389/fnins.2020.579353 (`CC-BY-4.0`).
+- Combined `Authors` in `dataset_description.json`: credits the five original NITRC fNIRS recording creators (`von Lühmann, Alexander`; `Li, Xinge`; `Gilmore, Natalie`; `Boas, David A.`; `Yücel, Meryem A.`) together with the Mendeley Data v2 bundle creator (`Sobeh, Aial`).
 
+## Licence and ethics status (2026-12-11)
 
-## Licence and ethics status (2026-12-01)
+- Dual-provenance licence distinction and redistribution coverage:
+  1. **Original 14 resting-state fNIRS recordings (NITRC `luhmann20synhrf`, von Lühmann et al., 2020):** As documented in Mendeley Data v2 and `Study_Materials/DATA_SOURCE.md`, the 14 empirical resting-state SNIRF recordings remain under their original open-access terms on NITRC (`https://www.nitrc.org/projects/luhmann20synhrf/`), which declares the permissive **BSD 2-Clause License** (`BSD License`). `BSD-2-Clause` explicitly permits redistribution and use in source and binary forms, with or without modification, provided the original copyright notice, two attribution conditions, and warranty disclaimer are retained.
+  2. **Mendeley Data v2 wavelet-detection bundle (`10.17632/8h3693r3rc.2`, Sobeh, 2026) and this converted BIDS deposit:** Mendeley Data v2 is licensed under **CC-BY-4.0** (`https://creativecommons.org/licenses/by/4.0/legalcode`). Both `BSD-2-Clause` and `CC-BY-4.0` cover this converted BIDS-NIRS redistribution (SNIRF `MeasurementDate` coarsening to `YYYY-01-01`, BIDS sidecars, and the 4-file `derivatives/neuralreport/` quality-control summary); `LICENSE` retains the full `BSD-2-Clause` notice and disclaimer for the underlying NITRC recordings alongside the full `CC-BY-4.0` text.
+- Ethics approvals recorded in `dataset_description.json`: "The studies involving human participants were reviewed and approved by Boston University IRB." (doi:10.3389/fnins.2020.579353).
 
-- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
-- Ethics approvals recorded in dataset_description.json: The studies involving human participants were reviewed and approved by Boston University IRB.
+## Quality-control derivatives
+
+- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control summary (`summary.json`, `report.html`, `dataset_description.json`, and `README.md`) generated across all 14 SNIRF recordings and tracked in regular Git.
 
 
 ## At a glance
 
-- 14 participant(s); 14 SNIRF recording(s); task(s): rest; device (sidecar): TechEn CW6; sampling 50.0 Hz (conversion is signal-identical; details in Conversion below).
+- 14 participant(s); 14 SNIRF recording(s); task(s): rest; device (sidecar): TechEn CW6; sampling 50.0 Hz (all raw SNIRF signal samples preserved unchanged; details in Conversion below).
 
 ## Contents of this copy
 
@@ -59,7 +63,7 @@ von Lühmann, Alexander, Li, Xinge, Gilmore, Natalie, Boas, David A., Yücel, Me
 
 ## Known issues
 
-- Duplicate recordings: the recordings are the same files as nm000920 (von Lühmann et al. 2020, dataset I): all 14 converted SNIRF files are byte-identical to nm000920's (same annex keys). This copy adds the redistributor's analysis scripts (three R scripts, result tables and figures inside the original release archive under sourcedata/), which nm000920 does not hold.
+- Shared upstream recordings: the 14 converted resting-state SNIRF recordings correspond to Dataset I (`resting_state_1`) of von Lühmann et al. (2020, https://www.nitrc.org/projects/luhmann20synhrf/, doi:10.3389/fnins.2020.579353), as bundled with the R wavelet-detection study materials in Mendeley Data v2 (https://doi.org/10.17632/8h3693r3rc.2).
 - Paper/report check, placement.n_detectors: the paper states 12 (doi:10.3389/fnins.2020.579353, Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9); the deposited data show 20 (match note: 12 long-separation detectors plus 2 short-separation detectors (14)). The data were kept as released (raw data are the reference).
 - Paper/report check, placement.n_channels: the paper states 26 (doi:10.3389/fnins.2020.579353, Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9); the deposited data show 34 (match note: 26 long + 2 short-separation channels). The data were kept as released (raw data are the reference).
 - Time unit: the SNIRF files of all 14 recordings declare the time unit 'unknown'. Read as seconds, their time axes give a sampling rate of 50 Hz; no evidence supports milliseconds, and the time axes can be read as seconds. Signal data were not changed.
@@ -77,7 +81,7 @@ von Lühmann, Alexander, Li, Xinge, Gilmore, Natalie, Boas, David A., Yücel, Me
 
 ## Known gaps
 
-- Provenance: the release redistributes resting-state files of the open dataset by von Lühmann et al. (2020, doi:10.3389/fnins.2020.579353, NITRC); its DATA_SOURCE.md states they are redistributed under that dataset's original terms. Please cite the original dataset.
+- Provenance: Mendeley Data v2 (`10.17632/8h3693r3rc.2`) redistributes the 14 Dataset I (`resting_state_1`) resting-state SNIRF files from von Lühmann et al. (2020, https://www.nitrc.org/projects/luhmann20synhrf/, https://www.nitrc.org/frs/?group_id=1071, doi:10.3389/fnins.2020.579353) under that NITRC project's permissive BSD 2-Clause open-access terms (see `LICENSE` and `## Licence and ethics status`). Please cite both the original NITRC dataset/paper and Mendeley Data v2.
 - Each SNIRF carries 8 unnamed auxiliary channels (aux1-aux8), copied unchanged; their content is not described in the release.
 
 ## Source data, code and quality checks (version 1.0.1)
