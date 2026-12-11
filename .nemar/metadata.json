@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise",
-  "description": "A BIDS-NIRS conversion of fourteen resting-state continuous-wave fNIRS recordings (TechEn CW6, 690 and 830 nm, 50 Hz) originally released by von Lühmann et al. (2020) and bundled with R scripts for phase-restricted wavelet detection of event-related fNIRS responses. The recordings are stored as SNIRF files with all raw signal samples preserved. The dataset supports evaluation of calibrated and latency-robust detection of hemodynamic responses under physiological noise.",
-  "methods_description": "Fourteen participants were recorded at rest with a TechEn CW6 continuous-wave fNIRS system at 50 Hz, using wavelengths of 690 and 830 nm. The SNIRF files were converted to BIDS-NIRS without filtering, resampling or rescaling. Only the metaDataTags were rewritten, and the output was checked by re-reading every file and comparing samples, time vector and channel list with the source.",
+  "description": "This dataset is a BIDS-NIRS (SNIRF) conversion of 14 resting-state continuous-wave fNIRS recordings (TechEn CW6, 690 and 830 nm, 50 Hz) used in a study of phase-restricted wavelet detection of event-related fNIRS responses. The recordings originate from the open-access multimodal fNIRS resting-state dataset of von Lühmann et al. (2020) and were redistributed in a Mendeley Data study-materials bundle. The raw signal samples are preserved unchanged, and an automated quality-control summary is provided as a derivative.",
+  "methods_description": "Resting-state continuous-wave fNIRS was recorded from 14 participants with a TechEn CW6 system at 50 Hz using 690 and 830 nm wavelengths. SNIRF files were converted to BIDS-NIRS without filtering, resampling, or rescaling. Metadata tags were reduced and subject labels anonymized.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -19,6 +19,12 @@
       "term": "fNIRS"
     },
     {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+    },
+    {
       "term": "resting state"
     },
     {
@@ -32,11 +38,6 @@
     },
     {
       "term": "SNIRF"
-    },
-    {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     }
   ],
   "related_identifiers": [
@@ -94,5 +95,5 @@
     ".yml",
     ".zip"
   ],
-  "source_hash": "6d759a2917ac9a22ed65cbc38d32d68611601a3de11691f3669bf8e5f1160f37"
+  "source_hash": "196bc810f87c3dd104bcf0a865dde5f9e772b1c448ba9a2ff373e91a1ad45f52"
 }
