@@ -1,4 +1,4 @@
-1.0.20 2026-12-11
+1.0.20 2026-12-12
   - Omit the redundant identity table sourcedata/subject_map.tsv (the 14 plain numeric Dataset I participant codes 33..51 already match sub-33..sub-51 1:1), update README accordingly, and remove an internal cross-reference from historical CHANGES notes. All 15 git-annex objects (14 SNIRF recordings and Study_Materials.zip, which passed committed identifier screening with 0 findings) remain 1:1 with archive storage.
   - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise".
 
