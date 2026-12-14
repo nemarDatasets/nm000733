@@ -1,3 +1,10 @@
+1.0.21 2026-12-14
+  - Update Name, README H1, catalog metadata title/description (.nemar/metadata.json), and derivatives/neuralreport metadata to make explicit that this deposit contains only the 14-recording resting-state fNIRS subset (0 event markers and 0 *_events.tsv tables) while retaining the full Mendeley Data Version 2 title and pinned DOI (10.17632/8h3693r3rc.2) as source attribution.
+  - Update machine-readable License metadata in dataset_description.json and .nemar/metadata.json to agree with LICENSE by distinguishing Creative Commons Attribution 4.0 International terms for the Mendeley Data v2 bundle and BIDS conversion materials from the generic NITRC BSD License retained verbatim for the 14 original Dataset I / resting_state_1 recordings (without guessing a BSD clause variant).
+  - Reconcile README Events and archive-contents descriptions so 0 event markers / 0 *_events.tsv files and the retained Study_Materials.zip contents under sourcedata/ are stated unambiguously.
+  - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)".
+  - Version in dataset_description.json set to 1.0.21 (was 1.0.20).
+
 1.0.20 2026-12-12
   - Omit the redundant identity table sourcedata/subject_map.tsv (the 14 plain numeric Dataset I participant codes 33..51 already match sub-33..sub-51 1:1), update README accordingly, and remove an internal cross-reference from historical CHANGES notes. All 15 git-annex objects (14 SNIRF recordings and Study_Materials.zip, which passed committed identifier screening with 0 findings) remain 1:1 with archive storage.
   - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise".

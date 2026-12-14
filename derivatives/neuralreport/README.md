@@ -1,6 +1,6 @@
 # NeuralReport Quality Control & Feasibility Report
 
-Automated signal quality and feasibility summary for `Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise`.
+Automated signal quality and feasibility summary for `Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)`.
 
 - **QC Status**: PASSED
 - **Modality**: FNIRS

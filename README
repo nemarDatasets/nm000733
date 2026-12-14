@@ -1,8 +1,8 @@
-# Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise
+# Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)
 
 [![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3389%2Ffnins.2020.579353-blue)](https://doi.org/10.3389/fnins.2020.579353)
 
-NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
+NEMAR BIDS-NIRS deposit containing only the **14-recording resting-state fNIRS subset** (14 continuous-wave SNIRF recordings, 1.173 h total, 0 event markers, 0 `*_events.tsv` tables) from the Mendeley Data Version 2 package "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise" (https://doi.org/10.17632/8h3693r3rc.2). The Mendeley package's R analysis scripts, result spreadsheets, and figures are not converted into BIDS derivatives or event tables (all raw resting-state SNIRF signal samples originate from NITRC Dataset I / `resting_state_1` by von Lühmann et al., 2020, doi:10.3389/fnins.2020.579353). Please cite both the original NITRC dataset and the Mendeley Data v2 redistribution.
 
 ## Original description (repository metadata, shortened)
 
@@ -22,11 +22,12 @@ Redistributed study-materials bundle (separate citation and licence): Sobeh, Aia
 - Associated primary data paper: von Lühmann, A., Li, X., Gilmore, N., Boas, D. A., & Yücel, M. A. (2020). *Open Access Multimodal fNIRS Resting State Dataset With and Without Synthetic Hemodynamic Responses*. *Frontiers in Neuroscience*, 14, 579353, https://doi.org/10.3389/fnins.2020.579353 (article text `CC-BY-4.0`).
 - Combined `Authors` in `dataset_description.json`: credits the five original NITRC fNIRS recording creators (`von Lühmann, Alexander`; `Li, Xinge`; `Gilmore, Natalie`; `Boas, David A.`; `Yücel, Meryem A.`) together with the Mendeley Data v2 bundle creator (`Sobeh, Aial`).
 
-## Licence and ethics status (2026-12-11)
+## Licence and ethics status (2026-12-14)
 
 - Separate upstream licences and retained original recording notice:
   1. **Original 14 resting-state fNIRS recordings — Dataset I / `resting_state_1` (NITRC `luhmann20synhrf`, von Lühmann et al., 2020):** As stated in Mendeley Data v2 (`Study_Materials/DATA_SOURCE.md`), the 14 empirical resting-state SNIRF recordings originate from Dataset I (`resting_state_1`, https://www.nitrc.org/frs/shownotes.php?release_id=4336) in the NITRC `luhmann20synhrf` file list (https://www.nitrc.org/frs/?group_id=1453) and remain governed by the generic **BSD License** declared on the NITRC project record (`https://www.nitrc.org/projects/luhmann20synhrf/`), which permits modification and redistribution as part of another package (no specific BSD clause variant is asserted because NITRC lists its generic BSD License notice; that verbatim NITRC notice and attribution are retained in `LICENSE`).
   2. **Mendeley Data v2 wavelet-detection bundle (`10.17632/8h3693r3rc.2`, Sobeh, 2026) and this converted BIDS deposit (`CC-BY-4.0`):** Separately, the Mendeley Data v2 study-materials package is licensed under **CC-BY-4.0** (`https://creativecommons.org/licenses/by/4.0/legalcode`), and this BIDS-NIRS conversion (SNIRF `MeasurementDate` coarsening to `YYYY-01-01`, BIDS sidecars, and the 4-file `derivatives/neuralreport/` quality-control summary) is distributed under `CC-BY-4.0` while retaining the original NITRC `BSD License` notice for the 14 underlying recordings in `LICENSE`.
+- Machine-readable `License` in `dataset_description.json` and `.nemar/metadata.json` states both components (`CC-BY-4.0` for Mendeley Data v2 and BIDS conversion materials alongside the generic NITRC `BSD License` retained in `LICENSE`, without asserting a specific BSD clause variant).
 - Ethics approvals recorded in `dataset_description.json`: "The studies involving human participants were reviewed and approved by Boston University IRB." (doi:10.3389/fnins.2020.579353).
 
 ## Quality-control derivatives
@@ -44,7 +45,7 @@ Redistributed study-materials bundle (separate citation and licence): Sobeh, Aia
 - fNIRS recording files found by the census, by format: {'snirf': 8, 'added_from_listing': 6}. Only the snirf files were converted.
 - 6 snirf files missing from the census inventory (same name and size as another file but different content) were found in the archive listing and converted.
 - Other files in the release, not converted (file type: count, from the census inventory): {'r': 7, 'xlsx': 6, 'ds_store': 5, 'png': 3, 'rhistory': 1}. They stay available from the source repository.
-- The release's R analysis scripts (code/), result tables (Result Tables/*.xlsx), figures (Figures/*.png), README.md / DATA_SOURCE.md and macOS metadata files are not included. The upstream synthetic-HRF recordings (resting_hrf_*.snirf) are not part of this release.
+- The Mendeley Data v2 package's R analysis scripts (`Study_Materials/code/*.R`), result tables, figures (`Figures/*.png`), and documentation files (`README.md`, `DATA_SOURCE.md`) are not converted into BIDS data, derivatives, or event files, and the upstream NITRC synthetic-HRF recordings (`resting_hrf_*.snirf`) are not part of Mendeley Data v2 or this deposit. The scrubbed `Study_Materials.zip` archive retained under `sourcedata/mendeley_8h3693r3rc/` keeps the 14 SNIRF recordings, 7 `.R` scripts, `README.md`, `DATA_SOURCE.md`, and TSV header stubs (xlsx/xls/numbers tables, PNG figures, and macOS metadata files were removed; see `CHANGES` 1.0.13–1.0.14).
 - Tasks (BIDS task labels): rest.
 - Wavelengths (census, nm): 690; 830.
 - Signal type (census): raw CW intensity (SNIRF dataType 1).
@@ -75,9 +76,9 @@ Redistributed study-materials bundle (separate citation and licence): Sobeh, Aia
 
 ## Events
 
-- 0 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.
-- The fNIRS files of this release carry no event markers. Resting-state recordings without events. Each SNIRF has one empty stim group named '1', kept as in the source; there are no events.tsv files.
-- Condition labels found by the census: 1.
+- 0 event markers across all 14 recordings, and 0 `*_events.tsv` files in this deposit.
+- All 14 recordings are continuous resting-state fNIRS (`task-rest`) with no task events or stimulus onset triggers.
+- Each SNIRF file contains one empty `/nirs/stim1` group (`name` = `"1"`, with no onset/duration `data` matrix), preserved unchanged from the upstream source; accordingly, no `*_events.tsv` files exist.
 
 ## Known gaps
 

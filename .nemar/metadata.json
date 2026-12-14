@@ -1,10 +1,10 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise",
-  "description": "A BIDS-NIRS conversion of 14 resting-state continuous-wave fNIRS recordings (TechEn CW6, 690/830 nm, 50 Hz) originally released by von Lühmann and colleagues as Dataset I (resting_state_1) of the NITRC project luhmann20synhrf and described in the 2020 Frontiers in Neuroscience data paper (doi:10.3389/fnins.2020.579353). The recordings were redistributed in a Mendeley Data study-materials package (Sobeh, 2026) for phase-restricted wavelet detection of event-related fNIRS responses, which evaluates calibrated and latency-robust detection under physiological noise. All raw SNIRF signal samples are preserved unchanged, and a quality-control summary is provided in derivatives.",
+  "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)",
+  "description": "BIDS-NIRS conversion of the 14-recording resting-state continuous-wave fNIRS subset (TechEn CW6, 690/830 nm, 50 Hz; 0 event markers and 0 *_events.tsv tables) from the Mendeley Data v2 study-materials package 'Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise' (Sobeh, 2026, doi:10.17632/8h3693r3rc.2, CC-BY-4.0). These 14 raw SNIRF recordings originate from Dataset I (resting_state_1) of the NITRC project luhmann20synhrf (von Lühmann et al., 2020, doi:10.3389/fnins.2020.579353, generic NITRC BSD License). The Mendeley bundle's R scripts, result tables, and figures are not converted into BIDS recordings or event tables; all raw SNIRF signal samples are preserved unchanged, with an automated quality-control summary in derivatives.",
   "methods_description": "Resting-state continuous-wave fNIRS was recorded with a TechEn CW6 system at 50 Hz using wavelengths of 690 and 830 nm. The original SNIRF files were copied unchanged, with only the metadata tags rewritten for anonymization, and sidecars were generated for BIDS-NIRS. Automated quality-control reports were generated for all 14 recordings.",
-  "license": "CC-BY-4.0",
+  "license": "CC-BY-4.0 (Mendeley Data v2 bundle and BIDS conversion materials; Creative Commons Attribution 4.0 International); generic BSD License retained for the 14 original NITRC Dataset I / resting_state_1 fNIRS recordings (see LICENSE)",
   "dataset_type": "raw",
   "authors": {
     "von Lühmann, Alexander": {},

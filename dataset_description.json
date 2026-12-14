@@ -1,8 +1,8 @@
 {
-  "Name": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise",
+  "Name": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
-  "License": "CC-BY-4.0",
+  "License": "CC-BY-4.0 (Mendeley Data v2 bundle and BIDS conversion materials; Creative Commons Attribution 4.0 International); generic BSD License retained for the 14 original NITRC Dataset I / resting_state_1 fNIRS recordings (see LICENSE)",
   "Authors": [
     "von Lühmann, Alexander",
     "Li, Xinge",
@@ -42,5 +42,5 @@
     "Facebook",
     "Foundation for the National Institutes of Health"
   ],
-  "Version": "1.0.20"
+  "Version": "1.0.21"
 }
