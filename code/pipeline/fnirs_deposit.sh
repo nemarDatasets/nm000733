@@ -72,7 +72,7 @@ laneM_setup_home
 export PATH="<WORK_DIR>"
 clean(){ grep -v -E "Update available|bun update|Run: bun|^─|───"; }
 # Read the available group quota from the mounted workspace.
-quota_free(){ $PY -c "import os;g='<WORK_DIR>';b=g+'/bpinto'
+quota_free(){ $PY -c "import os;g='<WORK_DIR>';b=g
 try: q=int(os.getxattr(g,'ceph.quota.max_bytes')); u=int(os.getxattr(g,'ceph.dir.rbytes'))
 except Exception: q=219902325555200; u=int(os.getxattr(b,'ceph.dir.rbytes'))
 print(q-u)"; }

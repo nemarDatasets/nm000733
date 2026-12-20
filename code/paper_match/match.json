@@ -345,7 +345,7 @@
   ]
  },
  "_paperenrich": {
-  "written_by": "enrichment pipeline (paper/report match)",
+  "written_by": "metadata pipeline (paper/report match)",
   "screen": "fnirs_bids.enrich.screen_generated (dataset forbidden tokens)",
   "withheld_paths": [],
   "copy_licence": "CC-BY",

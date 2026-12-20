@@ -1,3 +1,8 @@
+1.0.25	2026-12-20
+  - Added the 14-recording resting-state subset qualifier to the dataset name and README heading.
+  - Clarified that the BIDS deposit and root license are CC-BY-4.0, while the separate NITRC BSD notice remains in sourcedata/NITRC_BSD_LICENSE.txt.
+  - Removed internal provenance wording from tracked metadata and code text.
+
 1.0.24	2026-12-20
   - Scrubbed internal worker, login, cluster, and temporary-path references from code and neutralized the paper-match metadata placeholder.
   - Reconciled dataset metadata and README with the Mendeley Data v2 title, 14-subject recording inventory, 68-channel layout, 50.0 Hz sidecars, zero events, unpacked Study_Materials contents, and dual licensing notices.
@@ -38,9 +43,9 @@
   - Version in dataset_description.json set to 1.0.17 (was 1.0.16). No data file changed.
 
 1.0.16	2026-12-02
-  - Enrichment: Name "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'" -> author title.
-  - Enrichment: SourceDatasets DOI bare.
-  - Enrichment: README citation section.
-  - Enrichment: README licence/ethics status.
-  - Enrichment: README at-a-glance.
+  - Metadata update: Name "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'" -> author title.
+  - Metadata update: SourceDatasets DOI bare.
+  - Metadata update: README citation section.
+  - Metadata update: README licence/ethics status.
+  - Metadata update: README at-a-glance.
   - Version in dataset_description.json set to 1.0.16 (was 1.0.15).
