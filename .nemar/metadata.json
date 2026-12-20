@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise",
-  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (about 1.17 hours in total) from the Mendeley Data study-materials package for phase-restricted wavelet detection of event-related fNIRS responses. The raw SNIRF recordings originate from the open-access NITRC resting-state dataset of von Lühmann et al. (2020), recorded with a TechEn CW6 system at 50 Hz. The deposit includes BIDS sidecars and automated quality-control summaries. It supports calibrated and latency-robust detection of hemodynamic responses under physiological noise.",
-  "methods_description": "Fourteen participants underwent resting-state continuous-wave fNIRS recording with a TechEn CW6 device sampled at 50 Hz. The SNIRF files were converted to BIDS-NIRS with raw signal samples preserved and measurement dates coarsened to the year. Automated quality-control reports were generated for all recordings.",
+  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (about 1.17 h in total, TechEn CW6, 50 Hz) taken from the Mendeley Data study-materials package for phase-restricted wavelet detection of event-related fNIRS responses. The raw SNIRF signals originate from the open-access NITRC resting-state dataset by von Lühmann et al. (2020). The deposit includes BIDS sidecars and an automated quality-control summary. It supports calibrated, latency-robust detection of hemodynamic responses under physiological noise.",
+  "methods_description": "Fourteen participants underwent continuous-wave fNIRS resting-state recordings with a TechEn CW6 device sampled at 50 Hz. Original SNIRF signal samples were preserved unchanged, and the files were converted to BIDS-NIRS with the measurement date coarsened to the year. An automated quality-control report was generated for all recordings.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -94,5 +94,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "e424eebcf506ccb367b4a513a5514cc84fb161319afcc546d370fa07681bfc05"
+  "source_hash": "9b43b13f907d547f3811dbc787b81db6e81a2f6beb217194a17c530a337271f5"
 }
