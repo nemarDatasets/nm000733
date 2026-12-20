@@ -1,7 +1,7 @@
 # Plain text of the paper: Alexander von Lühmann (first author) (2020). Open Access Multimodal fNIRS Resting State Dataset With and Without Synthetic Hemodynamic Responses. Frontiers in Neuroscience. https://doi.org/10.3389/fnins.2020.579353
 # Source of this copy: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 (publishedVersion (PMC)), retrieved 2026-11-08T15:35:19Z; source sha256 0f811488c3ff74b8a98b3413aa7d2f16fb2783be8ed542107e939a7b0f028201.
 # Licence of this copy: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed.
-# Converted to plain text by the facts lane (JATS (lxml)). Spans that the privacy screen of this deposit flags (dates, e-mail addresses, phone numbers, identifier labels, pseudonymised codes) are replaced by "[screened]"; the text is otherwise as extracted.
+# Converted to plain text from NCBI PMC JATS XML. Spans that the privacy screen of this deposit flags (dates, e-mail addresses, phone numbers, identifier labels, pseudonymised codes) are replaced by "[screened]"; the text is otherwise as extracted.
 
 ## front notes
 
