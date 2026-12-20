@@ -1,9 +1,9 @@
 # Review packet: mendeley_8h3693r3rc
 
 - cid: mendeley:8h3693r3rc | family: snirf | census format: snirf | device: unknown | licence: CC-BY-4.0 | census hours 0.66 | census participants 8
-- BIDS tree: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/work/mendeley_8h3693r3rc/bids
-- converter snapshot: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/code/911207ec88/scripts/fnirs_bids (commit 911207ec88)
-- dataset config: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/code/911207ec88/scripts/fnirs_bids/configs/mendeley_8h3693r3rc.json
+- BIDS tree: <WORK_DIR>
+- converter snapshot: <WORK_DIR> (commit 911207ec88)
+- dataset config: <WORK_DIR>
 
 ## Gate report
 ```json
