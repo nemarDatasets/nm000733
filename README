@@ -106,8 +106,8 @@ Redistributed study-materials bundle (separate citation and licence): Sobeh, Aia
 
 ## Sourcedata Contents (54 files)
 
-The  directory contains 54 files in total:
-- , , : provenance notes, Mendeley v2 source license record, and the verbatim NITRC generic BSD License notice for the 14 Dataset I resting-state recordings.
-- , : plain-text copy and CC-BY license of von Lühmann et al. (2020).
-- , : download manifest and excluded-file list.
--  (47 unpacked files): , , 7 R analysis scripts under , 24 TSV result tables under , and 14 resting-state SNIRF files under .
+The `sourcedata/` directory contains 54 files in total:
+- `sourcedata/README`, `sourcedata/LICENCE-source.txt`, `sourcedata/NITRC_BSD_LICENSE.txt`: provenance notes, Mendeley v2 source license record, and the verbatim NITRC generic BSD License notice for the 14 Dataset I resting-state recordings.
+- `sourcedata/paper/10.3389_fnins.2020.579353.txt`, `sourcedata/paper/LICENSE.txt`: plain-text copy and CC-BY license of von Lühmann et al. (2020).
+- `sourcedata/mendeley_8h3693r3rc/MANIFEST.tsv`, `sourcedata/mendeley_8h3693r3rc/EXCLUDED.tsv`: download manifest and excluded-file list.
+- `sourcedata/mendeley_8h3693r3rc/Study_Materials/` (47 unpacked files): `README.md`, `DATA_SOURCE.md`, 7 R analysis scripts under `code/`, 24 TSV result tables under `Result Tables/`, and 14 resting-state SNIRF files under `data/Subj*/resting.snirf`.
