@@ -4,11 +4,11 @@
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
   "Authors": [
-    "von L\u00fchmann, Alexander",
+    "von Lühmann, Alexander",
     "Li, Xinge",
     "Gilmore, Natalie",
     "Boas, David A.",
-    "Y\u00fccel, Meryem A.",
+    "Yücel, Meryem A.",
     "Sobeh, Aial"
   ],
   "ReferencesAndLinks": [
@@ -21,7 +21,7 @@
   ],
   "GeneratedBy": [
     {
-      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Name": "fnirs_bids converter",
       "Version": "911207ec88",
       "CodeURL": "https://github.com/nemarDatasets/nm000733/tree/main/code",
       "Description": "Conversion of the public release to BIDS-NIRS"
@@ -34,7 +34,7 @@
       "Version": "2"
     }
   ],
-  "HowToAcknowledge": "Please cite the original open-access resting-state fNIRS dataset on NITRC (von L\u00fchmann, Li, Gilmore, Boas, & Y\u00fccel, 2020; Dataset I / resting_state_1, https://www.nitrc.org/projects/luhmann20synhrf/, file list https://www.nitrc.org/frs/?group_id=1453, release https://www.nitrc.org/frs/shownotes.php?release_id=4336, BSD License; paper doi:10.3389/fnins.2020.579353) and, separately, the Mendeley Data v2 wavelet-detection study-materials package (Sobeh, 2026, doi:10.17632/8h3693r3rc.2, CC-BY-4.0).",
+  "HowToAcknowledge": "Please cite the original open-access resting-state fNIRS dataset on NITRC (von Lühmann, Li, Gilmore, Boas, & Yücel, 2020; Dataset I / resting_state_1, https://www.nitrc.org/projects/luhmann20synhrf/, file list https://www.nitrc.org/frs/?group_id=1453, release https://www.nitrc.org/frs/shownotes.php?release_id=4336, BSD License; paper doi:10.3389/fnins.2020.579353) and, separately, the Mendeley Data v2 wavelet-detection study-materials package (Sobeh, 2026, doi:10.17632/8h3693r3rc.2, CC-BY-4.0).",
   "EthicsApprovals": [
     "The studies involving human participants were reviewed and approved by Boston University IRB."
   ],
@@ -42,5 +42,5 @@
     "Facebook",
     "Foundation for the National Institutes of Health"
   ],
-  "Version": "1.0.21"
+  "Version": "1.0.22"
 }

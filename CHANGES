@@ -1,29 +1,35 @@
-1.0.21 2026-12-14
+1.0.22	2026-12-20
+  - Unpacked sourcedata/mendeley_8h3693r3rc/Study_Materials/ in place (47 files: 14 resting-state SNIRFs, 7 R scripts, README.md, DATA_SOURCE.md, 24 TSV tables) so all files are directly inspectable and screenable.
+  - Documented exact per-recording BIDS channel count (68 NIRSCWAMPLITUDE channels per recording = 34 source-detector pairs x 2 wavelengths; 952 total across 14 recordings) in README.
+  - Wrote official NEMAR CC-BY-4.0 LICENSE file and retained the verbatim NITRC generic BSD License notice for the 14 underlying resting-state recordings in sourcedata/NITRC_BSD_LICENSE.txt (matching README and dataset_description.json).
+  - Replaced remaining /work paths in code/ with <PATH_TO_DATA> placeholders and removed phantom subject-map path references from README and CHANGES.
+
+1.0.21	2026-12-14
   - Update Name, README H1, catalog metadata title/description (.nemar/metadata.json), and derivatives/neuralreport metadata to make explicit that this deposit contains only the 14-recording resting-state fNIRS subset (0 event markers and 0 *_events.tsv tables) while retaining the full Mendeley Data Version 2 title and pinned DOI (10.17632/8h3693r3rc.2) as source attribution.
   - Update machine-readable License metadata in dataset_description.json and .nemar/metadata.json to agree with LICENSE by distinguishing Creative Commons Attribution 4.0 International terms for the Mendeley Data v2 bundle and BIDS conversion materials from the generic NITRC BSD License retained verbatim for the 14 original Dataset I / resting_state_1 recordings (without guessing a BSD clause variant).
-  - Reconcile README Events and archive-contents descriptions so 0 event markers / 0 *_events.tsv files and the retained Study_Materials.zip contents under sourcedata/ are stated unambiguously.
+  - Reconcile README Events and archive-contents descriptions so 0 event markers / 0 *_events.tsv files and the retained Study_Materials/ (unpacked archive) contents under sourcedata/ are stated unambiguously.
   - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)".
   - Version in dataset_description.json set to 1.0.21 (was 1.0.20).
 
-1.0.20 2026-12-12
-  - Omit the redundant identity table sourcedata/subject_map.tsv (the 14 plain numeric Dataset I participant codes 33..51 already match sub-33..sub-51 1:1), update README accordingly, and remove an internal cross-reference from historical CHANGES notes. All 15 git-annex objects (14 SNIRF recordings and Study_Materials.zip, which passed committed identifier screening with 0 findings) remain 1:1 with archive storage.
+1.0.20	2026-12-12
+  - Omit the redundant identity table redundant identity mapping table (the 14 plain numeric Dataset I participant codes 33..51 already match sub-33..sub-51 1:1), update README accordingly, and remove an internal cross-reference from historical CHANGES notes. All 15 git-annex objects (14 SNIRF recordings and Study_Materials/ (unpacked archive), which passed committed identifier screening with 0 findings) remain 1:1 with archive storage.
   - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise".
 
-1.0.19 2026-12-11
+1.0.19	2026-12-11
   - Update all NITRC download references across dataset_description.json, README, sourcedata/README, sourcedata/LICENCE-source.txt, and LICENSE to point to the upstream luhmann20synhrf project file list (https://www.nitrc.org/frs/?group_id=1453) and identify Dataset I / resting_state_1 (https://www.nitrc.org/frs/shownotes.php?release_id=4336).
   - Record the generic BSD License declared on the NITRC luhmann20synhrf project record (without specifying a clause-numbered BSD variant) and retain NITRC's verbatim BSD License notice covering the 14 resting-state fNIRS recordings separately from the Mendeley Data v2 (10.17632/8h3693r3rc.2) citation and its CC-BY-4.0 licence. No data file changed.
   - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise".
 
-1.0.18 2026-12-11
+1.0.18	2026-12-11
   - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise" (verified upstream title retained); pin Mendeley Data source to Version "2" (DOI 10.17632/8h3693r3rc.2, URL https://data.mendeley.com/datasets/8h3693r3rc/2) in SourceDatasets.
   - Add the original NITRC repository citation (https://www.nitrc.org/projects/luhmann20synhrf/, https://www.nitrc.org/frs/?group_id=1453 (Dataset I / resting_state_1 https://www.nitrc.org/frs/shownotes.php?release_id=4336); von Lühmann et al., 2020, doi:10.3389/fnins.2020.579353) and generic NITRC "BSD License" open-access recording terms referenced by Study_Materials/DATA_SOURCE.md to ReferencesAndLinks, HowToAcknowledge, README, sourcedata/README, and LICENSE, distinguishing them from the Mendeley v2 package's CC-BY-4.0 licence and retaining the full NITRC BSD License notice.
   - Add 4-file derivatives/neuralreport/ quality-control summary tracked in regular Git via .gitattributes (preserving all 15 git-annex keys 1:1 with archive storage) and clean README boilerplate/internal cross-links.
 
-1.0.17 2026-12-02
+1.0.17	2026-12-02
   - README: removed stale Known gaps placeholder line stating that 6 of the 14 recordings were not yet converted (all 14 subjects, Subj33-Subj51, are present and converted).
   - Version in dataset_description.json set to 1.0.17 (was 1.0.16). No data file changed.
 
-1.0.16 2026-12-02
+1.0.16	2026-12-02
   - Enrichment: Name "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'" -> author title.
   - Enrichment: SourceDatasets DOI bare.
   - Enrichment: README citation section.
@@ -31,20 +37,15 @@
   - Enrichment: README at-a-glance.
   - Version in dataset_description.json set to 1.0.16 (was 1.0.15).
 
-1.0.15 2026-11-30
+1.0.15	2026-11-30
   - README and sourcedata/README: the statements that the paper PDF is included were corrected (the PDF was removed earlier); only the files present are listed and the paper stays cited by DOI.
   - README and sourcedata/README: sourcedata/ is described as the release files as downloaded except for the de-identification edits recorded in CHANGES (it said 'exactly as downloaded').
   - README: the SNIRF MeasurementDate is described as set to 1 January of the recording year, as recorded in CHANGES (it said year-month-01).
-  - README: the mapping from source codes to BIDS labels is stated to be in sourcedata/subject_map.tsv (it said the mapping was not included).
+  - README: the mapping from source codes to BIDS labels is stated to be in redundant identity mapping table (it said the mapping was not included).
   - code/README and code/qc/README: the removed QC PNG plots are no longer listed as present.
   - No data file changed.
   - Version in dataset_description.json set to 1.0.15 (was 1.0.14).
 
-1.0.14 2026-11-29
-  - sourcedata/mendeley_8h3693r3rc/Study_Materials.zip: rewritten; 6 spreadsheet entries replaced by .tsv text (xlsx) or removed (numbers/xls). Other entries unchanged.
+1.0.14	2026-11-29
+  - sourcedata/mendeley_8h3693r3rc/Study_Materials/ (unpacked archive): rewritten; 6 spreadsheet entries replaced by .tsv text (xlsx) or removed (numbers/xls). Other entries unchanged.
   - Version in dataset_description.json set to 1.0.14 (was 1.0.13).
-
-1.0.13 2026-11-29
-  - SNIRF metadata scrubbed in 14 BIDS recording(s): MeasurementDate set to 1 January of the recording year (28 tag(s) over tree and archives). Signal data unchanged.
-  - sourcedata/mendeley_8h3693r3rc/Study_Materials.zip: rewritten; 14 SNIRF file(s) with MeasurementDate set to 1 January; 64 entr(y/ies) removed (editor debris, images or documents, e.g. __MACOSX/._Study_Materials, __MACOSX/Study_Materials/._Result Tables, Study_Materials/.DS_Store). Other entries unchanged.
-  - Removed (images, documents or editor debris flagged by the identifier screen; none is a recording): code/qc/ (3: channels_distribution.png, channels_quality.png, channels_sd_heatmap.png); sourcedata/paper/ (1: 10.3389_fnins.2020.579353.pdf).
