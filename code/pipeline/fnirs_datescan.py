@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""dep1024d date + header scan (read-only). For every text file of a tree (or of a file list) count date strings whose DAY is not 01
-with the dep1024b_datescrub patterns (dd Mon yyyy, Mon dd yyyy, yyyy-mm-dd, dd/mm/yyyy, compact yyyymmdd) plus dd.mm.yy(yy);
+"""Date + header scan (read-only). For every text file of a tree (or of a file list) count date strings whose DAY is not 01
+with the standard date patterns (dd Mon yyyy, Mon dd yyyy, yyyy-mm-dd, dd/mm/yyyy, compact yyyymmdd) plus dd.mm.yy(yy);
 read EDF headers (patient, recording, startdate) and BrainVision .vmrk 'New Segment' timestamps. Matched values are NEVER printed:
-only file, pattern name and count.  Usage: dep1024d_datescan.py <tree> [--files listfile]
+only file, pattern name and count. Usage: fnirs_datescan.py <tree> [--files listfile]
 Prints DATESCAN hits=<n> files=<m> edf_bad=<k> and exits 0.
 Allowlist (exact literal only, no pattern widening): the campaign directory name 'ieeg-nemar-20261005' (our packaging text in
-nm000516/nm000470 provenance lines; not a recording or personal date) is blanked before matching (dep1024d restart, 24 Oct)."""
+nm000516/nm000470 provenance lines; not a recording or personal date) is blanked before matching."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, "<WORK_DIR>")
-from dep1024b_datescrub import PATS
+PATS = [
+    (re.compile(r'(?<!\d)(\d{2} [A-Za-z]{3} \d{4})(?!\d)'), None),
+    (re.compile(r'(?<!\d)([A-Za-z]{3} \d{2} \d{4})(?!\d)'), None),
+    (re.compile(r'(?<!\d)(\d{4}-\d{2}-\d{2})(?!\d)'), None),
+    (re.compile(r'(?<!\d)(\d{2}/\d{2}/\d{4})(?!\d)'), None),
+    (re.compile(r'(?<!\d)(\d{8})(?!\d)'), None),
+]
 
 T = sys.argv[1].rstrip("/")
 files = None

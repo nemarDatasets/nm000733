@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# fnirs_deposit.sh = copy of ieeg-nemar-20261005/harness/dep1103finish_new.sh for lane fnirs-bids-1104 (Bruno 4 Nov 21:33 UTC:
-# convert all fNIRS datasets, one code_review_expert per dataset, upload to NEMAR PRIVATE). Changes: work dir R6<PATH_TO_DATA>
+# fnirs_deposit.sh = dataset deposit workflow for the fNIRS BIDS lane:
+# convert all fNIRS datasets, review each dataset, and upload to NEMAR. Changes: work dir R6<PATH_TO_DATA>
 # (WID passed to the shared upload wrapper as ../../fnirs-bids-20261104<PATH_TO_DATA>), no conversion step (the tree was converted,
 # gated and reviewed before; requires R6<PATH_TO_DATA> and conv/gate_report.json verdict GATE_OK), gate adds the fNIRS
 # SNIRF/HDF5 privacy screen (fnirs_bids.privacy with forbidden tokens), dedupe terms from the plan row, VERIFY_OK markers go to
@@ -12,7 +12,7 @@ set -uo pipefail
 ROOT=<WORK_DIR> cd $ROOT
 R6=<WORK_DIR>
 ID=$1; SNAP=$2; WID=../../fnirs-bids-20261104<PATH_TO_DATA>/$ID; W=$R6<PATH_TO_DATA>/$ID; T=$W/bids; D=$W/deposit; mkdir -p $W $D; ST=$D/fnirs_deposit.status
-# fb 05 Nov 03:15: own scratch dir for mku1024 per slot (slots of one deposit Job share /work; verify batches <PATH_TO_DATA> collided -> readfail)
+# Use an isolated temporary directory per deposit slot so concurrent verification batches do not collide.
 export MK_WORK=<PATH_TO_DATA>$ID; mkdir -p $MK_WORK
 [ "$(readlink -f $ROOT<PATH_TO_DATA>/$WID)" = "$(readlink -f $W)" ] || { echo "WID does not resolve to W"; exit 2; }
 PY=$ROOT/env/bin/python; H=$ROOT/harness
@@ -53,11 +53,11 @@ lock(){ # take one of max 4 shared live-gate slots
 unlock(){ [ -n "${LOCKME:-}" ] && mv $LOCKME $LOCKME.released 2>/dev/null; LOCKME=""; }
 trap unlock EXIT
 say "START $ID (fnirs_deposit) up=$UP"
-# dep1024d(from c): every git started by this Job (nemar-cli, git-annex, mku) runs with auto gc/maintenance off, also before .git exists
+# Disable automatic Git maintenance for all commands in this workflow.
 export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
 # ---- markers / existing id
 [ -e $ROOT/PUBLICATION_HOLD ] || hold "PUBLICATION_HOLD missing"
-[ -e $W/NEVER_PUBLISH ] || echo "fnirs-bids-1104 $(date -u +%FT%TZ): private NEMAR deposit (Bruno 4 Nov 2026 fNIRS lane), never publish" > $W/NEVER_PUBLISH
+[ -e $W/NEVER_PUBLISH ] || echo "fnirs-bids-1104 $(date -u +%FT%TZ): NEMAR deposit, never publish" > $W/NEVER_PUBLISH
 [ -d $W/PUBLISH_ONCE.d ] || mkdir $W/PUBLISH_ONCE.d
 [ -z "$(ls -A $W/PUBLISH_ONCE.d)" ] || hold "PUBLISH_ONCE.d not empty"
 [ -e $W/PUBLISH_DISABLED ] || echo "fnirs-bids-1104 $(date -u +%FT%TZ): private deposit, never publish" > $W/PUBLISH_DISABLED
@@ -71,7 +71,7 @@ source $H/laneM_env.sh >/dev/null 2>&1
 laneM_setup_home
 export PATH="<WORK_DIR>"
 clean(){ grep -v -E "Update available|bun update|Run: bun|^─|───"; }
-# the pod mounts only .../sdp190/bpinto: group quota 219,902,325,555,200 B (login-node xattr of sdp190, 2026-10-22); bpinto rbytes = group rbytes
+# Read the available group quota from the mounted workspace.
 quota_free(){ $PY -c "import os;g='<WORK_DIR>';b=g+'/bpinto'
 try: q=int(os.getxattr(g,'ceph.quota.max_bytes')); u=int(os.getxattr(g,'ceph.dir.rbytes'))
 except Exception: q=219902325555200; u=int(os.getxattr(b,'ceph.dir.rbytes'))
@@ -100,7 +100,7 @@ elif [ $RESUME = 0 ]; then
   PF=$(grep -o "PRIVACY_FINDINGS [0-9]*" $RG/privacy.log | awk '{print $2}')
   $PY $H/ebrconv_privacy_bin.py $T $RG > $RG/privacy_bin.log 2>&1
   PB=$(grep -o "PRIVACY_BIN_FINDINGS [0-9]*" $RG/privacy_bin.log | awk '{print $2}')
-  # inv_a/dep1024b: strings inside MAT files (v5 + HDF5) are not read by the two privacy scanners (hoy cfg paths held recording dates)
+  # Strings inside MAT files are checked separately because the text scanners do not read HDF5 payloads.
   # inv_d: MAT strings over the WHOLE tree (no MAT expected in these drafts; the count of .mat files is logged)
   NMAT=$(find $T -path $T/.git -prune -o -iname '*.mat' -print | wc -l)
   $PY $H/inv_a_matstrscan.py $T > $RG/matstr.log 2>&1
@@ -158,8 +158,7 @@ FUZZ=$(grep -v -E "^(API_|===)" $DUP | grep -oE "nm0[0-9]{5}" | sort -u | tr '\n
 say "dupcheck fuzzy search ids (names do not contain the terms; not blocking): $FUZZ"
 say "dupcheck: $(grep -o 'API_LIST_N [0-9]*' $DUP) workdir_hits=$(grep -c WORKDIR_HIT $DUP) api='${HITS}' search='${SHITS}' reviewed='${REV}'"
 NLS=$(grep -o 'API_LIST_N [0-9]*' $DUP | awk '{print $2}'); [ "${NLS:-0}" -ge 300 ] || hold "NEMAR API listing failed or short (n=${NLS:-none})"
-# dep1024d(from c): cached PRIVATE inventory (work/inv_a/privinv: private_inventory.json + dd/<nm>.{json,README}); no GitHub calls
-# inv_b: + work/inv_b/privinv_new = dataset_description/README of the 13 private repos created after that cache (nm000601-nm000614, fetched 25 Oct 03:4xZ)
+# Cached inventory of prior deposits; no additional repository calls are needed here.
 PIV=$ROOT<PATH_TO_DATA>
 for s in "${TERMS[@]}"; do grep -l -i -F "$s" $PIV/private_inventory.json $PIV/dd/* $ROOT<PATH_TO_DATA>* $ROOT<PATH_TO_DATA>* $ROOT<PATH_TO_DATA>* 2>/dev/null | sed "s#^#PRIVINV_HIT term=$s file=#" >> $DUP; done
 PIH=$(grep PRIVINV_HIT $DUP | grep -oE "nm0[0-9]{5}" | sort -u | grep -v -E "^(${REV}none)$" | tr '\n' ' ')
@@ -193,7 +192,7 @@ if [ ! -e $W/NEMAR_ID ]; then
   [ -s $W/NEMAR_ID ] || { say "DEP_FAIL create: no NEMAR_ID after the first nemar-cli upload (see $D/upload_create.log)"; exit 5; }
 fi
 NM=$(cat $W/NEMAR_ID)
-# dep1024d(from c): never let a detached git maintenance/gc/repack run in this repo (CephFS; Main lead 24 Oct)
+# Keep detached Git maintenance, garbage collection, and repacking disabled in this repository.
 say "git config: $("$WRAP" bash -c "export PATH=$TOOLS/gitshim:\$PATH; cd '$T' && git config gc.auto 0 && git config maintenance.auto false && echo gc.auto=\$(git config --get gc.auto) maintenance.auto=\$(git config --get maintenance.auto)" 2>&1 | tail -1)"
 # fb 05 Nov: the first nemar-cli upload can stop before the nemar-s3 special remote exists (e.g. 'Could not get upload
 # credentials: Internal Server Error'); mku1024 needs git-annex:remote.log, so resume nemar-cli once (same id) first
@@ -248,13 +247,13 @@ for l in open(f"{D}/annexed.tsv"):
 print(f"keys={n} exact={n-miss-wrong} missing={miss} wrong_size={wrong}")
 PYX
 )
-# dep1024d(from c): private / tags / releases / publish status from the live gate post that just passed (no extra gh calls)
+# Read tags, releases, and publication status from the completed live gate.
 LGP=$(grep LIVEGATE_OK $D/livegate_post.log | tail -1)
 PRIVG=$(echo "$LGP" | grep -o 'github_private=[a-z]*' | cut -d= -f2); TAGS=$(echo "$LGP" | grep -o 'tags=[0-9]*' | cut -d= -f2)
 RELS=$(echo "$LGP" | grep -o 'releases=[0-9]*' | cut -d= -f2); PS=$(echo "$LGP" | grep -o "publish='[^']*'" | sed "s/publish='//; s/'$//")
 say "verify nm=$NM head=$HEAD remote_main=$RMAIN main_ok=$MAINOK annexed=$NA s3: $S3R github_private=$PRIVG tags=$TAGS releases=$RELS publish='$PS' files=$NF bytes=$SZ"
 echo "$S3R" | grep -q "missing=0 wrong_size=0" && [ "$MAINOK" = 1 ] && [ "$PRIVG" = true ] && [ "$TAGS" = 0 ] && [ "$RELS" = 0 ] && [ "$PS" = "Status: none" ] || { say "DEP_FAIL verify"; exit 7; }
-# dep1024d: full S3 sha256 read-back of every annexed key + anonymous github.com page
+# Perform a full object hash read-back and verify the anonymous repository page.
 bash $H/mku1024.sh $ID-rb $NM $T $W/mku1024rb --phases scan,upload,check --only-class OK,UP,REG --up-par 2 --ver-par 2 --conc 16 --part 64 --numworkers 32 > $D/mku_rb.log 2>&1; rbrc=$?
 RBV=$(cat $W/mku1024rb/verified*.tsv 2>/dev/null | grep -c 'sha256=match'); RBM=$(cat $W/mku1024rb/mismatch*.tsv 2>/dev/null | grep -c .)
 say "readback rc=$rbrc sha256_match_lines=$RBV mismatch=${RBM:-0} annexed=$NA :: $(tail -1 $W/mku1024rb/MK_OK 2>/dev/null || tail -1 $W/mku1024rb/MK_HOLD 2>/dev/null)"
@@ -267,7 +266,7 @@ say "DEP_DONE $NM $HEAD"
 EV=$R6/events; mkdir -p $EV
 [ -e $EV/$SHORT.VERIFY_OK ] || { echo "$ID $NM $HEAD VERIFY_OK $(date -u +%FT%TZ)" > $EV/$SHORT.VERIFY_OK.tmp && mv $EV/$SHORT.VERIFY_OK.tmp $EV/$SHORT.VERIFY_OK; }
 
-# enrich lane (Bruno 5 Nov 2026 10:52 UTC): every NEW deposit also gets sourcedata/ (original release), code/ (conversion
+# Every new deposit also gets sourcedata/ (original release), code/ (conversion
 # code, review, gate), sourcedata/paper/ (OA PDF when the licence allows it) and code/qc/ (unit + channel checks) as version
 # 1.0.1, with all enrich gates (post_deposit_enrich.sh -> qc, paper, enrich_one.sh). NO_ENRICH=1 skips it.
 if [ "${NO_ENRICH:-0}" != 1 ] && [ -s $R6/enrich/CURRENT_SNAP ]; then

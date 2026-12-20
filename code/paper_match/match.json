@@ -22,7 +22,7 @@
   "year": 2020,
   "licence_of_this_copy": "http://creativecommons.org/licenses/by/4.0/",
   "plain_text": "text/nm000733.txt",
-  "meta": "text/nm000733.meta.json"
+  "meta": null
  },
  "association": {
   "verdict": "confirmed",
@@ -340,7 +340,7 @@
     "field": "year",
     "name": 2026,
     "document": 2020,
-    "note": "release year vs paper year may differ legitimately; Names never change without Bruno"
+    "note": "release year vs paper year may differ legitimately; names are retained from the upstream release"
    }
   ]
  },

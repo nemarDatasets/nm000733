@@ -19,7 +19,7 @@ ARCH_RX = re.compile(r'(?i)\.(zip|7z|rar|tar|tgz|tar\.gz|tar\.bz2|tbz2|tar\.xz|t
 
 def _need_pylib():
     if PYLIB not in sys.path and os.path.isdir(PYLIB):
-        sys.path.append(PYLIB)       # appended: the job's own numpy/h5py stay first
+        sys.path.append(PYLIB)       # appended so the active numpy/h5py versions stay first
 
 
 def kind(name):

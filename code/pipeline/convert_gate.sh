@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# convert_gate.sh <plan id> <code snapshot dir> [limit]: convert one dataset and run its gates (inside a Job).
+# convert_gate.sh <plan id> <code snapshot dir> [limit]: convert one dataset and run its gates.
 # Tree: R6<PATH_TO_DATA> ; reports: R6<PATH_TO_DATA>{conversion_report,gate_report}.json ; status: R6<PATH_TO_DATA>
 # An existing non-empty tree is moved aside (bids.prev-<ts>), never deleted. One converter at a time per dataset (LOCK dir).
 set -uo pipefail

@@ -2,7 +2,7 @@
 
 [![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3389%2Ffnins.2020.579353-blue)](https://doi.org/10.3389/fnins.2020.579353)
 
-NEMAR BIDS-NIRS deposit containing only the **14-recording resting-state fNIRS subset** (14 continuous-wave SNIRF recordings, 1.173 h total, 0 event markers, 0 `*_events.tsv` tables) from the Mendeley Data Version 2 package "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise" (https://doi.org/10.17632/8h3693r3rc.2). The Mendeley package's R analysis scripts, result spreadsheets, and figures are not converted into BIDS derivatives or event tables (all raw resting-state SNIRF signal samples originate from NITRC Dataset I / `resting_state_1` by von Lühmann et al., 2020, doi:10.3389/fnins.2020.579353). Please cite both the original NITRC dataset and the Mendeley Data v2 redistribution.
+NEMAR BIDS-NIRS deposit containing 14 subjects and 14 continuous-wave SNIRF recordings (1.173 h total), with 68 channels per recording (34 source-detector pairs × 2 wavelengths), a verified sampling frequency of 50.0 Hz, 0 event markers, and 0 `*_events.tsv` tables. The source is the Mendeley Data Version 2 package "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise" (https://doi.org/10.17632/8h3693r3rc.2). All raw resting-state SNIRF signal samples originate from NITRC Dataset I / `resting_state_1` by von Lühmann et al., 2020, doi:10.3389/fnins.2020.579353. Please cite both the original NITRC dataset and the Mendeley Data v2 redistribution.
 
 ## Original description (repository metadata, shortened)
 
@@ -22,7 +22,7 @@ Redistributed study-materials bundle (separate citation and licence): Sobeh, Aia
 - Associated primary data paper: von Lühmann, A., Li, X., Gilmore, N., Boas, D. A., & Yücel, M. A. (2020). *Open Access Multimodal fNIRS Resting State Dataset With and Without Synthetic Hemodynamic Responses*. *Frontiers in Neuroscience*, 14, 579353, https://doi.org/10.3389/fnins.2020.579353 (article text `CC-BY-4.0`).
 - Combined `Authors` in `dataset_description.json`: credits the five original NITRC fNIRS recording creators (`von Lühmann, Alexander`; `Li, Xinge`; `Gilmore, Natalie`; `Boas, David A.`; `Yücel, Meryem A.`) together with the Mendeley Data v2 bundle creator (`Sobeh, Aial`).
 
-## Licence and ethics status (2026-12-14)
+## Licence
 
 - Separate upstream licences and retained original recording notice:
   1. **Original 14 resting-state fNIRS recordings — Dataset I / `resting_state_1` (NITRC `luhmann20synhrf`, von Lühmann et al., 2020):** As stated in Mendeley Data v2 (`Study_Materials/DATA_SOURCE.md`), the 14 empirical resting-state SNIRF recordings originate from Dataset I (`resting_state_1`, https://www.nitrc.org/frs/shownotes.php?release_id=4336) in the NITRC `luhmann20synhrf` file list (https://www.nitrc.org/frs/?group_id=1453) and remain governed by the generic **BSD License** declared on the NITRC project record (`https://www.nitrc.org/projects/luhmann20synhrf/`), which permits modification and redistribution as part of another package (no specific BSD clause variant is asserted because NITRC lists its generic BSD License notice; that verbatim NITRC notice and attribution are retained in `sourcedata/NITRC_BSD_LICENSE.txt`, while `LICENSE` holds the official CC-BY-4.0 legal text for the Mendeley Data v2 bundle and BIDS conversion).
@@ -39,13 +39,16 @@ Redistributed study-materials bundle (separate citation and licence): Sobeh, Aia
 
 - 14 participant(s); 14 SNIRF recording(s); task(s): rest; device (sidecar): TechEn CW6; sampling 50.0 Hz (all raw SNIRF signal samples preserved unchanged; details in Conversion below).
 
-## Contents of this copy
+## Contents
 
-- Recordings converted: 14 of 14 selected (snirf files in the release); subjects: 14; total duration: 1.173 h.
+- Recordings converted: 14 of 14 selected (SNIRF files in the release); subjects: 14; total duration: 1.173 h.
+- Every recording has 68 channels (34 source-detector pairs × 2 wavelengths) sampled continuously at 50.0 Hz.
+- The exact on-disk layout is: `LICENSE`; `dataset_description.json`; `participants.tsv`; `participants.json`; `README`; `CHANGES`; `sourcedata/README`; `sourcedata/LICENCE-source.txt`; `sourcedata/NITRC_BSD_LICENSE.txt`; `sourcedata/mendeley_8h3693r3rc/Study_Materials/` (47 unpacked files); `sourcedata/paper/`; `code/`; 14 `sub-*/nirs/` recording directories; and `derivatives/neuralreport/` (4 QC files).
+- There are no event tables: 0 event markers and 0 `*_events.tsv` files.
 - fNIRS recording files found by the census, by format: {'snirf': 8, 'added_from_listing': 6}. Only the snirf files were converted.
 - 6 snirf files missing from the census inventory (same name and size as another file but different content) were found in the archive listing and converted.
 - Other files in the release, not converted (file type: count, from the census inventory): {'r': 7, 'xlsx': 6, 'ds_store': 5, 'png': 3, 'rhistory': 1}. They stay available from the source repository.
-- The Mendeley Data v2 package's R analysis scripts (`Study_Materials/code/*.R`), result tables, figures (`Figures/*.png`), and documentation files (`README.md`, `DATA_SOURCE.md`) are not converted into BIDS data, derivatives, or event files, and the upstream NITRC synthetic-HRF recordings (`resting_hrf_*.snirf`) are not part of Mendeley Data v2 or this deposit. The unpacked, scrubbed `Study_Materials/` directory retained under `sourcedata/mendeley_8h3693r3rc/` keeps the 14 SNIRF recordings, 7 `.R` scripts, `README.md`, `DATA_SOURCE.md`, and TSV header stubs (xlsx/xls/numbers tables, PNG figures, and macOS metadata files were removed; see `CHANGES` 1.0.13–1.0.14).
+- The Mendeley Data v2 package's R analysis scripts (`Study_Materials/code/*.R`), result tables, figures (`Figures/*.png`), and documentation files (`README.md`, `DATA_SOURCE.md`) are not converted into BIDS data, derivatives, or event files, and the upstream NITRC synthetic-HRF recordings (`resting_hrf_*.snirf`) are not part of Mendeley Data v2 or this deposit. The unpacked, scrubbed `Study_Materials/` directory retained under `sourcedata/mendeley_8h3693r3rc/` contains 47 files: 14 SNIRF recordings, 7 `.R` scripts, `README.md`, `DATA_SOURCE.md`, and 24 TSV result tables (xlsx/xls/numbers tables, PNG figures, and macOS metadata files were removed; see `CHANGES` 1.0.13–1.0.14).
 - Tasks (BIDS task labels): rest.
 - Wavelengths (census, nm): 690; 830.
 - Signal type (census): raw CW intensity (SNIRF dataType 1).

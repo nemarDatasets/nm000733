@@ -1,4 +1,4 @@
-"""Part B: harvest beyond Zenodo, one source per Job (anonymous, public endpoints only).
+"""Part B: harvest beyond Zenodo, one source per task (anonymous, public endpoints only).
 
     python3 harvest_sources.py SOURCE OUT_DIR
 
