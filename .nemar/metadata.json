@@ -1,10 +1,10 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)",
-  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (about 1.17 hours in total, TechEn CW6, 50 Hz) with no event markers. The recordings originate from the open-access NITRC resting-state dataset of von Lühmann and colleagues and were redistributed in a Mendeley Data package supporting a study on phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The deposit preserves the raw SNIRF signal samples and adds BIDS sidecars and an automated quality-control summary.",
-  "methods_description": "Resting-state fNIRS was recorded from 14 participants with a TechEn CW6 continuous-wave system sampled at 50 Hz. The SNIRF recordings were converted to BIDS-NIRS with raw signal samples unchanged and measurement dates coarsened to the year. A quality-control summary was generated across all recordings.",
-  "license": "CC-BY-4.0 (Mendeley Data v2 bundle and BIDS conversion materials; Creative Commons Attribution 4.0 International); generic BSD License retained for the 14 original NITRC Dataset I / resting_state_1 fNIRS recordings (see LICENSE)",
+  "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise",
+  "description": "A BIDS-NIRS conversion of fourteen continuous-wave resting-state fNIRS recordings (TechEn CW6, 50 Hz, 690/830 nm, about 1.17 h in total). The recordings originate from the NITRC resting-state dataset of von Lühmann et al. (2020) and were redistributed in a Mendeley Data package supporting a study of phase-restricted wavelet detection of event-related fNIRS responses. The study addresses calibrated, latency-robust detection under physiological noise. The deposit contains raw SNIRF data with BIDS sidecars and a quality-control summary.",
+  "methods_description": "Fourteen participants underwent resting-state continuous-wave fNIRS recording with a TechEn CW6 system at 50 Hz and wavelengths of 690 and 830 nm. The original SNIRF samples were preserved unchanged and converted to BIDS-NIRS. The conversion coarsened the measurement dates and added an automated quality-control summary.",
+  "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
     "von Lühmann, Alexander": {},
@@ -22,9 +22,6 @@
       "term": "resting state"
     },
     {
-      "term": "near-infrared spectroscopy"
-    },
-    {
       "term": "wavelet detection"
     },
     {
@@ -35,6 +32,11 @@
     },
     {
       "term": "SNIRF"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     }
   ],
   "related_identifiers": [
@@ -92,5 +94,5 @@
     ".yml",
     ".zip"
   ],
-  "source_hash": "81b7d3976e12b222b46f48ce60bd16bcadf3c49fd35f6b49f008bf825fe0ab15"
+  "source_hash": "5ea053c89d18005698378d8d8e47b54cb1ad7d9c7110bf49975fc6d960a0f24c"
 }
