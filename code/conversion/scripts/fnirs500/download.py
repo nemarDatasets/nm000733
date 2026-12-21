@@ -1,14 +1,14 @@
 """Part D: checksummed, resumable streaming downloads of VERIFIED_TS open datasets.
 
-    python3 download.py MANIFEST.jsonl LANE [--cap-tb N] [--floor-tb 20] [--threads 4]
+    python3 download.py MANIFEST.jsonl STREAM [--cap-tb N] [--floor-tb 20] [--threads 4]
 
 MANIFEST rows: {cid, source, target_dir, total_bytes, files: [{name, url, size, checksum}]}; a downloader takes rows whose
-`lane` == LANE, smallest datasets first (largest last). Per file: stream to <path>.part (Range-resume when the server
+`stream` == STREAM, smallest datasets first (largest last). Per file: stream to <path>.part (Range-resume when the server
 supports it), hash while streaming (md5/sha256 from the repository; size-only when none is published), atomic rename on
 match, mismatch -> <path>.bad-<stamp> kept aside and the file retried once. Per dataset: receipt.json (+ DONE when every
 file verified). Global guards, checked before every dataset: free space on the group Ceph >= floor (default 20 TB,
-PAUSED_FLOOR_<lane> written) and, only when --cap-tb is given, bytes claimed by all lanes <= cap (PAUSED_CAP_<lane>).
-There is no default cap (the 2 TB default was lifted on 2026-11-03; it paused lanes on other lanes' claims).
+PAUSED_FLOOR_<stream> written) and, only when --cap-tb is given, bytes claimed by all streams <= cap (PAUSED_CAP_<stream>).
+There is no default cap (the 2 TB default was lifted on 2026-11-03; it paused streams on other streams' claims).
 """
 import concurrent.futures as cf
 import hashlib
@@ -24,17 +24,17 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import UA, log, R5, claim_key, dataset_identity, _ident_from_key  # noqa: E402,F401
+from common import UA, log, PUBLIC_ROOT, claim_key, dataset_identity, _ident_from_key  # noqa: E402,F401
 
-MAN, LANE = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 and not sys.argv[1].startswith('-') else (None, None)
+MAN, STREAM = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 and not sys.argv[1].startswith('-') else (None, None)
 args = sys.argv[3:] if MAN else []
 CAP = float(args[args.index('--cap-tb') + 1]) * 1e12 if '--cap-tb' in args else float('inf')
 FLOOR = float(args[args.index('--floor-tb') + 1]) * 1e12 if '--floor-tb' in args else 20e12
 THREADS = int(args[args.index('--threads') + 1]) if '--threads' in args else 4
 MAXDS = float(args[args.index('--max-dataset-gb') + 1]) * 1e9 if '--max-dataset-gb' in args else float('inf')
 MINDS = float(args[args.index('--min-dataset-gb') + 1]) * 1e9 if '--min-dataset-gb' in args else 0
-DATA = os.path.join(R5, 'data')
-LEDGER = os.path.join(R5, 'download', 'ledger')
+DATA = os.path.join(PUBLIC_ROOT, 'data')
+LEDGER = os.path.join(PUBLIC_ROOT, 'download', 'ledger')
 if MAN:
     os.makedirs(DATA, exist_ok=True)
     os.makedirs(LEDGER, exist_ok=True)
@@ -48,7 +48,7 @@ def claimed_identities(exclude_key=None):
 
 
 def committed_bytes():
-    """Bytes claimed by every lane: sum of total_bytes of datasets with a claim file (started or done)."""
+    """Bytes claimed by every stream: sum of total_bytes of datasets with a claim file (started or done)."""
     tot = 0
     for fn in os.listdir(LEDGER):
         if fn.endswith('.claim'):
@@ -291,9 +291,9 @@ def fetch_file(f, target):
 
 def main():
     rows = [json.loads(x) for x in open(MAN) if x.strip()]
-    rows = [r for r in rows if r.get('lane') == LANE and MINDS < r['total_bytes'] <= MAXDS or (MINDS == 0 and r.get('lane') == LANE and r['total_bytes'] == 0)]
-    rows.sort(key=lambda r: r['total_bytes'], reverse=bool(os.environ.get('LARGEST_FIRST')))   # helper lanes work from the other end
-    log('lane', LANE, 'datasets', len(rows), 'bytes', sum(r['total_bytes'] for r in rows), 'cap', CAP, 'floor', FLOOR)
+    rows = [r for r in rows if r.get('stream') == STREAM and MINDS < r['total_bytes'] <= MAXDS or (MINDS == 0 and r.get('stream') == STREAM and r['total_bytes'] == 0)]
+    rows.sort(key=lambda r: r['total_bytes'], reverse=bool(os.environ.get('LARGEST_FIRST')))   # helper streams work from the other end
+    log('stream', STREAM, 'datasets', len(rows), 'bytes', sum(r['total_bytes'] for r in rows), 'cap', CAP, 'floor', FLOOR)
     for r in rows:
         key = claim_key(r['cid'])
         claim = os.path.join(LEDGER, key + '.claim')
@@ -315,12 +315,12 @@ def main():
                 log('claimed under another cid spelling, skip', r['cid'])
                 continue
             if CAP != float('inf') and committed_bytes() + r['total_bytes'] > CAP:
-                open(os.path.join(R5, 'download', f'PAUSED_CAP_{LANE}'), 'w').write(
+                open(os.path.join(PUBLIC_ROOT, 'download', f'PAUSED_CAP_{STREAM}'), 'w').write(
                     f"{time.strftime('%FT%TZ', time.gmtime())} cap {CAP} reached; next {r['cid']} {r['total_bytes']} bytes not started\n")
                 log('CAP reached; stop before', r['cid'])
                 break
             if free_bytes() - r['total_bytes'] < FLOOR:
-                open(os.path.join(R5, 'download', f'PAUSED_FLOOR_{LANE}'), 'w').write(
+                open(os.path.join(PUBLIC_ROOT, 'download', f'PAUSED_FLOOR_{STREAM}'), 'w').write(
                     f"{time.strftime('%FT%TZ', time.gmtime())} free {free_bytes()} - {r['total_bytes']} < floor {FLOOR}\n")
                 log('FLOOR reached; stop before', r['cid'])
                 break
@@ -330,7 +330,7 @@ def main():
                 log('claimed concurrently by another Job, skip', r['cid'])
                 continue
             with os.fdopen(fd, 'w') as fh:
-                json.dump({'cid': r['cid'], 'total_bytes': r['total_bytes'], 'lane': LANE, 'job': os.environ.get('JOB_NAME'),
+                json.dump({'cid': r['cid'], 'total_bytes': r['total_bytes'], 'stream': STREAM, 'job': os.environ.get('JOB_NAME'),
                            'time': time.strftime('%FT%TZ', time.gmtime())}, fh)
         os.makedirs(r['target_dir'], exist_ok=True)
         t0 = time.time()
@@ -354,7 +354,7 @@ def main():
         if ok:
             open(done, 'w').write(rec['time'] + '\n')
         log('dataset', r['cid'], 'ok' if ok else 'INCOMPLETE', rec['bytes'], 'bytes', rec['seconds'], 's')
-    log('lane done', LANE)
+    log('stream done', STREAM)
 
 
 if __name__ == '__main__':

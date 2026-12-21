@@ -1,11 +1,11 @@
-"""Literature lane at larger scale (Europe PMC OA full text, fNIRS 2015-2026). Wraps scripts/fnirs/literature.py.
+"""Literature stream at larger scale (Europe PMC OA full text, fNIRS 2015-2026). Wraps scripts/fnirs/literature.py.
 
     python3 literature500.py search OUT
     python3 literature500.py fulltext OUT SHARD NSHARDS
     python3 literature500.py merge OUT
 
-Differences from the bounded 1103 lane: no repository-name requirement (every OA fNIRS paper 2015-2026 with full text),
-plus a brain-context "near-infrared spectroscopy" query and preprints. Cache: reads the previous lane's cache
+Differences from the bounded 0103 stream: no repository-name requirement (every OA fNIRS paper 2015-2026 with full text),
+plus a brain-context "near-infrared spectroscopy" query and preprints. Cache: reads the previous stream's cache
 (R/literature/cache) first, writes new bodies to OUT/cache.
 """
 import hashlib

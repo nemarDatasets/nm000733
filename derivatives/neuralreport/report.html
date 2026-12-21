@@ -1155,7 +1155,7 @@ onReady(() => {
     const saved = localStorage.getItem(KEY);
     if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
   } catch (e) {
-    /* localStorage unavailable (private mode / disabled cookies) */
+    /* localStorage unavailable (incognito mode / disabled cookies) */
   }
   updateIcon();
   if (themeBtn) {

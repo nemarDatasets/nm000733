@@ -287,7 +287,7 @@ def checksums(group, exts, names, verified_files):
     if verified_files:
         return 'yes', f'repository checksums verified for {verified_files} files at download'
     if any(CHECKSUM_FILE.search(e or '') for e in exts) or any(CHECKSUM_FILE.search(os.path.basename(n)) for n in names):
-        return 'yes', 'checksum file in the deposit'
+        return 'yes', 'checksum file in the release_upload'
     if group in CHECKSUM_REPOS:
         return 'yes', CHECKSUM_REPOS[group]
     return 'no', 'no checksum file and none in the repository API'

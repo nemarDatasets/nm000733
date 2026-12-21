@@ -2,10 +2,10 @@
 """Date + header scan (read-only). For every text file of a tree (or of a file list) count date strings whose DAY is not 01
 with the standard date patterns (dd Mon yyyy, Mon dd yyyy, yyyy-mm-dd, dd/mm/yyyy, compact yyyymmdd) plus dd.mm.yy(yy);
 read EDF headers (patient, recording, startdate) and BrainVision .vmrk 'New Segment' timestamps. Matched values are NEVER printed:
-only file, pattern name and count. Usage: fnirs_datescan.py <tree> [--files listfile]
+only file, pattern name and count. Usage: release_datescan.py <tree> [--files listfile]
 Prints DATESCAN hits=<n> files=<m> edf_bad=<k> and exits 0.
-Allowlist (exact literal only, no pattern widening): the campaign directory name 'ieeg-nemar-20261005' (our packaging text in
-nm000516/nm000470 provenance lines; not a recording or personal date) is blanked before matching."""
+Allowlist (exact literal only, no pattern widening): the release directory name 'ieeg-NEMAR-20260105' (our packaging text in
+nemar-dataset/nemar-dataset provenance lines; not a recording or personal date) is blanked before matching."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PATS = [
@@ -57,8 +57,8 @@ for p in walk():
     if p.endswith(BIN_SKIP) or not is_text(p): continue
     ntext += 1
     t = open(p, "rb").read().decode("utf-8", "replace")
-    t = t.replace("ieeg-nemar-20261005", "ieeg-nemar-CAMPAIGN")
-    # fNIRS lane (05 Nov): numeric TSV cells (onsets/durations like 58.20800931) are not dates; DOIs carry posting dates
+    t = t.replace("ieeg-NEMAR-20260105", "ieeg-NEMAR-release")
+    # fNIRS stream (05 Nov): numeric TSV cells (onsets/durations like 58.20800931) are not dates; DOIs carry posting dates
     if p.endswith(".tsv"):
         t = "\n".join("\t".join("" if re.fullmatch(r"[-+]?\d+(\.\d+)?([eE][-+]?\d+)?", c.strip()) else c for c in l.split("\t")) for l in t.splitlines())
     t = re.sub(r"\b10\.\d{4,9}/[^\s\"'<>]+", " ", t)

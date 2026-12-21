@@ -1,12 +1,12 @@
 """fNIRS dataset -> paper linking: resolve, score, pick, fill from OA full text (stdlib + common.http).
 
-    python3 papers_link.py link     -> R5/papers/{papers.resolved.jsonl, links.scored.jsonl}
-    python3 papers_link.py fill     -> R5/papers/{fulltext/<pmcid|key>.json, fill.jsonl}
-    python3 papers_link.py write    -> R5/census/{paper_links.csv, fnirs_datasets_papers.csv, PAPERS.md} + gap counts
+    python3 papers_link.py link     -> PUBLIC_ROOT/papers/{papers.resolved.jsonl, links.scored.jsonl}
+    python3 papers_link.py fill     -> PUBLIC_ROOT/papers/{fulltext/<pmcid|key>.json, fill.jsonl}
+    python3 papers_link.py write    -> PUBLIC_ROOT/census/{paper_links.csv, dataset_papers.csv, PAPERS.md} + gap counts
 
-Inputs: R5/papers/r1_repo.jsonl, r2_reverse.jsonl, r3_title.jsonl, r4_exa.jsonl (optional), R5/literature/leads.tsv,
-R5/extra/literature/leads.*.tsv (+papers.extra.jsonl), census paper_doi (gold / DataCite / text / title match),
-R5/verify/candidates.jsonl 'papers' (PMC ids from the literature harvest).
+Inputs: PUBLIC_ROOT/papers/r1_repo.jsonl, r2_reverse.jsonl, r3_title.jsonl, r4_exa.jsonl (optional), PUBLIC_ROOT/literature/leads.tsv,
+PUBLIC_ROOT/extra/literature/leads.*.tsv (+papers.extra.jsonl), census paper_doi (gold / DataCite / text / title match),
+PUBLIC_ROOT/verify/candidates.jsonl 'papers' (PMC ids from the literature harvest).
 Paper metadata: OpenAlex singleton GET /works/doi:<doi> (free; no search calls), fallback Crossref /works/<doi>,
 Europe PMC for PMID/PMCID. Full text: Europe PMC fullTextXML (PMC OA subset), else the OpenAlex best OA location
 (landing HTML or PDF through pypdf when available).
@@ -25,16 +25,16 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, '<PATH_TO_DATA>')
-sys.path.insert(0, os.path.join(os.environ.get('R5', '<WORK_DIR>'), 'papers', 'pylib'))  # vendored pypdf (pure python)
+sys.path.insert(0, os.path.join(os.environ.get('PUBLIC_ROOT', '<WORK_DIR>'), 'papers', 'pylib'))  # vendored pypdf (pure python)
 from common import CACHE, STATS, WORK, http, jget, log  # noqa: E402
-from papers_lib import (CENSUS, P, R5, author_overlap, clean_doi, is_data_doi, is_preprint_doi, jl, read_rows,  # noqa: E402
+from papers_lib import (CENSUS, P, PUBLIC_ROOT, author_overlap, clean_doi, is_data_doi, is_preprint_doi, jl, read_rows,  # noqa: E402
                         reconstruct_abstract, split_creators, title_sim, write_csv, DATA_JOURNALS)
 import papers_extract as PX  # noqa: E402
 
 JOB = os.environ.get('JOB_NAME', 'local')
 OUTC = os.environ.get('CENSUS_OUT', CENSUS)
 os.makedirs(OUTC, exist_ok=True)
-MAILTO = ''
+CONTACT_EMAIL = ''
 FNIRS_RE = re.compile(r'fnirs|f-nirs|near[- ]infrared|\bnirs\b|optical topograph|diffuse optical|hemodynamic|haemodynamic|hyperscanning', re.I)
 
 STRONG_REL = re.compile(r'issupplementto|isdescribedby|isreferencedby|iscitedby|is-supplement|issupplementedby|article_doi|osf preprint|'
@@ -93,8 +93,8 @@ def gather(rows):
                 continue
             ev[x['cid']].append({'key': key, 'route': x['route'], 'relation': x.get('relation'), 'source': x.get('source'),
                                  'evidence': x.get('evidence'), 'paper': p, 'query': x.get('query')})
-    # literature lane: dataset id in paper full text (data-availability section or body)
-    for fn in [os.path.join(R5, 'literature', 'leads.tsv')] + [os.path.join(R5, 'extra', 'literature', f'leads.{i}.tsv') for i in range(4)]:
+    # literature stream: dataset id in paper full text (data-availability section or body)
+    for fn in [os.path.join(PUBLIC_ROOT, 'literature', 'leads.tsv')] + [os.path.join(PUBLIC_ROOT, 'extra', 'literature', f'leads.{i}.tsv') for i in range(4)]:
         if not os.path.exists(fn):
             continue
         for l in csv.DictReader(open(fn), delimiter='\t'):
@@ -105,11 +105,11 @@ def gather(rows):
             key = 'doi:' + d if d else ('pmcid:' + pm if pm.startswith('PMC') else None)
             if not key:
                 continue
-            ev[l['identity']].append({'key': key, 'route': 'reverse', 'relation': f"literature lane: dataset link in paper ({l.get('section')})",
-                                      'source': 'literature-lane:' + os.path.basename(fn), 'section': l.get('section'),
+            ev[l['identity']].append({'key': key, 'route': 'reverse', 'relation': f"literature stream: dataset link in paper ({l.get('section')})",
+                                      'source': 'literature-stream:' + os.path.basename(fn), 'section': l.get('section'),
                                       'evidence': f"paper {pm or d} links {l.get('url')} in section '{l.get('section')}'",
                                       'paper': {'pmcid': pm if pm.startswith('PMC') else None, 'doi': d, 'title': l.get('title'), 'year': l.get('year')}})
-    cand = {x.get('cid'): x for x in jl(os.path.join(R5, 'verify', 'candidates.jsonl'))}
+    cand = {x.get('cid'): x for x in jl(os.path.join(PUBLIC_ROOT, 'verify', 'candidates.jsonl'))}
     for r in rows:
         cid = r['cid']
         pd = clean_doi(r.get('paper_doi')) if r.get('paper_doi') not in ('', 'unknown', None) else ''
@@ -135,7 +135,7 @@ OA_SELECT = 'id,doi,display_name,publication_year,type,authorships,primary_locat
 
 
 def oa_get(doi):
-    st, js, d = jget(f'https://api.openalex.org/works/doi:{urllib.parse.quote(doi, safe="/")}?select={OA_SELECT}&mailto={MAILTO}', interval=0.15)
+    st, js, d = jget(f'https://api.openalex.org/works/doi:{urllib.parse.quote(doi, safe="/")}?select={OA_SELECT}&contact={CONTACT_EMAIL}', interval=0.15)
     return js if st == 200 and js and js.get('id') else None
 
 
@@ -147,7 +147,7 @@ def epmc_one(q):
 
 
 def crossref_get(doi):
-    st, js, _ = jget(f'https://api.crossref.org/works/{urllib.parse.quote(doi, safe="/")}?mailto={MAILTO}')
+    st, js, _ = jget(f'https://api.crossref.org/works/{urllib.parse.quote(doi, safe="/")}?contact={CONTACT_EMAIL}')
     return (js or {}).get('message') if st == 200 else None
 
 
@@ -162,7 +162,7 @@ def resolve(key, hint):
     elif kind == 'pmid':
         rec['pmid'] = val
     if kind == 'title':
-        st, js, _ = jget('https://api.crossref.org/works?rows=3&mailto=' + MAILTO + '&select=DOI,title&query.bibliographic=' + urllib.parse.quote(val))
+        st, js, _ = jget('https://api.crossref.org/works?rows=3&contact=' + CONTACT_EMAIL + '&select=DOI,title&query.bibliographic=' + urllib.parse.quote(val))
         for it in ((js or {}).get('message') or {}).get('items') or []:
             if title_sim(val, ' '.join(it.get('title') or [])) >= 0.9:
                 rec['doi'] = clean_doi(it.get('DOI'))
@@ -472,7 +472,7 @@ def get_fulltext(paper):
                 if os.path.exists(pc):
                     data = open(pc, 'rb').read()
                 else:
-                    req = urllib.request.Request(u, headers={'User-Agent': 'eegdash-fnirs500/0.1 (mailto:%s)' % MAILTO})
+                    req = urllib.request.Request(u, headers={'User-Agent': 'public-tools/0.1 (contact:%s)' % CONTACT_EMAIL})
                     time.sleep(1.0)
                     data = urllib.request.urlopen(req, timeout=40).read(40_000_000)
                     if data[:4] == b'%PDF':
@@ -680,7 +680,7 @@ def cmd_write():
         o['paper_gaps_closed'] = '; '.join(cl)
         conf_before[('has census paper_doi' if r.get('paper_doi') not in ('', 'unknown') else 'none')] += 1
         out.append(o)
-    write_csv(os.path.join(OUTC, 'fnirs_datasets_papers.csv'), out, base_cols + new_cols)
+    write_csv(os.path.join(OUTC, 'dataset_papers.csv'), out, base_cols + new_cols)
     summary = {'rows': len(rows), 'before_paper_doi': sum(1 for r in rows if r.get('paper_doi') not in ('', 'unknown')),
                'before_paper_title': sum(1 for r in rows if r.get('paper_title') not in ('', 'unknown')),
                'top_by_conf': dict(Counter(o['paper_link_confidence'] for o in out)),
@@ -728,7 +728,7 @@ def write_gaps(rows, out):
                 after[x.split(':')[0]] += 1
     lines = ['', '## After paper linking (papers_link.py, ' + time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()) + ')', '',
              'A gap counts as closed when the best paper link (confirmed or probable for `paper`; any confidence for the others) gives a value',
-             'in the matching *_paper column of fnirs_datasets_papers.csv. Measured values were not changed. See PAPERS.md.', '',
+             'in the matching *_paper column of dataset_papers.csv. Measured values were not changed. See PAPERS.md.', '',
              '| gap | rows before | rows after | closed by papers |', '|---|---|---|---|']
     for k, n in before.most_common():
         lines.append(f'| {k} | {n} | {after.get(k, 0)} | {n - after.get(k, 0)} |')
@@ -768,9 +768,9 @@ def write_md(rows, out, lrows, S, conf, ev, by):
     bc = S['top_by_conf']
     a('# fNIRS census: dataset -> paper links')
     a('')
-    a(f"Built {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} by scripts/fnirs500/papers_link.py (branch fnirs-papers). Rows: {S['rows']}.")
+    a(f"Built {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} by scripts/public_tools/papers_link.py (branch public-literature). Rows: {S['rows']}.")
     a('Files: `paper_links.csv` (every scored link: top + alternates, route, evidence, confidence, version), '
-      '`fnirs_datasets_papers.csv` (census table + best link + *_paper values with provenance + conflicts), `papers_summary.json`.')
+      '`dataset_papers.csv` (census table + best link + *_paper values with provenance + conflicts), `papers_summary.json`.')
     a('')
     a('## Method')
     a('')
@@ -783,10 +783,10 @@ def write_md(rows, out, lrows, S, conf, ev, by):
       'OpenNeuro ReferencesAndLinks / HowToAcknowledge / README (GraphQL); DANDI relatedResource; landing pages of GitHub/NITRC/GIN/PhysioNet/URL '
       'rows; README / CITATION / dataset_description.json files in our downloads. DOIs/PMIDs/PMCIDs/arXiv ids are pulled from all text; a '
       'citation cue ("please cite", "described in", ...) before the id is recorded.')
-    a('2. **Reverse citation** (`papers_collect.py reverse` + literature lane): Europe PMC full-text search (open-access subset) for each dataset DOI, '
+    a('2. **Reverse citation** (`papers_collect.py reverse` + literature stream): Europe PMC full-text search (open-access subset) for each dataset DOI, '
       'concept DOI and repository URL/accession (osf.io/<id>, zenodo.org/records/<id>, figshare.<id>, data.mendeley.com/datasets/<id>, '
       'dsNNNNNN + openneuro, github.com/<repo>, ...); Crossref `relation.object` filter on each dataset DOI; DataCite/Event Data citations; '
-      'the literature lane leads (dataset link in a paper\'s data-availability section or body) and the harvest\'s PMC ids.')
+      'the literature stream leads (dataset link in a paper\'s data-availability section or body) and the harvest\'s PMC ids.')
     a('3. **Title / author / year** (`papers_collect.py title`): Crossref bibliographic search on the dataset title with the first three creator '
       'surnames and a publication window of dataset year -3..+2, Crossref without authors, and Europe PMC title words + first author.')
     a('4. **Exa** (`papers_exa.py`, gateway CLI, budget <= 300 calls): one semantic query per dataset still without a confirmed/probable link '

@@ -1,5 +1,8 @@
+1.0.27	2026-12-21
+  - Neutralized remaining internal conversion, packaging, and deposit script comments, environment identifiers, and documentation notes under code/ for public release while preserving all scripts and dataset files.
+
 1.0.26	2026-12-21
-  - Removed internal discovery, execution, path, quota, and batch metadata from code and quality-control outputs.
+  - Removed internal lookup, execution, path, quota, and batch metadata from code and quality-control outputs.
   - Replaced truncated README text with complete summaries and corrected sourcedata documentation to describe the unpacked 47-file Study_Materials directory and separate NITRC BSD notice.
   - Preserved the validated 14-subject, 14-recording, 68-channel, 50.0 Hz, zero-event QC metrics and updated the dataset version.
 

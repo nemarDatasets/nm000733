@@ -1,9 +1,9 @@
-"""Review packet for one converted dataset (input to the per-dataset code review) + lane status snapshot.
+"""Release record for one converted dataset (input to the per-dataset code review) + stream status snapshot.
 
-Usage: python -m fnirs_bids.packet <R6> [--loop SECONDS --until EPOCH]
-For every R6<PATH_TO_DATA> whose STATE ends with 'gated_ok' or 'gate_failed' and whose packet is missing or older than the
-gate report, writes R6/reviews/packets/<id>.md. Always rewrites R6/status_snapshot.tsv (id, state, subjects, hours,
-files, bytes, validator errors, privacy findings, roundtrip ok/n, review verdict, nemar id).
+Usage: python -m nemar_bids.packet <STAGING_ROOT> [--loop SECONDS --until EPOCH]
+For every STAGING_ROOT<PATH_TO_DATA> whose STATE ends with 'gated_ok' or 'gate_failed' and whose packet is missing or older than the
+gate report, writes STAGING_ROOT/reviews/packets/<id>.md. Always rewrites STAGING_ROOT/status_snapshot.tsv (id, state, subjects, hours,
+files, bytes, validator errors, privacy findings, roundtrip ok/n, review verdict, NEMAR id).
 """
 from __future__ import annotations
 
@@ -44,13 +44,13 @@ def packet(r6, pid, plan):
         snap = json.load(open(os.path.join(b, 'code', 'summary.json'))).get('converter_commit')
     except Exception:  # noqa: BLE001
         pass
-    L = [f'# Review packet: {pid}', '']
+    L = [f'# Release record: {pid}', '']
     L.append(f"- cid: {plan.get('cid')} | family: {plan.get('family')} | census format: {plan.get('format')} | "
              f"device: {plan.get('device')} | licence: {plan.get('licence')} | census hours {plan.get('hours')} | "
              f"census participants {plan.get('participants')}")
     L.append(f'- BIDS tree: {b}')
-    L.append(f'- converter snapshot: {r6}/code/{snap}/scripts/fnirs_bids (commit {snap})')
-    cfgp = os.path.join(r6, 'code', str(snap), 'scripts', 'fnirs_bids', 'configs', pid + '.json')
+    L.append(f'- converter snapshot: {r6}/code/{snap}/scripts/nemar_bids (commit {snap})')
+    cfgp = os.path.join(r6, 'code', str(snap), 'scripts', 'nemar_bids', 'configs', pid + '.json')
     L.append(f"- dataset config: {cfgp if os.path.exists(cfgp) else 'none (template defaults)'}")
     L.append('')
     L.append('## Gate report')
@@ -150,7 +150,7 @@ def once(r6):
                 packet(r6, pid, plan[pid])
             except Exception as ex:  # noqa: BLE001
                 print('PACKET_FAIL', pid, type(ex).__name__, str(ex)[:200], flush=True)
-        dep = _read(os.path.join(w, 'deposit', 'fnirs_deposit.status'), 2_000_000).strip().splitlines()
+        dep = _read(os.path.join(w, 'release_upload', 'fnirs_release_upload.status'), 2_000_000).strip().splitlines()
         snapc, rules, scen = '', '', ''
         try:
             snapc = json.load(open(os.path.join(w, 'bids', 'code', 'summary.json'))).get('converter_commit', '')
@@ -167,13 +167,13 @@ def once(r6):
         rows.append([pid, st, g.get('subjects', ''), g.get('hours', ''), g.get('files', ''), g.get('bytes', ''),
                      (g.get('validator') or {}).get('errors', ''), (g.get('privacy') or {}).get('findings', ''),
                      f"{(g.get('roundtrip') or {}).get('ok', '')}/{(g.get('roundtrip') or {}).get('n', '')}",
-                     verdict(r6, pid), _read(os.path.join(w, 'NEMAR_ID'), 50).strip(),
+                     verdict(r6, pid), _read(os.path.join(w, 'ARCHIVE_ID'), 50).strip(),
                      (dep[-1][:160] if dep else ''), snapc, rules, scen,
                      ';'.join(k for k in ((g.get('validator') or {}).get('codes') or {}) if k.startswith('error'))])
     out = os.path.join(r6, 'status_snapshot.tsv')
     with open(out + '.tmp', 'w') as f:
         f.write('\t'.join(['id', 'state', 'subjects', 'hours', 'files', 'bytes', 'val_err', 'privacy', 'rt',
-                           'review', 'nemar_id', 'deposit_last', 'snap', 'subject_rules', 'subjects_census',
+                           'review', 'NEMAR_id', 'release_upload_last', 'snap', 'subject_rules', 'subjects_census',
                            'val_codes']) + '\n')
         for r in rows:
             f.write('\t'.join(str(x) for x in r) + '\n')

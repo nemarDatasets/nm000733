@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """fNIRS census, curation pass: optode/channel POSITION evidence, short channels and data units per record.
 
-Read-only on R5/data. Runs as a batch position scan (census_run.sh positions N). One JSON per record in <out>/rec/.
+Read-only on PUBLIC_ROOT/data. Runs as a batch position scan (census_run.sh positions N). One JSON per record in <out>/rec/.
 
 For every downloaded record the scanner lists all files (archives included, nested up to depth 3) and:
   * classifies file NAMES that carry positions: BIDS *_optodes.tsv / *_coordsystem.json, NIRx *_probeInfo.mat / *.tpl /
@@ -13,7 +13,7 @@ For every downloaded record the scanner lists all files (archives included, nest
     MNI-like head), up to 2 NIRx .hdr / config (ShortBundles / ShortDetIndex), up to 3 *_nirs.json (ShortChannelCount),
     digpts.txt, and *MNI* tables (header only);
   * reads README / dataset_description text for stated position information (MNI, 10-20/10-10, digitiser).
-The build step (census_curation.py) turns these facts into position_class / mni_available / recovery_route.
+The build step (census_curation.py) turns these observations into position_class / mni_available / recovery_route.
 """
 import collections
 import json

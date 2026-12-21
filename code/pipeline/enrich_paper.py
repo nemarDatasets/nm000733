@@ -1,12 +1,12 @@
-"""Open-access paper PDF for a dataset deposit.
+"""Open-access paper PDF for a dataset release_upload.
 
 For each dataset id: the top paper link of census/paper_links.csv with confidence confirmed or probable. Its OA locations
 are read from Europe PMC (REST core: license, PMCID) and OpenAlex (oa_locations: license, version, pdf_url). A PDF is
 downloaded only when the licence of THAT location is one of CC-BY, CC-BY-SA, CC0 (redistribution allowed) or CC-BY-NC /
-CC-BY-NC-SA (recorded as non-commercial: allowed for this private, non-commercial copy). Anything else (ND, publisher
+CC-BY-NC-SA (recorded as non-commercial: allowed for this restricted, non-commercial copy). Anything else (ND, publisher
 licence, unknown) -> no PDF, citation only. Writes <out>/<id>/decision.json and, when allowed, <doi-slug>.pdf + LICENSE.txt.
 
-usage: python -m fnirs_bids.enrich_paper --out DIR --plan plan.tsv --links paper_links.csv id [id ...]
+usage: python -m nemar_bids.enrich_paper --out DIR --plan plan.tsv --links paper_links.csv id [id ...]
 """
 from __future__ import annotations
 
@@ -26,9 +26,9 @@ ALLOWED = {'cc-by': ('CC-BY', 'https://creativecommons.org/licenses/by/4.0/', 'r
            'cc-by-sa': ('CC-BY-SA', 'https://creativecommons.org/licenses/by-sa/4.0/', 'redistribution allowed'),
            'cc0': ('CC0', 'https://creativecommons.org/publicdomain/zero/1.0/', 'redistribution allowed'),
            'cc-by-nc': ('CC-BY-NC', 'https://creativecommons.org/licenses/by-nc/4.0/',
-                        'non-commercial redistribution allowed (private non-commercial copy)'),
+                        'non-commercial redistribution allowed (restricted non-commercial copy)'),
            'cc-by-nc-sa': ('CC-BY-NC-SA', 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-                           'non-commercial redistribution allowed (private non-commercial copy)')}
+                           'non-commercial redistribution allowed (restricted non-commercial copy)')}
 
 
 def norm_licence(s):
@@ -206,7 +206,7 @@ def resolve(pid, plan, links, out_dir, download=True):
                f'Source of the licence statement: {c["licence_source"]}; retrieved {d["time"]}.',
                'The PDF is included unchanged. Please cite the paper; the licence terms above apply to this file.']
         if c['licence'].startswith('cc-by-nc'):
-            lic.append('Non-commercial licence: included only because this deposit is private and non-commercial; '
+            lic.append('Non-commercial licence: included only because this release_upload is restricted and non-commercial; '
                        'remove before any public or commercial release.')
         with open(os.path.join(od, 'LICENSE.txt'), 'w') as fh:
             fh.write('\n'.join(lic) + '\n')

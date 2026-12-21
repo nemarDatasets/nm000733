@@ -1,11 +1,11 @@
-"""Next containers download wave: CONTAINER_TO_PEEK rows that no earlier wave queued and no lane claimed.
+"""Next containers download wave: CONTAINER_TO_PEEK rows that no earlier wave queued and no stream claimed.
 
     python3 next_wave.py MANIFEST.jsonl LEDGER_DIR OUT.jsonl QUEUED.jsonl [QUEUED.jsonl ...]
     python3 next_wave.py --auto CONTAINERS_DIR MANIFEST.jsonl LEDGER_DIR
 
 --auto (run after every decide pass by wave_loop.sh): queued = CONTAINERS_DIR/manifest/manifest-wave*.jsonl +
-CONTAINERS_DIR/manifest-recheck/manifest-r*.jsonl; new rows go to manifest-wave<N+1>.jsonl with lanes c<N+1>-<source>;
-nothing is written when no row is new. Prints {wave, path, rows, bytes, lanes}.
+CONTAINERS_DIR/manifest-recheck/manifest-r*.jsonl; new rows go to manifest-wave<N+1>.jsonl with streams c<N+1>-<source>;
+nothing is written when no row is new. Prints {wave, path, rows, bytes, streams}.
 
 MANIFEST.jsonl is manifest.py output for --class CONTAINER_TO_PEEK (current verify/verified.tsv). A row is kept when
 it has files, its cid and its dataset identity (common.dataset_identity: doi:/dataverse:/dryad:doi: spellings, case)
@@ -51,16 +51,16 @@ def write_next_wave(cdir, manifest, ledger):
     n = max(nums, default=0) + 1
     rows = next_wave(manifest, queued, ledger)
     if not rows:
-        return {'wave': None, 'path': None, 'rows': 0, 'bytes': 0, 'lanes': []}
+        return {'wave': None, 'path': None, 'rows': 0, 'bytes': 0, 'streams': []}
     for r in rows:
-        r['lane'] = f'c{n}-' + (r.get('lane') or 'other').split('-', 1)[-1]
+        r['stream'] = f'c{n}-' + (r.get('stream') or 'other').split('-', 1)[-1]
     path = os.path.join(cdir, 'manifest', f'manifest-wave{n}.jsonl')
     with open(path + '.tmp', 'w') as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + '\n')
     os.replace(path + '.tmp', path)
     return {'wave': n, 'path': path, 'rows': len(rows), 'bytes': sum(r.get('total_bytes') or 0 for r in rows),
-            'lanes': sorted({r['lane'] for r in rows})}
+            'streams': sorted({r['stream'] for r in rows})}
 
 
 if __name__ == '__main__' and sys.argv[1:2] == ['--auto']:
@@ -73,4 +73,4 @@ elif __name__ == '__main__':
             f.write(json.dumps(r, ensure_ascii=False) + '\n')
     os.replace(out_path + '.tmp', out_path)
     print(json.dumps({'rows': len(rows), 'bytes': sum(r.get('total_bytes') or 0 for r in rows),
-                      'by_lane': {ln: sum(1 for r in rows if r.get('lane') == ln) for ln in sorted({r.get('lane') for r in rows})}}))
+                      'by_stream': {ln: sum(1 for r in rows if r.get('stream') == ln) for ln in sorted({r.get('stream') for r in rows})}}))

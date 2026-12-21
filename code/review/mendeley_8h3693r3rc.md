@@ -43,7 +43,7 @@ resting recording. These are three P1 findings. Two need config, one needs code 
 - Mendeley states CC-BY-4.0 for the bundle. DATA_SOURCE.md says the files are "redistributed under the dataset's
   original open-access terms" and asks users to "confirm the current license at the source (NITRC) before further
   redistribution". Keep `License` CC-BY-4.0, which is the licence the source states. A `known_gaps` line (in proposal)
-  says the upstream terms govern. Authors to decide whether to check the NITRC licence before deposit.
+  says the upstream terms govern. Authors to decide whether to check the NITRC licence before release_upload.
 
 ### P2-2 Better source available: the original NITRC release
 - This bundle is a partial copy of an existing open dataset. The upstream release (per DATA_SOURCE.md) also holds the

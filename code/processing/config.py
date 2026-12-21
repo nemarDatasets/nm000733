@@ -1,7 +1,7 @@
 # MNE-BIDS-Pipeline-style settings for mendeley_8h3693r3rc (edit for your analysis).
 # Run: python code/processing/fnirs_pipeline.py --config code/processing/config.py
 
-bids_root = '../..'                 # this deposit's root, relative to this file
+bids_root = '../..'                 # this release_upload's root, relative to this file
 deriv_root = None                   # default: <bids_root>/derivatives/fnirs-pipeline
 subjects = 'all'
 sessions = 'all'

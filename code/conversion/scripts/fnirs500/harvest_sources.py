@@ -387,7 +387,7 @@ def hf():
         n = 0
         for x in j or []:
             add('hf:' + x.get('id'), 'search:' + t, title=x.get('id'), description=strip_html((x.get('cardData') or {}).get('pretty_name') or x.get('description') or ''),
-                keywords=x.get('tags') or [], gated=x.get('gated'), private=x.get('private'), url='https://huggingface.co/datasets/' + x.get('id'),
+                keywords=x.get('tags') or [], gated=x.get('gated'), restricted=x.get('restricted'), url='https://huggingface.co/datasets/' + x.get('id'),
                 n_files=len(x.get('siblings') or []), files=[{'name': s.get('rfilename')} for s in (x.get('siblings') or [])][:3000])
             n += 1
         qlog('search:' + t, st, None, n)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """fNIRS census curation audit: position class + per-row curation gaps, score and fix list.
 
-Inputs (all under R5/census, read-only): fnirs_datasets.csv (334 x 99), positions/rec/*.json (census_positions.py),
+Inputs (all under PUBLIC_ROOT/census, read-only): fnirs_datasets.csv (334 x 99), positions/rec/*.json (census_positions.py),
 measure3/rec/*.json (census.py measure, for units), qc_gold.tsv / gold.tsv (gold QC).
 Outputs: curation_gaps.csv (cid + curation columns), fnirs_datasets_curated.csv (joined copy), CURATION.md and
 dashboard_data.json (public-safe: no local paths) for docs/fnirs-census/dashboard.
@@ -349,7 +349,7 @@ GAP_DEFS = [
      'take age range/mean from participants.tsv or the paper'),
     ('sex', 'no sex split', lambda r, c: not known(r['sex_split']), 'take the sex split from participants.tsv or the paper'),
     ('duplicate', 'duplicate/mirror unresolved', lambda r, c: str(r['hours_src']).startswith('content duplicate') or 'content copy' in r['mirrors'],
-     'pick the canonical deposit (BIDS / largest / DOI) and mark the other as mirror'),
+     'pick the canonical release_upload (BIDS / largest / DOI) and mark the other as mirror'),
     ('short', 'short-channel presence unknown', lambda r, c: c['short_channels'] == 'unknown',
      'check the probe for 8 mm detectors (NIRx ShortBundles, SD distance < 15 mm) or the paper'),
     ('units', 'units unknown', lambda r, c: c['units'] == 'unknown', 'state raw intensity / OD / Hb; check table headers and the paper'),

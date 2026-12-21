@@ -60,7 +60,7 @@ BRAIN = re.compile(r'(?i)(brain|cortex|cortical|prefrontal|cerebral|neural|neuro
                    r'haemodynamic response|fnirs|optical topography|hyperscanning|head|scalp|eeg)')
 CHEMO = re.compile(r'(?i)\b(soil|wheat|grain|fruit|food|meat|milk|wood|plant|leaf|leaves|tea|coffee|seed|honey|olive|'
                    r'pharmaceutical tablets?|polymer|mineral|spectral library|chemometric|calibration transfer|corn|rice|'
-                   r'tobacco|oil|beer|wine|fish fillet|hyperspectral|remote sensing|satellite|astronom|galax|asteroid|planet)\b')
+                   r'tobacco|oil|beer|wine|fish fillet|hyperspectral|remote sensing|satellite|astronom|galax|asteroid|celestial body)\b')
 DERIV_NAME = re.compile(r'(?i)(beta|glm|block[-_ ]?av|average|grand[-_ ]?mean|features?|connectivity|stats?|statistic|'
                         r'summary|results?|anova|t[-_]?map|contrast|activation|questionnaire|behaviou?r)')
 PART = re.compile(r'(?i)(\d{1,4})\s+(?:\w+\s+){0,3}?(participants|subjects|volunteers|adults|children|infants|neonates|'
@@ -247,7 +247,7 @@ for cid, c in cands.items():
         cls, why = 'NO_DATA_FILES', 'code repository without dataset wording (not listed)'
     elif l.get('share_status') in ('RESTRICTED', 'EMBARGO') or l.get('can_view') is False:
         cls, why = 'GATED', f"ScienceDB shareStatus={l.get('share_status')} canView={l.get('can_view')}"   # every file 403
-    elif st in (401, 403, 'gated_login') or re.search(r'(?i)restricted|embargo|private|gated|closed|controlled', str(access)) \
+    elif st in (401, 403, 'gated_login') or re.search(r'(?i)restricted|embargo|restricted|gated|closed|controlled', str(access)) \
             or (files and all(f.get('restricted') for f in files)):
         cls, why = 'GATED', f'access={access or st}'
     elif signal and st == 'landing_html' and l.get('landing_gated_words') and not strong:
@@ -359,9 +359,9 @@ for k, rs in sig.items():
         for x in rs[1:]:
             mark_dup(x, rs[0]['cid'], 'identical file names+sizes')
 # Public mirrors: on<6 digits> = OpenNeuro ds<6 digits>; nm ids with a known original.
-PUBLIC_KNOWN = {'nm000175': 'zenodo:5529797', 'nm000156': 'figshare:28955456'}
+PUBLIC_KNOWN = {'nemar-dataset': 'zenodo:5529797', 'nemar-dataset': 'figshare:28955456'}
 for r in rows:
-    m = re.search(r'nemar\.(on|nm)(\d{6})', r['cid'])
+    m = re.search(r'NEMAR\.(on|nm)(\d{6})', r['cid'])
     if not m or r['class'] == 'DUPLICATE':
         continue
     orig = ('openneuro:ds' + m.group(2)) if m.group(1) == 'on' else PUBLIC_KNOWN.get('nm' + m.group(2))
@@ -369,7 +369,7 @@ for r in rows:
         mark_dup(r, orig, 'public mirror copy of ' + orig)
 # GitHub mirrors of OpenNeuro datasets are treated as the same public dataset.
 for r in rows:
-    m = re.match(r'github:(openneurodatasets/ds|nemardatasets/on)(\d{6})$', r['cid'])
+    m = re.match(r'github:(openneurodatasets/ds|nemarDatasets/on)(\d{6})$', r['cid'])
     if not m or r['class'] == 'DUPLICATE':
         continue
     for orig in ('openneuro:ds' + m.group(2), 'github:openneurodatasets/ds' + m.group(2)):
@@ -458,7 +458,7 @@ for g in gold_rows:
     r = by.get(cid)
     gr.append({'gold_n': g['gold_n'], 'name': g['name'], 'identity': g['identity'], 'cid': cid,
                'class': r['class'] if r else 'NOT_IN_CANDIDATES', 'why': r['why'] if r else '',
-               'found_by_new_lanes': ';'.join(o for o in (cands.get(cid, {}).get('origins') or []) if not o.startswith(('gold:', 'rejected:')))})
+               'found_by_new_streams': ';'.join(o for o in (cands.get(cid, {}).get('origins') or []) if not o.startswith(('gold:', 'rejected:')))})
 with open(os.path.join(V, 'gold_recall.tsv') + '.tmp-' + str(os.getpid()), 'w', newline='') as f:
     w = csv.DictWriter(f, list(gr[0].keys()), delimiter='\t', lineterminator='\n')
     w.writeheader()

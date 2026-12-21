@@ -1,4 +1,4 @@
-# Review packet: mendeley_8h3693r3rc
+# Release record: mendeley_8h3693r3rc
 
 - cid: mendeley:8h3693r3rc | family: snirf | census format: snirf | device: unknown | licence: CC-BY-4.0 | census hours 0.66 | census participants 8
 - BIDS tree: <WORK_DIR>
@@ -110,9 +110,9 @@
   ],
   "GeneratedBy": [
     {
-      "Name": "fnirs_bids converter (code/conversion/scripts/fnirs_bids)",
+      "Name": "nemar_bids converter (code/conversion/scripts/nemar_bids)",
       "Version": "911207ec88",
-      "CodeURL": "https://github.com/nemarDatasets/nm000733/tree/main/code",
+      "CodeURL": "https://github.com/nemarDatasets/nemar-dataset/tree/main/code",
       "Description": "Conversion of the public release to BIDS-NIRS"
     }
   ],

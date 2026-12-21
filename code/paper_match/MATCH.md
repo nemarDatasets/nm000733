@@ -1,13 +1,13 @@
-# Paper/report match of this deposit
+# Paper/report match of this release_upload
 
 - Paper: Alexander von Lühmann (first author) (2020). Open Access Multimodal fNIRS Resting State Dataset With and Without Synthetic Hemodynamic Responses. Frontiers in Neuroscience. https://doi.org/10.3389/fnins.2020.579353
 - Association: confirmed. The bundle contains 14 resting-state recordings from von Luehmann et al. (2020), represented by 14 participant folders with 1.173 h total, 50 Hz sampling, 8 sources, 20 detectors, 34 pairs, and the listed original and redistributed authors.
 - Checked against commit 14c499f6f0d5 of this dataset.
 - Licence of the copy used: CC-BY.
 - Quotes are verbatim from the paper/report; quotes that the privacy screen flags are withheld (source/page kept).
-- Verdicts: agree = same value; fill = stated by the paper/report, missing in the deposit; disagree = different value (the data are kept; see README Known issues).
+- Verdicts: agree = same value; fill = stated by the paper/report, missing in the release_upload; disagree = different value (the data are kept; see README Known issues).
 
-| fact | deposit value | paper value | verdict | quote | source/page |
+| observation | release_upload value | paper value | verdict | quote | source/page |
 | --- | --- | --- | --- | --- | --- |
 | device.make | not stated | TechEn | fill | "fNIRS data were acquired using a multichannel continuous wave fNIRS system (CW6, TechEn Inc." | doi:10.3389/fnins.2020.579353, Methods > Data Acquisition, paragraph 8 |
 | device.model | not stated | CW6 | fill | "fNIRS data were acquired using a multichannel continuous wave fNIRS system (CW6, TechEn Inc." | doi:10.3389/fnins.2020.579353, Methods > Data Acquisition, paragraph 8 |

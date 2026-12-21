@@ -1,8 +1,8 @@
 {
- "nm": "nm000733",
+ "nm": "nemar-dataset",
  "written_utc": "2026-11-08T16:58:17Z",
  "matched_against": {
-  "repo": "nemarDatasets/nm000733",
+  "repo": "nemarDatasets/nemar-dataset",
   "branch": "main",
   "sha": "14c499f6f0d5355c38b4c62800fcb93562517831",
   "commit_date": "2026-11-05T20:10:04+00:00",
@@ -16,12 +16,12 @@
   "title": "Open Access Multimodal fNIRS Resting State Dataset With and Without Synthetic Hemodynamic Responses",
   "source_kind": "NCBI PMC efetch (OA JATS)",
   "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457",
-  "indexed_text": "text/nm000733__0.txt",
+  "indexed_text": "text/nemar-dataset__0.txt",
   "kind": "paper",
   "first_author": "Alexander von Lühmann",
   "year": 2020,
   "licence_of_this_copy": "http://creativecommons.org/licenses/by/4.0/",
-  "plain_text": "text/nm000733.txt",
+  "plain_text": "text/nemar-dataset.txt",
   "meta": null
  },
  "association": {
@@ -30,74 +30,74 @@
    {
     "what": "data statement",
     "paper": "k 9: the bundle's 14 resting-state recordings are the plain files from von Luehmann et al. (2020)",
-    "deposit": "ReferencesAndLinks doi:10.17632/8h3693r3rc and doi:10.3389/fnins.2020.579353",
+    "release_upload": "ReferencesAndLinks doi:10.17632/8h3693r3rc and doi:10.3389/fnins.2020.579353",
     "quote": "The recordings are the plain resting-state files from von Lühmann et al. (2020), redistributed under the dataset's original open-access terms",
     "location": "record > description (Abstract)",
-    "source": "https://api.datacite.org/dois/10.17632%2F8h3693r3rc [repository record (DataCite / repository API); paper doi:10.17632/8h3693r3rc; record > description (Abstract), paragraph 5 of text/nm000733__9.txt]"
+    "source": "https://api.datacite.org/dois/10.17632%2F8h3693r3rc [repository record (DataCite / repository API); paper doi:10.17632/8h3693r3rc; record > description (Abstract), paragraph 5 of text/nemar-dataset__9.txt]"
    },
    {
     "what": "N",
     "paper": "Dataset I: 14 healthy participants, 5-min resting state",
-    "deposit": "14 sub-* folders, 1.173 h in total (about 5 min each)",
+    "release_upload": "14 sub-* folders, 1.173 h in total (about 5 min each)",
     "quote": "Dataset I, with 5 min resting state data from 14 participants",
     "location": "Methods",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods, paragraph 4 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods, paragraph 4 of text/nemar-dataset__0.txt]"
    },
    {
     "what": "task",
     "paper": "resting state (fixation cross)",
-    "deposit": "TaskName rest",
+    "release_upload": "TaskName rest",
     "quote": "A 5-min resting state data (Dataset I) or a 10-min resting state data (Dataset II) were recorded from each participant.",
     "location": "Methods > Experimental Paradigm",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Experimental Paradigm, paragraph 7 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Experimental Paradigm, paragraph 7 of text/nemar-dataset__0.txt]"
    },
    {
     "what": "device",
     "paper": "TechEn CW6, 690/830 nm, 50 Hz; Dataset I: 8 sources, 12 long + 2 short detectors, 26 + 2 channels",
-    "deposit": "8 src, 20 det, 34 pairs, 690/830 nominal, 50 Hz",
+    "release_upload": "8 src, 20 det, 34 pairs, 690/830 nominal, 50 Hz",
     "quote": "fNIRS data were acquired at a sample rate of 50 Hz.",
     "location": "Methods > Data Acquisition",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition, paragraph 8 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition, paragraph 8 of text/nemar-dataset__0.txt]"
    },
    {
     "what": "authors",
     "paper": "von Luehmann A., Li X., Gilmore N., Boas D.A., Yuecel M.A. (Front. Neurosci. 2020); bundle by Sobeh A. (2026)",
-    "deposit": "Authors: von Luehmann, Li, Gilmore, Boas, Yuecel, Sobeh"
+    "release_upload": "Authors: von Luehmann, Li, Gilmore, Boas, Yuecel, Sobeh"
    },
    {
     "what": "dates",
     "paper": "2020 (recordings); Mendeley bundle 2026",
-    "deposit": "Name 'Sobeh 2026'"
+    "release_upload": "Name 'Sobeh 2026'"
    }
   ],
-  "note": "facts are those of Dataset I. The deposit's probe lists 20 detectors and 34 pairs where the paper gives 12 long + 2 short detectors and 26 + 2 channels (raw data wins)"
+  "note": "observations are those of Dataset I. The release_upload's probe lists 20 detectors and 34 pairs where the paper gives 12 long + 2 short detectors and 26 + 2 channels (raw data wins)"
  },
  "fields": [
   {
-   "fact": "device.make",
-   "deposit": null,
+   "observation": "device.make",
+   "release_upload": null,
    "paper": {
     "value": "TechEn",
     "quote": "fNIRS data were acquired using a multichannel continuous wave fNIRS system (CW6, TechEn Inc.",
     "location": "Methods > Data Acquisition",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition, paragraph 8 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition, paragraph 8 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill"
   },
   {
-   "fact": "device.model",
-   "deposit": null,
+   "observation": "device.model",
+   "release_upload": null,
    "paper": {
     "value": "CW6",
     "quote": "fNIRS data were acquired using a multichannel continuous wave fNIRS system (CW6, TechEn Inc.",
     "location": "Methods > Data Acquisition",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition, paragraph 8 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition, paragraph 8 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill"
   },
   {
-   "fact": "device.wavelengths_nm",
-   "deposit": {
+   "observation": "device.wavelengths_nm",
+   "release_upload": {
     "value": [
      690,
      830
@@ -111,13 +111,13 @@
     ],
     "quote": "The system is an optical imager with 32 frequency encoded lasers (half at 690 and half at 830 nm) and 32 avalanche photo-diode detectors.",
     "location": "Methods > Data Acquisition",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition, paragraph 8 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition, paragraph 8 of text/nemar-dataset__0.txt]"
    },
    "verdict": "agree"
   },
   {
-   "fact": "device.sampling_rate_hz",
-   "deposit": {
+   "observation": "device.sampling_rate_hz",
+   "release_upload": {
     "value": 50.0,
     "file": "sub-33/nirs/sub-33_task-rest_nirs.json (SamplingFrequency; 1 distinct value(s) over 14 sidecars)"
    },
@@ -125,13 +125,13 @@
     "value": 50,
     "quote": "fNIRS data were acquired at a sample rate of 50 Hz.",
     "location": "Methods > Data Acquisition",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition, paragraph 8 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition, paragraph 8 of text/nemar-dataset__0.txt]"
    },
    "verdict": "agree"
   },
   {
-   "fact": "placement.n_sources",
-   "deposit": {
+   "observation": "placement.n_sources",
+   "release_upload": {
     "value": 8,
     "file": "sub-33/nirs/sub-33_task-rest_nirs.json (NIRSSourceOptodeCount; 1 distinct value(s) over 14 sidecars)"
    },
@@ -139,14 +139,14 @@
     "value": 8,
     "quote": "with 8 sources, 12 long-separation detectors (~3 cm apart from the source) and 2 short-separation detectors (~1 cm apart from the source)",
     "location": "Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nemar-dataset__0.txt]"
    },
    "verdict": "agree",
    "note": "Dataset I array"
   },
   {
-   "fact": "placement.n_detectors",
-   "deposit": {
+   "observation": "placement.n_detectors",
+   "release_upload": {
     "value": 20,
     "file": "sub-33/nirs/sub-33_task-rest_nirs.json (NIRSDetectorOptodeCount; 1 distinct value(s) over 14 sidecars)"
    },
@@ -154,14 +154,14 @@
     "value": 12,
     "quote": "with 8 sources, 12 long-separation detectors (~3 cm apart from the source) and 2 short-separation detectors (~1 cm apart from the source)",
     "location": "Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nemar-dataset__0.txt]"
    },
    "verdict": "disagree",
    "note": "12 long-separation detectors plus 2 short-separation detectors (14)"
   },
   {
-   "fact": "placement.n_channels",
-   "deposit": {
+   "observation": "placement.n_channels",
+   "release_upload": {
     "value": 34,
     "file": "sub-33/nirs/sub-33_task-rest_channels.tsv and the other *_channels.tsv (distinct source-detector pairs per file)"
    },
@@ -169,14 +169,14 @@
     "value": 26,
     "quote": "providing, in total, 26 long-separation and 2 short-separation channels covering the occipital lobe",
     "location": "Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nemar-dataset__0.txt]"
    },
    "verdict": "disagree",
    "note": "26 long + 2 short-separation channels"
   },
   {
-   "fact": "placement.sd_distance_mm",
-   "deposit": null,
+   "observation": "placement.sd_distance_mm",
+   "release_upload": null,
    "paper": {
     "value": [
      30,
@@ -184,72 +184,72 @@
     ],
     "quote": "with 8 sources, 12 long-separation detectors (~3 cm apart from the source) and 2 short-separation detectors (~1 cm apart from the source)",
     "location": "Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill",
    "note": "~3 cm long, ~1 cm short"
   },
   {
-   "fact": "placement.holder",
-   "deposit": null,
+   "observation": "placement.holder",
+   "release_upload": null,
    "paper": {
     "value": "elastic cap (EasyCap)",
     "quote": "The optode array for Dataset I consisted of an elastic cap (EasyCap, Herrsching, Germany)",
     "location": "Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill"
   },
   {
-   "fact": "placement.regions",
-   "deposit": null,
+   "observation": "placement.regions",
+   "release_upload": null,
    "paper": {
     "value": [
      "occipital lobe"
     ],
     "quote": "providing, in total, 26 long-separation and 2 short-separation channels covering the occipital lobe",
     "location": "Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill"
   },
   {
-   "fact": "device.short_separation",
-   "deposit": null,
+   "observation": "device.short_separation",
+   "release_upload": null,
    "paper": {
     "value": "yes",
     "quote": "providing, in total, 26 long-separation and 2 short-separation channels covering the occipital lobe",
     "location": "Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill"
   },
   {
-   "fact": "device.n_short",
-   "deposit": null,
+   "observation": "device.n_short",
+   "release_upload": null,
    "paper": {
     "value": 2,
     "quote": "providing, in total, 26 long-separation and 2 short-separation channels covering the occipital lobe",
     "location": "Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill"
   },
   {
-   "fact": "device.short_distance_mm",
-   "deposit": null,
+   "observation": "device.short_distance_mm",
+   "release_upload": null,
    "paper": {
     "value": 10,
     "quote": "2 short-separation detectors (~1 cm apart from the source)",
     "location": "Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Data Acquisition > DATASET I: Optode Array and Auxiliary Measurements > Optode array, paragraph 9 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill",
    "note": "~1 cm"
   },
   {
-   "fact": "participants.n",
-   "deposit": {
+   "observation": "participants.n",
+   "release_upload": {
     "value": 14,
     "file": "sub-* folders (14); participants.tsv rows 14"
    },
@@ -257,51 +257,51 @@
     "value": 14,
     "quote": "Dataset I consists of recordings from 14 healthy participants (age: 21 ± 2 years; 11 male/3 female)",
     "location": "Methods > Participants and Demographics",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Participants and Demographics, paragraph 6 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Participants and Demographics, paragraph 6 of text/nemar-dataset__0.txt]"
    },
    "verdict": "agree"
   },
   {
-   "fact": "participants.age_mean",
-   "deposit": null,
+   "observation": "participants.age_mean",
+   "release_upload": null,
    "paper": {
     "value": 21,
     "quote": "Dataset I consists of recordings from 14 healthy participants (age: 21 ± 2 years; 11 male/3 female)",
     "location": "Methods > Participants and Demographics",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Participants and Demographics, paragraph 6 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Participants and Demographics, paragraph 6 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill"
   },
   {
-   "fact": "participants.age_sd",
-   "deposit": null,
+   "observation": "participants.age_sd",
+   "release_upload": null,
    "paper": {
     "value": 2,
     "quote": "Dataset I consists of recordings from 14 healthy participants (age: 21 ± 2 years; 11 male/3 female)",
     "location": "Methods > Participants and Demographics",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Participants and Demographics, paragraph 6 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Participants and Demographics, paragraph 6 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill"
   },
   {
-   "fact": "participants.age_unit",
-   "deposit": null,
+   "observation": "participants.age_unit",
+   "release_upload": null,
    "paper": {
     "value": "years",
     "quote": "Dataset I consists of recordings from 14 healthy participants (age: 21 ± 2 years; 11 male/3 female)",
     "location": "Methods > Participants and Demographics",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Participants and Demographics, paragraph 6 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Participants and Demographics, paragraph 6 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill"
   },
   {
-   "fact": "participants.population",
-   "deposit": null,
+   "observation": "participants.population",
+   "release_upload": null,
    "paper": {
     "value": "adults",
     "quote": "with no neurological or psychological disorders",
     "location": "Methods > Participants and Demographics",
-    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Participants and Demographics, paragraph 6 of text/nm000733__0.txt]"
+    "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Methods > Participants and Demographics, paragraph 6 of text/nemar-dataset__0.txt]"
    },
    "verdict": "fill",
    "note": "healthy participants, mean age 21"
@@ -312,14 +312,14 @@
    "value": "Boston University IRB",
    "quote": "The studies involving human participants were reviewed and approved by Boston University IRB.",
    "location": "Ethics Statement",
-   "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Ethics Statement, paragraph 36 of text/nm000733__0.txt]"
+   "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Ethics Statement, paragraph 36 of text/nemar-dataset__0.txt]"
   },
   "protocol_number": null,
   "consent": {
    "value": "written informed consent",
    "quote": "The participants provided their written informed consent to participate in this study.",
    "location": "Ethics Statement",
-   "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Ethics Statement, paragraph 36 of text/nm000733__0.txt]"
+   "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7550457 [NCBI PMC efetch (OA JATS); paper doi:10.3389/fnins.2020.579353; Ethics Statement, paragraph 36 of text/nemar-dataset__0.txt]"
   }
  },
  "name_check": {
@@ -345,14 +345,14 @@
   ]
  },
  "_paperenrich": {
-  "written_by": "metadata pipeline (paper/report match)",
-  "screen": "fnirs_bids.enrich.screen_generated (dataset forbidden tokens)",
+  "written_by": "release metadata workflow (paper/report match)",
+  "screen": "nemar_bids.enrich.screen_generated (dataset forbidden tokens)",
   "withheld_paths": [],
   "copy_licence": "CC-BY",
   "quotes": "as matched",
   "NIRSPlacementScheme_rule": {
    "class": "none",
-   "why": "no placement facts"
+   "why": "no placement observations"
   },
   "cap_rule": "stated by the paper (placement.holder)"
  }

@@ -20,7 +20,7 @@ import urllib.parse
 import zlib
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import http, jget, log, Publisher, fnirs_match, ext_of, strip_html, read_jsonl, STATS, WORK, R5  # noqa: E402
+from common import http, jget, log, Publisher, fnirs_match, ext_of, strip_html, read_jsonl, STATS, WORK, PUBLIC_ROOT  # noqa: E402
 
 R = '<WORK_DIR>'
 GROUPS = ['zenodo', 'figshare', 'osf', 'dryad', 'dataverse', 'mendeley', 'openneuro', 'dandi', 'hf', 'physionet',
@@ -88,7 +88,7 @@ def build(out):
                     add(cid, tag + ':' + (row.get('name') or row.get('loader') or ''),
                         title=row.get('dataset') or row.get('name') or '', doi=row.get('doi', ''), url=row.get('source', ''),
                         participants=row.get('participants'))
-    # previous lane: all relevant non-gold extra rows + literature candidates
+    # previous stream: all relevant non-gold extra rows + literature candidates
     for row in csv.DictReader(open(f'{R}/qc/extra_interim6.tsv'), delimiter='\t'):
         cid = norm_id(row['source'], row['id'], row.get('doi'))
         add(cid, f"prev:{row['tier']}:{row['label']}", title=row['title'], doi=row.get('doi'), license=row.get('license'),
@@ -96,10 +96,10 @@ def build(out):
             prev_group=row.get('group'))
     for row in csv.DictReader(open(f'{R}/qc/literature_candidates_interim6.tsv'), delimiter='\t'):
         ident = row.get('identity') or ''
-        add(norm_id('', ident), 'prevlit', title=row.get('deposit_title') or row.get('paper_title', ''), url=row.get('url', ''),
+        add(norm_id('', ident), 'prevlit', title=row.get('release_upload_title') or row.get('paper_title', ''), url=row.get('url', ''),
             paper_titles=[row.get('paper_title', '')])
     # new harvests
-    zrecs = read_jsonl(f'{R5}/zenodo/harvest/records.jsonl') + read_jsonl(f'{R5}/zenodo/harvest/records2.jsonl')
+    zrecs = read_jsonl(f'{PUBLIC_ROOT}/zenodo/harvest/records.jsonl') + read_jsonl(f'{PUBLIC_ROOT}/zenodo/harvest/records2.jsonl')
     for r in zrecs:
         if 'fnirs_ok' not in r:       # partial file published before the harvest's final prefilter
             r['fnirs_ok'] = fnirs_match(r['title'], r['description'], ' '.join(str(k) for k in r.get('keywords') or []))[0]
@@ -109,7 +109,7 @@ def build(out):
                 license=r.get('license'), conceptrecid=r.get('conceptrecid'), access=r.get('access_right'),
                 files=[{'name': f['key'], 'size': f['size'], 'checksum': f['checksum']} for f in r['files']],
                 keywords=r.get('keywords'), related=r.get('related'), creators=r.get('creators'), rtype=r.get('resource_type'))
-    for fn in glob.glob(f'{R5}/harvest/*.records.jsonl'):
+    for fn in glob.glob(f'{PUBLIC_ROOT}/harvest/*.records.jsonl'):
         src = os.path.basename(fn).split('.')[0]
         if src.startswith('figshare'):
             src = 'figshare'
@@ -130,7 +130,7 @@ def build(out):
                 embargo=r.get('embargo') or r.get('is_embargoed'), gated=r.get('gated'), species=r.get('species'),
                 access=r.get('access'), articles=r.get('articles'))
     # GitHub code search (gh, read-only): repos holding fNIRS signal files
-    for fn in glob.glob(f'{R5}/harvest/github_code/*.json'):
+    for fn in glob.glob(f'{PUBLIC_ROOT}/harvest/github_code/*.json'):
         try:
             j = json.load(open(fn))
         except Exception:  # noqa: BLE001
@@ -145,7 +145,7 @@ def build(out):
             if len(c['code_paths']) < 200:
                 c['code_paths'].append(it.get('path'))
     # literature 500 leads (data-availability URLs of OA fNIRS papers)
-    lt = f'{R5}/literature/leads.tsv'
+    lt = f'{PUBLIC_ROOT}/literature/leads.tsv'
     if os.path.exists(lt):
         for row in csv.DictReader(open(lt), delimiter='\t'):
             ident = row.get('identity') or ''
@@ -249,7 +249,7 @@ def L_osf(c):
     nid = c['cid'].split(':', 1)[1]
     files, err, n = [], None, 0
     meta, st = {}, None
-    # api.osf.io is throttled to ~100 anonymous requests/hour (1103 lane: 36 s/request); metadata comes from
+    # api.osf.io is throttled to ~100 anonymous requests/hour (0103 stream: 36 s/request); metadata comes from
     # DataCite/SHARE, so only the WaterButler file service (files.osf.io) is called here.
     # WaterButler (files.osf.io) folder listing, recursive (osfstorage only)
     stack = [f'https://files.osf.io/v1/resources/{nid}/providers/osfstorage/?meta=']
@@ -261,7 +261,7 @@ def L_osf(c):
         if st2 != 200 or not isinstance(j2, dict):
             err = f'wb {st2}'
             if n == 1 and st2 in (401, 403, 404, 410):
-                return {'status': st2, 'error': 'osf_private_gone_or_no_osfstorage', 'files': []}
+                return {'status': st2, 'error': 'osf_restricted_gone_or_no_osfstorage', 'files': []}
             break
         for x in j2.get('data') or []:
             a = x.get('attributes') or {}
@@ -412,7 +412,7 @@ def L_hf(c):
              for x in (j or []) if isinstance(j, list) and x.get('type') == 'file']
     st2, j2, _ = jget(f'https://huggingface.co/api/datasets/{rid}', interval=1.0)
     j2 = j2 if isinstance(j2, dict) else {}
-    return {'status': st, 'files': files, 'access': 'gated' if j2.get('gated') else ('private' if j2.get('private') else 'open'),
+    return {'status': st, 'files': files, 'access': 'gated' if j2.get('gated') else ('restricted' if j2.get('restricted') else 'open'),
             'license': ' '.join(t for t in j2.get('tags') or [] if t.startswith('license:')),
             'keywords': j2.get('tags') or [], 'error': None if st == 200 else (d['text'] or '')[:200]}
 
@@ -617,14 +617,14 @@ def L_other(c):
         return {'status': st, 'error': 'kaggle files ' + str(st) + ' ' + (d['text'] or '')[:100]}
     url = c.get('url') or ''
     if not url.startswith('http'):
-        m = re.match(r':?(url|gin|nitrc|figshare_private):(.+)', cid.lstrip(':'))
+        m = re.match(r':?(url|gin|nitrc|figshare_restricted):(.+)', cid.lstrip(':'))
         if m and m.group(1) == 'url':
             url = 'https://' + m.group(2)
         elif m and m.group(1) == 'gin':
             url = 'https://gin.g-node.org/' + m.group(2)
         elif m and m.group(1) == 'nitrc':
             url = 'https://www.nitrc.org/frs/?group_id=' + m.group(2)
-        elif m and m.group(1) == 'figshare_private':
+        elif m and m.group(1) == 'figshare_restricted':
             url = 'https://figshare.com/s/' + m.group(2)
     if not url:
         return {'status': None, 'error': 'no_url'}

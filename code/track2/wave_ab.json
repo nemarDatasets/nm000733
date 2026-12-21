@@ -1,6 +1,6 @@
 {
  "base": "ea657b635fcf5a8e6ac1ebe02331d9263d136ebd",
- "rule": "missing values only; values already in the deposit are never changed; disagreements are counted only",
+ "rule": "missing values only; values already in the release_upload are never changed; disagreements are counted only",
  "wave_a_funding": {
   "fetched": [
    {
@@ -35,5 +35,5 @@
    "units_na": 952
   }
  },
- "written_by": "fnirs_bids converter build-ab"
+ "written_by": "nemar_bids converter build-ab"
 }
