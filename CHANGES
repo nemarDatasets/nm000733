@@ -1,5 +1,6 @@
 1.0.27	2026-12-21
   - Neutralized remaining internal conversion, packaging, and deposit script comments, environment identifiers, and documentation notes under code/ for public release while preserving all scripts and dataset files.
+  - 2026-12-21: Added the DOI and URL of the Mendeley Data Version 2 source to SourceDatasets, and corrected README counts (seven R scripts in the source package; paper and deposit optode and channel totals) and the version label of the source data section.
 
 1.0.26	2026-12-21
   - Removed internal lookup, execution, path, quota, and batch metadata from code and quality-control outputs.
