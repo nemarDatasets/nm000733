@@ -1,4 +1,4 @@
-"""Enrich a BIDS-NIRS NEMAR deposit with sourcedata/, code/, the OA paper and QC.
+"""Prepare a BIDS-NIRS deposit with sourcedata/, code/, the OA paper and QC.
 
 prepare  builds a stage directory for one dataset, read-only on the originals and on the deposited tree:
          - sourcedata/<repository>_<id>/<relpath>: every original file of the release, exactly as downloaded (same relative
@@ -21,9 +21,9 @@ prepare  builds a stage directory for one dataset, read-only on the originals an
          - README section, dataset_description.json ReferencesAndLinks (+paper DOI), CHANGES with version x.y.z+1.
 commit   builds the new commit on top of origin/main with a temporary index (no checkout, the deposited work tree and its
          adjusted branch stay untouched), hardlinks originals into .git/annex/objects (verified inode/size), writes
-         pointer files; prints the commit id. Pushing / S3 upload / verification are done by bin/enrich_one.sh.
+         pointer files; prints the commit id.
 
-usage: python -m fnirs_bids.enrich prepare --id ID --stage DIR [--tree T] [--workers 8]
+usage: python -m fnirs_bids.enrich prepare --id ID --stage DIR [--threads 8]
        python -m fnirs_bids.enrich commit  --id ID --stage DIR --tree T --base <origin/main sha>
 """
 from __future__ import annotations
@@ -510,7 +510,7 @@ def screen_code(text, tokens):
 
 
 # ---------------------------------------------------------------- prepare
-def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, review_dir=None, files_tree=None, conv_dir=None):
+def prepare(pid, stage, tree=None, threads=8, papers_dir=None, qc_dir=None, review_dir=None, files_tree=None, conv_dir=None):
     t0 = time.time()
     W = f'<PATH_TO_DATA>/{pid}'
     tree = tree or f'{W}/bids'
@@ -563,7 +563,7 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
             match = (rc[1] == (md5 if rc[0] == 'md5' else sha))
         return rel, size, sha, md5, rc, match, scr
 
-    with ThreadPoolExecutor(workers) as ex:
+    with ThreadPoolExecutor(threads) as ex:
         res = list(ex.map(one, files))
     annex_rows, man_rows, excl_rows = [], [], []
     rc_counts = Counter()
@@ -633,7 +633,7 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
     lic = [f'Licence of the original release ({plan["cid"]}) as stated by the source: {lic_name}',
            f'Licence URL: {lic_url or "not stated"}', f'Licence statement source: {row.get("licence_src") or "census"}',
            f'Redistribution (census reading of the licence): {row.get("redistribution") or "unknown"}',
-           'This NEMAR dataset preserves the original files under the stated upstream licence. '
+           'This dataset preserves the original files under the stated upstream licence. '
            'Please cite and obtain the source release from the original repository.']
     wfile(files_dir, 'sourcedata/LICENCE-source.txt', '\n'.join(lic) + '\n')
     # ---- paper
@@ -662,7 +662,7 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
     except (OSError, ValueError):
         pass
     retrieved = (rec or {}).get('time') or 'n/a'
-    sr = [f'# sourcedata of this NEMAR dataset', '',
+    sr = [f'# sourcedata of this dataset', '',
           f'## {srcname}/: the original release, exactly as downloaded', '',
           f'- Source: {row.get("repository") or repo} {plan["cid"]}' + (f', DOI https://doi.org/{doi}' if doi else '') + (f', URL {url}' if url else ''),
           '- Title (repository metadata): ' + re.sub(r'\s+', ' ', row.get('dataset_title') or plan.get('title') or '').strip()[:200],
@@ -723,7 +723,7 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
     for b in ('REVIEW_PASS', 'GATE', 'VERIFY_OK'):
         if os.path.exists(f'{W}/{b}'):
             code_files.append((f'code/review/{b}.txt', f'{W}/{b}'))
-    lc = f'{R6}/loadcheck/{pid}.json' if not files_tree else ''   # a corrected tree: the gate's own load check is added by enrich_one
+    lc = f'{R6}/loadcheck/{pid}.json' if not files_tree else ''
     if lc and os.path.exists(lc):
         code_files.append(('code/review/loadcheck.json', lc))
     # census + plan inputs of this dataset (for run.sh)
@@ -777,7 +777,7 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
                 os.remove(fp)
                 left.append((tp, sorted(bad)))
     rep['code_left_out'] = left
-    readme_code = ['# code/ of this NEMAR dataset', '',
+    readme_code = ['# code/ of this dataset', '',
                    f'- conversion/scripts/: the fnirs_bids converter exactly as it was at commit {conv_commit} (the commit that wrote this '
                    'tree; GeneratedBy in dataset_description.json), with this dataset\'s config (conversion/scripts/fnirs_bids/configs/'
                    f'{pid}.json when one was used).',
@@ -856,7 +856,7 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
     if changes:
         ch_new = '\n'.join(entry) + '\n\n' + changes.lstrip('\n')
     else:
-        ch_new = '\n'.join(entry) + '\n\n1.0.0\n  - Initial NEMAR dataset conversion.\n'
+        ch_new = '\n'.join(entry) + '\n\n1.0.0\n  - Initial dataset conversion.\n'
     wfile(files_dir, 'CHANGES', ch_new)
     add = ['', '## Source data, code and quality checks (version ' + new + ')', '',
            f'- sourcedata/{srcname}/: the original release files exactly as downloaded (see sourcedata/README for origin, '
@@ -948,7 +948,7 @@ def processing_config(pid, tree, qd):
         pass
     conds = [k for k, _ in ttypes.most_common(40)]
     rest = bool(tasks) and all(re.search(r'(?i)rest', t) for t in tasks)
-    L = [f'# MNE-BIDS-Pipeline-style settings for {pid} (generated by the enrich lane; edit for your analysis).',
+    L = [f'# MNE-BIDS-Pipeline-style settings for {pid} (edit for your analysis).',
          '# Run: python code/processing/fnirs_pipeline.py --config code/processing/config.py', '',
          "bids_root = '../..'                 # this deposit's root, relative to this file",
          'deriv_root = None                   # default: <bids_root>/derivatives/fnirs-pipeline',
@@ -969,7 +969,7 @@ def processing_config(pid, tree, qd):
 
 
 def qc_readme(u, c):
-    L = ['# Quality checks of this copy (enrich lane, qc.py)', '',
+    L = ['# Quality checks of this copy (qc.py)', '',
          '## Units (units.json)', '',
          f'- Verdict: {u["verdict"]} ({u["n_read"]} of {u["n_recordings"]} recordings read).']
     for k, v in u['by_type'].items():
@@ -1007,7 +1007,7 @@ python "$HERE/reproduce.py" --id {pid} --source "$ROOT/sourcedata/{srcname}" --i
   --out "$OUT" --work "$WORK" --config "fnirs_bids/configs/{pid}.json" --commit {commit}
 '''
 
-REPRODUCE_PY = r'''"""Run fnirs_bids.convert with the bundled census inputs and sourcedata/ as the release root (enrich lane)."""
+REPRODUCE_PY = r'''"""Run fnirs_bids.convert with the bundled census inputs and sourcedata/ as the release root."""
 import argparse, json, os, sys
 ap = argparse.ArgumentParser()
 for k in ('--id', '--source', '--inputs', '--out', '--work', '--config', '--commit'):
@@ -1086,9 +1086,9 @@ def commit(pid, stage, tree, base, message):
         if (a.st_dev, a.st_ino, a.st_size) != (b.st_dev, b.st_ino, b.st_size) or b.st_size != size:
             raise SystemExit(f'hardlink check failed: {key}')
         linked += 1
-    env = {'GIT_INDEX_FILE': os.path.join(stage, 'index.tmp'), 'GIT_AUTHOR_NAME': 'NEMAR Dataset Maintainer',
-           'GIT_AUTHOR_EMAIL': 'maintainer@example.org', 'GIT_COMMITTER_NAME': 'NEMAR Dataset Maintainer',
-           'GIT_COMMITTER_EMAIL': 'maintainer@example.org'}
+    env = {'GIT_INDEX_FILE': os.path.join(stage, 'index.tmp'), 'GIT_AUTHOR_NAME': 'Dataset Maintainer',
+           'GIT_AUTHOR_EMAIL': 'dataset-maintainer@invalid', 'GIT_COMMITTER_NAME': 'Dataset Maintainer',
+           'GIT_COMMITTER_EMAIL': 'dataset-maintainer@invalid'}
     if os.path.exists(env['GIT_INDEX_FILE']):
         os.remove(env['GIT_INDEX_FILE'])
     git(tree, 'read-tree', base, env=env)
@@ -1129,13 +1129,13 @@ def main(argv=None):
     ap.add_argument('--stage', required=True)
     ap.add_argument('--tree')
     ap.add_argument('--base')
-    ap.add_argument('--workers', type=int, default=8)
+    ap.add_argument('--threads', type=int, default=8)
     ap.add_argument('--message')
     ap.add_argument('--files-tree')
     ap.add_argument('--conv-dir')
     a = ap.parse_args(argv)
     if a.cmd == 'prepare':
-        rep = prepare(a.id, a.stage, a.tree, a.workers, files_tree=a.files_tree, conv_dir=a.conv_dir)
+        rep = prepare(a.id, a.stage, a.tree, a.threads, files_tree=a.files_tree, conv_dir=a.conv_dir)
         print('PREPARE_OK', a.id, json.dumps({k: rep[k] for k in ('source_files', 'sourcedata_files', 'sourcedata_bytes', 'excluded',
                                                                    'excluded_reasons', 'files_with_dates', 'version_to', 'qc')}),
               'paper=' + str(rep['paper'].get('decision')))

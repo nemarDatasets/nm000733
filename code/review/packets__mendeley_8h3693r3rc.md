@@ -110,7 +110,7 @@
   ],
   "GeneratedBy": [
     {
-      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Name": "fnirs_bids converter (code/conversion/scripts/fnirs_bids)",
       "Version": "911207ec88",
       "CodeURL": "https://github.com/nemarDatasets/nm000733/tree/main/code",
       "Description": "Conversion of the public release to BIDS-NIRS"
@@ -162,7 +162,7 @@ NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SN
 
 ## Original description (repository metadata, shortened)
 
-Code and data to reproduce the analyses in "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise." The bundle contains three fully commented R scripts and the fourteen resting-state fNIRS recordings used in the paper. [...]
+Code and data to reproduce the analyses in "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise." The bundle contains three fully commented R scripts and fourteen resting-state fNIRS recordings used in the paper.
 
 ## Source
 

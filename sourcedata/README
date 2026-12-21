@@ -1,14 +1,13 @@
-# sourcedata of this NEMAR copy
+# sourcedata for this dataset
 
-## mendeley_8h3693r3rc/: the original release as downloaded, with the de-identification edits listed in CHANGES (recording dates in the files and archives listed there set to 1 January of the recording year; images, documents and editor debris removed)
+## mendeley_8h3693r3rc/: the unpacked study materials, with the de-identification edits listed in CHANGES
 
 - Source: mendeley mendeley:8h3693r3rc (Version 2), DOI https://doi.org/10.17632/8h3693r3rc.2, URL https://data.mendeley.com/datasets/8h3693r3rc/2 (reusing the 14 Dataset I resting-state SNIRF files from NITRC https://www.nitrc.org/projects/luhmann20synhrf/, file list https://www.nitrc.org/frs/?group_id=1453, Dataset I / resting_state_1 https://www.nitrc.org/frs/shownotes.php?release_id=4336, doi:10.3389/fnins.2020.579353)
 - Title (repository metadata): Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise
-- Retrieved: 2026-11-03T21:18:58Z by the fNIRS census downloader (files fetched from the repository API; the repository checksum of each file was checked at download where the repository publishes one).
-- Licence stated by the source: Mendeley Data v2 bundle (`10.17632/8h3693r3rc.2`) states CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode) and notes via `Study_Materials/DATA_SOURCE.md` that the 14 reused resting-state SNIRF recordings remain under the original NITRC `luhmann20synhrf` generic `BSD License` open-access terms declared on the NITRC project record (kept separate from Mendeley Data v2's `CC-BY-4.0` licence); see root `LICENSE` and `LICENCE-source.txt`.
-- Files: 1 of 1 original files (126,251,925 of 126,251,925 bytes), same relative paths as released. Archives are not unpacked; the archives rewritten for de-identification are listed in CHANGES.
-- Checksums: mendeley_8h3693r3rc/MANIFEST.tsv lists path, bytes, sha256 and md5 of every included file and the repository checksum (match / n/a when the repository publishes none). Repository checksum checks: {"repo_checksum_sha256_match": 1}. These checksums are those of the files as downloaded; files edited later (see CHANGES) no longer match them.
-- Download receipts of our downloader (DONE, receipt.json, *.verified checksum files: 3 files) are not part of the release and are not included.
+- Retrieved: 2026-11-03T21:18:58Z from the cited Mendeley Data v2 release.
+- Licence stated by the source: the Mendeley Data v2 bundle (`10.17632/8h3693r3rc.2`) states CC-BY-4.0; the 14 reused resting-state SNIRF recordings retain the generic NITRC `BSD License` notice in `sourcedata/NITRC_BSD_LICENSE.txt`. The official CC-BY-4.0 text for this deposit is in the root `LICENSE`.
+- Files on disk: `Study_Materials/` is unpacked and contains 47 files: 14 resting-state SNIRF recordings, 7 R scripts, `README.md`, `DATA_SOURCE.md`, and 24 TSV result tables. The outer archive and non-data XLSX, PNG, and macOS metadata debris were removed.
+- `mendeley_8h3693r3rc/MANIFEST.tsv` records the included source paths and checksums; files edited for this deposit are described in `CHANGES`.
 
 ## Privacy screen of the original files
 

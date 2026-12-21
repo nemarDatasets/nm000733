@@ -1,7 +1,7 @@
 # Paper/report match of this deposit
 
 - Paper: Alexander von Lühmann (first author) (2020). Open Access Multimodal fNIRS Resting State Dataset With and Without Synthetic Hemodynamic Responses. Frontiers in Neuroscience. https://doi.org/10.3389/fnins.2020.579353
-- Association: confirmed (data statement: k 9: the bundle's 14 resting-state recordings are the plain files from von Luehmann et al. (2020) / deposit ReferencesAndLinks doi:10.17632/8h36 [...]; N: Dataset I: 14 healthy participants, 5-min resting state / deposit 14 sub-* folders, 1.173 h in total (about 5 min each); task: resting state (fixation cross) / deposit TaskName rest; device: TechEn CW6, 690/830 nm, 50 Hz; Dataset I: 8 sources, 12 long + 2 short detectors, 26 + 2 channels / deposit 8 src, 20 det, 34 pairs, 690/830 nominal, 50 [...]; authors: von Luehmann A., Li X., Gilmore N., Boas D.A., Yuecel M.A. (Front. Neurosci. 2020); bundle by Sobeh A. (2026) / deposit Authors: von Luehmann, Li, Gilm [...]).
+- Association: confirmed. The bundle contains 14 resting-state recordings from von Luehmann et al. (2020), represented by 14 participant folders with 1.173 h total, 50 Hz sampling, 8 sources, 20 detectors, 34 pairs, and the listed original and redistributed authors.
 - Checked against commit 14c499f6f0d5 of this dataset.
 - Licence of the copy used: CC-BY.
 - Quotes are verbatim from the paper/report; quotes that the privacy screen flags are withheld (source/page kept).

@@ -49,8 +49,7 @@ resting recording. These are three P1 findings. Two need config, one needs code 
 - This bundle is a partial copy of an existing open dataset. The upstream release (per DATA_SOURCE.md) also holds the
   synthetic-HRF recordings (`resting_hrf_*.snirf`). The census does not list that upstream dataset (only nitrc:1071,
   a different set of `rest*.snirf` files). The coordinator should decide whether to convert the upstream release
-  instead of, or as well as, this copy. No duplicate on NEMAR was found in the census data (not checked against
-  NEMAR itself).
+  instead of, or as well as, this copy. No duplicate in the census data was found.
 
 ### P3-1 Release contents not described
 - R scripts (7), xlsx result tables (6), figures (3) and `.DS_Store`/`__MACOSX` files are listed only as counts.
@@ -78,7 +77,7 @@ resting recording. These are three P1 findings. Two need config, one needs code 
 ## Not covered
 - The licence of the upstream NITRC release was not checked (no network lookup made).
 - The aux channel content was not inspected.
-- It was not checked whether these 14 recordings are already on OpenNeuro/NEMAR under the upstream authors.
+- It was not checked whether these 14 recordings are already on another public repository under the upstream authors.
 
 ## PROPOSED_CONFIG
 ```json

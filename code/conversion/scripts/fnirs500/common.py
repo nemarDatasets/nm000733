@@ -20,7 +20,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-UA = 'eegdash-fnirs500/0.1 (mailto:maintainer@example.org)'
+UA = 'fnirs500-converter/0.1'
 WORK = os.environ.get('WORK_LOCAL', '<PATH_TO_DATA>')
 CACHE = os.path.join(WORK, 'cache')
 R5 = os.environ.get('R5', '<WORK_DIR>')

@@ -2,7 +2,7 @@
 
     python3 download.py MANIFEST.jsonl LANE [--cap-tb N] [--floor-tb 20] [--threads 4]
 
-MANIFEST rows: {cid, source, target_dir, total_bytes, files: [{name, url, size, checksum}]}; a worker takes rows whose
+MANIFEST rows: {cid, source, target_dir, total_bytes, files: [{name, url, size, checksum}]}; a downloader takes rows whose
 `lane` == LANE, smallest datasets first (largest last). Per file: stream to <path>.part (Range-resume when the server
 supports it), hash while streaming (md5/sha256 from the repository; size-only when none is published), atomic rename on
 match, mismatch -> <path>.bad-<stamp> kept aside and the file retried once. Per dataset: receipt.json (+ DONE when every

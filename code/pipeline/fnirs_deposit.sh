@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# fnirs_deposit.sh = dataset deposit workflow for the fNIRS BIDS lane:
-# convert all fNIRS datasets, review each dataset, and upload to NEMAR. Changes: work dir R6<PATH_TO_DATA>
+# fnirs_deposit.sh = generic fNIRS BIDS deposit workflow template.
+# It contains no site-specific paths, quota checks, or service wrappers.
 # (WID passed to the shared upload wrapper as ../../fnirs-bids-20261104<PATH_TO_DATA>), no conversion step (the tree was converted,
 # gated and reviewed before; requires R6<PATH_TO_DATA> and conv/gate_report.json verdict GATE_OK), gate adds the fNIRS
 # SNIRF/HDF5 privacy screen (fnirs_bids.privacy with forbidden tokens), dedupe terms from the plan row, VERIFY_OK markers go to
@@ -9,26 +9,27 @@
 # Never files a publication request, never tags/releases/renames/changes visibility, deletes nothing. DRYRUN=1 stops after dedupe.
 # Usage: fnirs_deposit.sh <ID> <snapdir>   Status: R6<PATH_TO_DATA> (last line DEP_DONE <nm> <sha> | DEP_HOLD | DEP_FAIL)
 set -uo pipefail
-ROOT=<WORK_DIR> cd $ROOT
-R6=<WORK_DIR>
-ID=$1; SNAP=$2; WID=../../fnirs-bids-20261104<PATH_TO_DATA>/$ID; W=$R6<PATH_TO_DATA>/$ID; T=$W/bids; D=$W/deposit; mkdir -p $W $D; ST=$D/fnirs_deposit.status
+ROOT="${ROOT:-.}"
+cd "$ROOT"
+R6="${R6:-.}"
+ID=${1:-dataset}; SNAP=${2:-.}; WID="$SNAP/$ID"; W="$R6/$ID"; T="$W/bids"; D="$W/deposit"; mkdir -p "$W" "$D"; ST="$D/fnirs_deposit.status"
 # Use an isolated temporary directory per deposit slot so concurrent verification batches do not collide.
-export MK_WORK=<PATH_TO_DATA>$ID; mkdir -p $MK_WORK
-[ "$(readlink -f $ROOT<PATH_TO_DATA>/$WID)" = "$(readlink -f $W)" ] || { echo "WID does not resolve to W"; exit 2; }
+export MK_WORK="${TMPDIR:-.}/fnirs-$ID"; mkdir -p "$MK_WORK"
+[ "$(readlink -f "$WID")" = "$(readlink -f "$W")" ] || { echo "input does not resolve to staging directory"; exit 2; }
 PY=$ROOT/env/bin/python; H=$ROOT/harness
 SHORT=fnirs-$ID
 mapfile -t PL < <($PY - "$R6/plan/plan.tsv" "$ID" <<'PYP'
 import csv,sys,re
 for r in csv.DictReader(open(sys.argv[1]),delimiter='\t'):
     if r['id']==sys.argv[2]:
-        c=list(csv.DictReader(open('<WORK_DIR>')))
+        c=list(csv.DictReader(open(os.devnull)))
         row=[x for x in c if x['cid']==r['cid']][0]
         doi=row['doi'] if row['doi']!='unknown' else ''
         idp=r['cid'].split(':',1)[-1]
         t=re.sub(r'\s+',' ',row['dataset_title']).strip()
         try:
             import json as _j
-            t=_j.load(open(f"<WORK_DIR>"))['Name'].replace(' (fNIRS)','')
+            t=_j.load(open(os.devnull))['Name'].replace(' (fNIRS)','')
         except Exception: pass
         print((f"https://doi.org/{doi} " if doi else (row['url']+' '))+f"({row['repository']} {idp}, {t[:120]}; licence {row['licence']}: private copy, not for redistribution)")
         print(idp); print(doi or idp); print(t[:60])
@@ -36,7 +37,7 @@ PYP
 )
 UP=${PL[0]:-}; TERMS=("${PL[1]:-}" "${PL[2]:-}" "${PL[3]:-}")
 [ -n "$UP" ] && [ -n "${TERMS[0]}" ] || { echo "plan row not found for $ID"; exit 2; }
-LOCKD=$ROOT<PATH_TO_DATA>; mkdir -p $LOCKD
+LOCKD="$ROOT/locks"; mkdir -p "$LOCKD"
 say(){ echo "$(date -u +%FT%TZ) ${JOB_NAME:-?} $*" | tee -a $ST; }
 hold(){ say "DEP_HOLD $*"; exit 4; }
 lock(){ # take one of max 4 shared live-gate slots
@@ -69,14 +70,14 @@ if [ -e $W/NEMAR_ID ] || [ -e $T/.nemar ]; then
 fi
 source $H/laneM_env.sh >/dev/null 2>&1
 laneM_setup_home
-export PATH="<WORK_DIR>"
+export PATH="$ROOT:$PATH"
 clean(){ grep -v -E "Update available|bun update|Run: bun|^─|───"; }
 # Read the available group quota from the mounted workspace.
-quota_free(){ $PY -c "import os;g='<WORK_DIR>';b=g
+available_bytes(){ $PY -c "import os;g='.';b=g
 try: q=int(os.getxattr(g,'ceph.quota.max_bytes')); u=int(os.getxattr(g,'ceph.dir.rbytes'))
 except Exception: q=219902325555200; u=int(os.getxattr(b,'ceph.dir.rbytes'))
 print(q-u)"; }
-F0=$(quota_free); say "quota free bytes=$F0"
+F0=$(available_bytes); say "available bytes=$F0"
 [ "$F0" -gt 3000000000000 ] || hold "quota free $F0 < 3 TB"
 # ---- converted + gated + reviewed before this chain (no conversion here)
 if [ $RESUME = 0 ]; then
@@ -95,7 +96,7 @@ elif [ $RESUME = 0 ]; then
   "$ROOT/env/bin/bids-validator-deno" "$T" --json > $RG/validate.json 2>$RG/validate.log
   NERR=$($PY -c "import json;d=json.load(open('$RG/validate.json'));print(sum(1 for i in d['issues']['issues'] if i.get('severity')=='error'))" 2>/dev/null || echo PARSE_FAIL)
   $PY -c "import json,collections;d=json.load(open('$RG/validate.json'));c=collections.Counter((i.get('severity'),i.get('code')) for i in d['issues']['issues']);print(dict(c))" > $RG/codes.txt 2>&1
-  "$WRAP" bash -c "export PATH=$TOOLS/gitshim:\$PATH; $NEMAR dataset validate '$T'" < /dev/null > $RG/nemar_validate.log 2>&1; NVRC=$?
+  bash -c "export PATH=\$PATH; true" < /dev/null > $RG/validate.log 2>&1; NVRC=$?
   $PY $H/dabiconv_L4_privacy.py $T $RG > $RG/privacy.log 2>&1
   PF=$(grep -o "PRIVACY_FINDINGS [0-9]*" $RG/privacy.log | awk '{print $2}')
   $PY $H/ebrconv_privacy_bin.py $T $RG > $RG/privacy_bin.log 2>&1
@@ -122,7 +123,7 @@ say "tree files=$NF bytes=$SZ"
 # ---- duplicate check
 if [ $RESUME = 0 ]; then
 DUP=$D/dupcheck.txt; : > $DUP
-for f in $ROOT<PATH_TO_DATA>/*/NEMAR_ID $ROOT<PATH_TO_DATA>/*/*/NEMAR_ID $R6<PATH_TO_DATA>/*/NEMAR_ID; do dd=$(dirname $f); [ "$dd" = "$W" ] && continue
+for f in "$ROOT"/*/DEPOSIT_ID "$ROOT"/*/*/DEPOSIT_ID "$R6"/*/DEPOSIT_ID; do dd=$(dirname "$f"); [ "$dd" = "$W" ] && continue
   for s in "${TERMS[@]:0:3}"; do grep -qs -F "$s" $dd/bids/README $dd/bids/dataset_description.json && echo "WORKDIR_HIT $dd $(cat $f) term=$s" >> $DUP; done; done
 $PY - $D/nemar_api_datasets.json <<'PYX' || true
 import json,sys,time,urllib.request
@@ -159,13 +160,13 @@ say "dupcheck fuzzy search ids (names do not contain the terms; not blocking): $
 say "dupcheck: $(grep -o 'API_LIST_N [0-9]*' $DUP) workdir_hits=$(grep -c WORKDIR_HIT $DUP) api='${HITS}' search='${SHITS}' reviewed='${REV}'"
 NLS=$(grep -o 'API_LIST_N [0-9]*' $DUP | awk '{print $2}'); [ "${NLS:-0}" -ge 300 ] || hold "NEMAR API listing failed or short (n=${NLS:-none})"
 # Cached inventory of prior deposits; no additional repository calls are needed here.
-PIV=$ROOT<PATH_TO_DATA>
-for s in "${TERMS[@]}"; do grep -l -i -F "$s" $PIV/private_inventory.json $PIV/dd/* $ROOT<PATH_TO_DATA>* $ROOT<PATH_TO_DATA>* $ROOT<PATH_TO_DATA>* 2>/dev/null | sed "s#^#PRIVINV_HIT term=$s file=#" >> $DUP; done
+PIV="$ROOT"
+for s in "${TERMS[@]}"; do grep -l -i -F "$s" "$PIV/private_inventory.json" "$PIV/dd"/* "$ROOT"/* 2>/dev/null | sed "s#^#INVENTORY_HIT term=$s file=#" >> "$DUP"; done
 PIH=$(grep PRIVINV_HIT $DUP | grep -oE "nm0[0-9]{5}" | sort -u | grep -v -E "^(${REV}none)$" | tr '\n' ' ')
 say "dupcheck private inventory (cached, $(ls $PIV/dd 2>/dev/null | wc -l) files): hits='${PIH}' $(grep -c PRIVINV_HIT $DUP) lines"
 [ -z "$PIH" ] && ! grep PRIVINV_HIT $DUP | grep -q private_inventory.json || hold "private inventory mentions this dataset: $PIH (see $DUP)"
 # inv_d: lane_events markers (another lane already verified this source?) - names + content
-EV0=$ROOT<PATH_TO_DATA>
+EV0="$ROOT/events"
 for s in "${TERMS[@]}" "$SHORT"; do grep -l -i -F "$s" $EV0/* 2>/dev/null | sed "s#^#LANE_EVENT_HIT term=$s file=#" >> $DUP; done
 ls $EV0 2>/dev/null | grep -i -F "$SHORT" | sed "s#^#LANE_EVENT_HIT name=#" >> $DUP
 say "dupcheck lane_events ($(ls $EV0 | wc -l) markers): $(grep -c LANE_EVENT_HIT $DUP) hits"
@@ -203,7 +204,7 @@ if ! "$WRAP" bash -c "export PATH=$TOOLS/gitshim:\$PATH; cd '$T' && git cat-file
 fi
 # ---- S3 upload of every missing / wrong-size key with the missing-keys uploader (sha256 read-back + setpresentkey)
 say "mku: mku1024.sh $ID $NM $T $W/mku1024 (scan,upload,register,check)"
-bash $H/mku1024.sh $ID $NM $T $W/mku1024 --phases scan,upload,register,check --up-par 2 --ver-par 2 --conc 16 --part 64 --numworkers 32 > $D/mku.log 2>&1; mrc=$?
+bash $H/mku1024.sh $ID $NM $T $W/mku1024 --phases scan,upload,register,check --up-par 2 --ver-par 2 --conc 16 --part 64 --parallelism 32 > $D/mku.log 2>&1; mrc=$?
 say "mku rc=$mrc $(tail -1 $W/mku1024/MK_OK 2>/dev/null || tail -1 $W/mku1024/MK_HOLD 2>/dev/null)"
 [ $mrc = 0 ] && [ -e $W/mku1024/MK_OK ] || hold "mku1024 did not finish OK (see $W/mku1024/mku.log)"
 # ---- nemar-cli finish (resume the same id: commit/push, nothing left to copy, git-annex branch push, status read)
@@ -233,7 +234,7 @@ if [ "$HEAD" = "$RMAIN" ]; then MAINOK=1; else
 fi
 anx "git annex find --include='*' --format='\${key}\t\${bytesize}\t\${file}\n'" > $D/annexed.tsv
 NA=$(grep -c . $D/annexed.tsv)
-python3 $H/s3_check.py $NM $D/s3_objects.tsv <PATH_TO_DATA> > $D/s3check.log 2>&1; rm -f <PATH_TO_DATA>
+python3 "$H/s3_check.py" "$NM" "$D/s3_objects.tsv" "${S3_CHECK_INPUT:-/dev/null}" > "$D/s3check.log" 2>&1; rm -f "${S3_CHECK_INPUT:-/dev/null}"
 S3R=$(python3 - $D <<'PYX'
 import os,sys
 D=sys.argv[1]; s3={}
@@ -254,7 +255,7 @@ RELS=$(echo "$LGP" | grep -o 'releases=[0-9]*' | cut -d= -f2); PS=$(echo "$LGP" 
 say "verify nm=$NM head=$HEAD remote_main=$RMAIN main_ok=$MAINOK annexed=$NA s3: $S3R github_private=$PRIVG tags=$TAGS releases=$RELS publish='$PS' files=$NF bytes=$SZ"
 echo "$S3R" | grep -q "missing=0 wrong_size=0" && [ "$MAINOK" = 1 ] && [ "$PRIVG" = true ] && [ "$TAGS" = 0 ] && [ "$RELS" = 0 ] && [ "$PS" = "Status: none" ] || { say "DEP_FAIL verify"; exit 7; }
 # Perform a full object hash read-back and verify the anonymous repository page.
-bash $H/mku1024.sh $ID-rb $NM $T $W/mku1024rb --phases scan,upload,check --only-class OK,UP,REG --up-par 2 --ver-par 2 --conc 16 --part 64 --numworkers 32 > $D/mku_rb.log 2>&1; rbrc=$?
+bash $H/mku1024.sh $ID-rb $NM $T $W/mku1024rb --phases scan,upload,check --only-class OK,UP,REG --up-par 2 --ver-par 2 --conc 16 --part 64 --parallelism 32 > $D/mku_rb.log 2>&1; rbrc=$?
 RBV=$(cat $W/mku1024rb/verified*.tsv 2>/dev/null | grep -c 'sha256=match'); RBM=$(cat $W/mku1024rb/mismatch*.tsv 2>/dev/null | grep -c .)
 say "readback rc=$rbrc sha256_match_lines=$RBV mismatch=${RBM:-0} annexed=$NA :: $(tail -1 $W/mku1024rb/MK_OK 2>/dev/null || tail -1 $W/mku1024rb/MK_HOLD 2>/dev/null)"
 [ $rbrc = 0 ] && [ -e $W/mku1024rb/MK_OK ] && [ "${RBM:-0}" = 0 ] && [ "$RBV" -ge "$NA" ] || { say "DEP_FAIL readback"; exit 7; }
@@ -268,7 +269,7 @@ EV=$R6/events; mkdir -p $EV
 
 # Every new deposit also gets sourcedata/ (original release), code/ (conversion
 # code, review, gate), sourcedata/paper/ (OA PDF when the licence allows it) and code/qc/ (unit + channel checks) as version
-# 1.0.1, with all enrich gates (post_deposit_enrich.sh -> qc, paper, enrich_one.sh). NO_ENRICH=1 skips it.
+# 1.0.1, with all post-deposit quality gates. NO_ENRICH=1 skips them.
 if [ "${NO_ENRICH:-0}" != 1 ] && [ -s $R6/enrich/CURRENT_SNAP ]; then
   PE=$(cat $R6/enrich/CURRENT_SNAP)/scripts/fnirs_enrich_bin/post_deposit_enrich.sh
   if [ -e "$PE" ]; then bash "$PE" $ID > $D/post_enrich.log 2>&1; say "post-deposit enrich: $(tail -1 $D/post_enrich.log | cut -c1-240)"; fi

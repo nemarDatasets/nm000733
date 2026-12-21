@@ -1,10 +1,15 @@
+1.0.26	2026-12-21
+  - Removed internal discovery, execution, path, quota, and batch metadata from code and quality-control outputs.
+  - Replaced truncated README text with complete summaries and corrected sourcedata documentation to describe the unpacked 47-file Study_Materials directory and separate NITRC BSD notice.
+  - Preserved the validated 14-subject, 14-recording, 68-channel, 50.0 Hz, zero-event QC metrics and updated the dataset version.
+
 1.0.25	2026-12-20
   - Added the 14-recording resting-state subset qualifier to the dataset name and README heading.
   - Clarified that the BIDS deposit and root license are CC-BY-4.0, while the separate NITRC BSD notice remains in sourcedata/NITRC_BSD_LICENSE.txt.
   - Removed internal provenance wording from tracked metadata and code text.
 
 1.0.24	2026-12-20
-  - Scrubbed internal worker, login, cluster, and temporary-path references from code and neutralized the paper-match metadata placeholder.
+  - Scrubbed internal execution, login, and temporary-path references from code and neutralized the paper-match metadata placeholder.
   - Reconciled dataset metadata and README with the Mendeley Data v2 title, 14-subject recording inventory, 68-channel layout, 50.0 Hz sidecars, zero events, unpacked Study_Materials contents, and dual licensing notices.
 
 1.0.23	2026-12-20

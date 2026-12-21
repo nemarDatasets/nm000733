@@ -23,14 +23,12 @@
     {
       "Name": "fnirs_bids converter",
       "Version": "911207ec88",
-      "CodeURL": "https://github.com/nemarDatasets/nm000733/tree/main/code",
       "Description": "Conversion of the public release to BIDS-NIRS"
     }
   ],
   "SourceDatasets": [
     {
-      "DOI": "10.17632/8h3693r3rc.2",
-      "URL": "https://data.mendeley.com/datasets/8h3693r3rc/2",
+      "Name": "Mendeley Data v2 study-materials package",
       "Version": "2"
     }
   ],
@@ -42,5 +40,5 @@
     "Facebook",
     "Foundation for the National Institutes of Health"
   ],
-  "Version": "1.0.25"
+  "Version": "1.0.26"
 }

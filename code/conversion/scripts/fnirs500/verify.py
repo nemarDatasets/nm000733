@@ -507,8 +507,8 @@ def L_sciencedb(c):
             'share_status': share, 'can_view': can_view}
 
 
-def L_nemar(land):
-    """NEMAR dataset files from the nemarDatasets GitHub tree at the DOI's version tag (?v=v1.0.2), not HEAD: data.nemar.org
+def L_public(land):
+    """Public dataset files from the repository tree at the DOI's version tag, not HEAD.
     serves /<id>/<version>/<path>, and HEAD sizes belong to later versions (size-mismatch loop, debug 2026-11-04 N1)."""
     nm = re.search(r'(nm\d{6}|on\d{6})', land)
     if not nm:
@@ -517,9 +517,9 @@ def L_nemar(land):
     ref = v.group(1) if v else 'HEAD'
     st, j, d = jget(f'https://api.github.com/repos/nemarDatasets/{nm.group(1)}/git/trees/{ref}?recursive=1', interval=65.0)
     if st == 200 and isinstance(j, dict):
-        return {'status': 200, 'nemar_id': nm.group(1), 'nemar_ref': ref, 'access': 'open',
+        return {'status': 200, 'dataset_id': nm.group(1), 'dataset_ref': ref, 'access': 'open',
                 'files': [{'name': x['path'], 'size': x.get('size')} for x in j.get('tree') or [] if x.get('type') == 'blob']}
-    return {'status': st, 'nemar_id': nm.group(1), 'nemar_ref': ref, 'error': 'nemar github ' + str(st)}
+    return {'status': st, 'dataset_id': nm.group(1), 'dataset_ref': ref, 'error': 'public repository ' + str(st)}
 
 
 def L_doi(c):
@@ -552,7 +552,7 @@ def L_doi(c):
     if 'physionet.org' in host:
         return {**out, **L_physionet({'cid': 'physionet:x', 'landing': land})}
     if 'nemar.org' in host:
-        r = L_nemar(land)
+        r = L_public(land)
         if r:
             return {**out, **r}
     if 'ieee-dataport.org' in host:
