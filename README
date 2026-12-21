@@ -8,6 +8,8 @@ NEMAR BIDS-NIRS deposit containing 14 subjects and 14 continuous-wave SNIRF reco
 
 Code and data to reproduce the analyses in "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise." The bundle contains three fully commented R scripts and the fourteen resting-state fNIRS recordings used in the paper.
 
+Note: the repository description above mentions three R scripts; the Version 2 package contains seven (`Study_Materials/code/01_simulation_latency_snr.R` to `07_worked_example.R`), all retained under `sourcedata/mendeley_8h3693r3rc/`.
+
 
 ## Citation and contact
 
