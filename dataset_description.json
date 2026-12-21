@@ -29,6 +29,8 @@
   "SourceDatasets": [
     {
       "Name": "Mendeley Data v2 study-materials package",
+      "DOI": "doi:10.17632/8h3693r3rc.2",
+      "URL": "https://data.mendeley.com/datasets/8h3693r3rc/2",
       "Version": "2"
     }
   ],
