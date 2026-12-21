@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)",
-  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (1.17 h total, 68 channels, 50 Hz, TechEn CW6) originally released by von Lühmann et al. (2020) and redistributed in a Mendeley Data package supporting a phase-restricted wavelet method for detecting event-related fNIRS responses. The recordings serve as realistic physiological noise for evaluating calibrated and latency-robust detection. No event markers are included; the deposit also provides automated quality-control derivatives.",
-  "methods_description": "Fourteen resting-state continuous-wave fNIRS recordings were acquired with a TechEn CW6 system at 50 Hz, with 34 source-detector pairs at two wavelengths (68 channels). The original SNIRF files were converted to BIDS-NIRS with all raw signal samples preserved, and measurement dates were coarsened to the year.",
+  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (68 channels, 50 Hz, about 1.17 h in total) used in a study of phase-restricted wavelet detection of event-related fNIRS responses. The recordings come from the open-access NITRC resting-state dataset of von Lühmann et al. (2020) and were redistributed in a Mendeley Data study-materials package. The dataset supports calibrated, latency-robust detection of hemodynamic responses under physiological noise. It contains no event markers.",
+  "methods_description": "Fourteen participants were recorded at rest with a TechEn CW6 continuous-wave fNIRS system. Each recording has 34 source-detector pairs at 2 wavelengths (68 channels) sampled at 50 Hz. The original SNIRF files were converted to BIDS-NIRS with all raw signal samples preserved. The measurement date was coarsened to the year, and an automated quality-control summary was generated.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -22,7 +22,7 @@
       "term": "resting state"
     },
     {
-      "term": "wavelet detection"
+      "term": "wavelet analysis"
     },
     {
       "term": "hemodynamic response"
@@ -48,7 +48,7 @@
     {
       "identifier": "10.3389/fnins.2020.579353",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
     },
     {
       "identifier": "https://github.com/nemarDatasets/nm000733",
@@ -94,5 +94,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "865cf29b6027acfd850a0e1ab67423adc0bffa68743e940497a417a77937fc08"
+  "source_hash": "bf1053435734414dff76f7e2b5ae3ed3d0dc97dbb2620c95dc57375606108118"
 }
