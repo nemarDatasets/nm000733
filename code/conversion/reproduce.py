@@ -1,4 +1,4 @@
-"""Run nemar_bids.convert with the bundled census inputs and sourcedata/ as the release root."""
+"""Run nemar_bids.convert with the bundled census inputs and a downloaded source release as the release root."""
 import argparse, json, os, sys
 ap = argparse.ArgumentParser()
 for k in ('--id', '--source', '--inputs', '--out', '--work', '--config', '--commit'):

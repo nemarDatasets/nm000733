@@ -1,3 +1,7 @@
+1.0.28	2026-12-25
+  - README: removed statements describing sourcedata/ (no longer part of this copy); the NITRC BSD notice is now reproduced in README.
+  - code/: run.sh takes a downloaded source package as input. No recording file changed.
+
 1.0.27	2026-12-21
   - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Neutralized remaining internal conversion, packaging, and deposit script comments, environment identifiers, and documentation notes under code/ for public release while preserving all scripts and dataset files.
