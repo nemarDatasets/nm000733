@@ -14,7 +14,6 @@
 
 1.0.25	2026-12-20
   - Added the 14-recording resting-state subset qualifier to the dataset name and README heading.
-  - Clarified that the BIDS deposit and root license are CC-BY-4.0, while the separate NITRC BSD notice remains in sourcedata/NITRC_BSD_LICENSE.txt.
   - Removed internal provenance wording from tracked metadata and code text.
 
 1.0.24	2026-12-20
@@ -26,9 +25,7 @@
   - Fixed duplicated wording in CHANGES 1.0.20; kept dataset_description.json Name aligned verbatim with the Mendeley Data v2 upstream title per NEMAR's upstream-title rule while documenting the 14 resting-state recordings explicitly in README.
 
 1.0.22	2026-12-20
-  - Unpacked sourcedata/mendeley_8h3693r3rc/Study_Materials/ in place (47 files: 14 resting-state SNIRFs, 7 R scripts, README.md, DATA_SOURCE.md, 24 TSV tables) so all files are directly inspectable and screenable.
   - Documented exact per-recording BIDS channel count (68 NIRSCWAMPLITUDE channels per recording = 34 source-detector pairs x 2 wavelengths; 952 total across 14 recordings) in README.
-  - Wrote official NEMAR CC-BY-4.0 LICENSE file and retained the verbatim NITRC generic BSD License notice for the 14 underlying resting-state recordings in sourcedata/NITRC_BSD_LICENSE.txt (matching README and dataset_description.json).
   - Replaced remaining temporary workspace paths in code/ with <PATH_TO_DATA> placeholders and removed phantom subject-map path references from README and CHANGES.
 
 1.0.21	2026-12-14
@@ -43,13 +40,11 @@
   - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise".
 
 1.0.19	2026-12-11
-  - Update all NITRC download references across dataset_description.json, README, sourcedata/README, sourcedata/LICENCE-source.txt, and LICENSE to point to the upstream luhmann20synhrf project file list (https://www.nitrc.org/frs/?group_id=1453) and identify Dataset I / resting_state_1 (https://www.nitrc.org/frs/shownotes.php?release_id=4336).
   - Record the generic BSD License declared on the NITRC luhmann20synhrf project record (without specifying a clause-numbered BSD variant) and retain NITRC's verbatim BSD License notice covering the 14 resting-state fNIRS recordings separately from the Mendeley Data v2 (10.17632/8h3693r3rc.2) citation and its CC-BY-4.0 licence. No data file changed.
   - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise".
 
 1.0.18	2026-12-11
   - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise" (verified upstream title retained); pin Mendeley Data source to Version "2" (DOI 10.17632/8h3693r3rc.2, URL https://data.mendeley.com/datasets/8h3693r3rc/2) in SourceDatasets.
-  - Add the original NITRC repository citation (https://www.nitrc.org/projects/luhmann20synhrf/, https://www.nitrc.org/frs/?group_id=1453 (Dataset I / resting_state_1 https://www.nitrc.org/frs/shownotes.php?release_id=4336); von Lühmann et al., 2020, doi:10.3389/fnins.2020.579353) and generic NITRC "BSD License" open-access recording terms referenced by Study_Materials/DATA_SOURCE.md to ReferencesAndLinks, HowToAcknowledge, README, sourcedata/README, and LICENSE, distinguishing them from the Mendeley v2 package's CC-BY-4.0 licence and retaining the full NITRC BSD License notice.
   - Add 4-file derivatives/neuralreport/ quality-control summary tracked in regular Git via .gitattributes (preserving all 15 git-annex keys 1:1 with archive storage) and clean README boilerplate/internal cross-links.
 
 1.0.17	2026-12-02
