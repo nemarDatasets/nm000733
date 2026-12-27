@@ -2,16 +2,16 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise",
-  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (TechEn CW6, 50 Hz, 34 source-detector pairs at two wavelengths, about 1.17 hours in total) with no event markers. The recordings were originally released by von Lühmann et al. (2020) on NITRC. They were redistributed in a Mendeley Data study-materials package supporting phase-restricted wavelet detection of event-related fNIRS responses under physiological noise.",
-  "methods_description": "Continuous-wave fNIRS was recorded with a TechEn CW6 system at 50 Hz, using 34 source-detector pairs at two wavelengths (68 channels) per recording. Participants were at rest. The original SNIRF files were converted to BIDS-NIRS with all raw signal samples preserved and measurement dates coarsened to year only.",
+  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (TechEn CW6, 68 channels, 50 Hz, about 1.17 h in total). The recordings come from the von L\u00fchmann et al. (2020) open-access NITRC dataset. They were redistributed in a Mendeley Data study-materials package for phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The deposit has no event markers, and all raw SNIRF signal samples are preserved.",
+  "methods_description": "Continuous-wave fNIRS was recorded with a TechEn CW6 system at 690 and 830 nm. Each recording has 34 source-detector pairs (68 channels) and was sampled at 50 Hz during rest. The SNIRF files were converted to BIDS-NIRS with the raw signal samples left unchanged and the measurement date coarsened to the year.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
-    "von Lühmann, Alexander": {},
+    "von L\u00fchmann, Alexander": {},
     "Li, Xinge": {},
     "Gilmore, Natalie": {},
     "Boas, David A.": {},
-    "Yücel, Meryem A.": {},
+    "Y\u00fccel, Meryem A.": {},
     "Sobeh, Aial": {}
   },
   "keywords": [
@@ -20,6 +20,12 @@
     },
     {
       "term": "resting state"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
       "term": "wavelet detection"
@@ -31,9 +37,7 @@
       "term": "physiological noise"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+      "term": "SNIRF"
     }
   ],
   "related_identifiers": [
@@ -90,5 +94,6 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "3d02eb0166862308ec6ae536d89e154b129e7ddea222a29e8e8c6d0ab38a52cb"
+  "source_hash": "b42decf85fd372f706d918746a47fe03185ae5f27291a9a656cc256f3ae39b11",
+  "name": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-participant continuous resting-state fNIRS subset)"
 }

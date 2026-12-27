@@ -1,3 +1,6 @@
+1.0.30	2026-12-27
+	- Updated dataset Name, .nemar/metadata.json name, and README H1 to upstream title with '(14-participant continuous resting-state fNIRS subset)' qualifier.
+	- Added explicit opening sentence in README clarifying this deposit holds only continuous resting-state fNIRS recordings from 14 participants with no events.
 1.0.29	2026-12-27
 	- Matched dataset Name and README H1 to upstream title.
 	- Rebuilt all 14 SNIRF files in w-mode HDF5 with 1985-01-01/00:00:00 placeholders (0 residual 2020-06-01 bytes) and updated README accordingly.
