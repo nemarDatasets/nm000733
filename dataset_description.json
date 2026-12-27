@@ -1,5 +1,5 @@
 {
-    "Name": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)",
+    "Name": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise",
     "BIDSVersion": "1.10.0",
     "DatasetType": "raw",
     "License": "CC-BY-4.0",
@@ -42,5 +42,5 @@
         "Facebook",
         "Foundation for the National Institutes of Health"
     ],
-    "Version": "1.0.28"
+    "Version": "1.0.29"
 }

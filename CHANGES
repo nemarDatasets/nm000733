@@ -1,3 +1,7 @@
+1.0.29	2026-12-27
+	- Matched dataset Name and README H1 to upstream title.
+	- Rebuilt all 14 SNIRF files in w-mode HDF5 with 1985-01-01/00:00:00 placeholders (0 residual 2020-06-01 bytes) and updated README accordingly.
+	- Stripped doi: prefix from SourceDatasets[0].DOI, removed pipeline debris and dangling README/CHANGES refs, and refreshed regular-Git derivatives/neuralreport.
 1.0.28	2026-12-25
   - README: removed statements describing sourcedata/ (no longer part of this copy); the NITRC BSD notice is now reproduced in README.
   - code/: run.sh takes a downloaded source package as input. No recording file changed.

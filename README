@@ -1,4 +1,4 @@
-# Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)
+# Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise
 
 [![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3389%2Ffnins.2020.579353-blue)](https://doi.org/10.3389/fnins.2020.579353)
 
@@ -61,7 +61,7 @@ Redistributed study-materials bundle (separate citation and licence): Sobeh, Aia
 
 ## Conversion
 
-- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged). Only /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate reduced to year-month-01 at conversion and later set to 1 January of the recording year (see CHANGES; set to unknown when the tag held no date), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.
+Each recording's `MeasurementDate` and `MeasurementTime` metadata tags are set to the anonymized placeholders `1985-01-01` and `00:00:00` via value-by-value `w`-mode HDF5 rebuild.
 - Subject labels: the 14 plain numeric participant codes of Dataset I (33, 34, 36, 37, 38, 39, 40, 41, 43, 44, 46, 47, 49, and 51) are preserved 1:1 as sub-33..sub-51 (no separate identity-mapping table is needed or bundled).
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
 - 14 of 14 converted files open with mne.io.read_raw_snirf (MNE-Python).
