@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)",
-  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (68 channels, 50 Hz, about 1.17 h in total) recorded with a TechEn CW6 system. The recordings come from the open-access NITRC resting-state dataset of von Lühmann et al. (2020) and were redistributed in a Mendeley Data package on phase-restricted wavelet detection of event-related fNIRS responses. The data support calibrated, latency-robust detection of hemodynamic responses under physiological noise. The dataset contains no event markers.",
-  "methods_description": "Continuous-wave fNIRS was recorded with a TechEn CW6 system at 50 Hz. Each recording has 34 source-detector pairs at two wavelengths (690 and 830 nm), giving 68 channels. All raw SNIRF signal samples were preserved in the BIDS-NIRS conversion, and the SNIRF measurement dates were coarsened to the year.",
+  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (68 channels, 50 Hz, about 1.17 h in total) recorded with a TechEn CW6 system. The recordings were originally released on NITRC by von Lühmann et al. (2020) and redistributed in a Mendeley Data study-materials package for phase-restricted wavelet detection of event-related fNIRS responses. They support evaluation of calibrated, latency-robust detection of hemodynamic responses under physiological noise.",
+  "methods_description": "Continuous-wave fNIRS recordings from 14 participants at rest, acquired with a TechEn CW6 device at 690 and 830 nm. Each recording has 34 source-detector pairs (68 channels) sampled at 50 Hz. Raw SNIRF signal samples are preserved, and the files are converted to BIDS-NIRS with no event markers.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -22,9 +22,6 @@
       "term": "resting state"
     },
     {
-      "term": "functional near-infrared spectroscopy"
-    },
-    {
       "term": "wavelet detection"
     },
     {
@@ -32,6 +29,11 @@
     },
     {
       "term": "physiological noise"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
       "term": "SNIRF"
@@ -91,5 +93,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "fa5d4a6bbc32bc85070653953d376d7542b4449da8c7b33f631f2024c4c643db"
+  "source_hash": "d2d375360329543f1ba1449c1124ccab557eb2e1b1b381ddabc696f31fa7320d"
 }
