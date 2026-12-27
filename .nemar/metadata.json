@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-participant continuous resting-state fNIRS subset)",
-  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (68 channels, 50 Hz, about 1.17 hours in total, no event markers) recorded with a TechEn CW6 system. The recordings were used in a study of phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The raw signals originate from the NITRC resting-state dataset of von Lühmann et al. (2020) and were redistributed in a Mendeley Data study-materials package.",
-  "methods_description": "Continuous-wave fNIRS was recorded with a TechEn CW6 system at 50 Hz, using 34 source-detector pairs at 2 wavelengths (68 channels) during resting state. The original SNIRF files were converted to BIDS-NIRS with all raw signal samples preserved and the measurement date coarsened.",
+  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (about 1.17 hours in total, 68 channels, 50 Hz, TechEn CW6) with no event markers. The recordings originate from the open-access NITRC resting-state dataset of von Lühmann et al. (2020). They were redistributed in a Mendeley Data study-materials package supporting phase-restricted wavelet detection of event-related fNIRS responses under physiological noise.",
+  "methods_description": "Continuous-wave fNIRS was recorded with a TechEn CW6 system at 50 Hz, using 34 source-detector pairs at two wavelengths (68 channels) per participant. Raw SNIRF signal samples were preserved and converted to BIDS-NIRS.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -22,18 +22,19 @@
       "term": "resting state"
     },
     {
+      "term": "near-infrared spectroscopy"
+    },
+    {
+      "term": "continuous-wave fNIRS"
+    },
+    {
+      "term": "BIDS-NIRS"
+    },
+    {
       "term": "wavelet detection"
     },
     {
-      "term": "hemodynamic response"
-    },
-    {
       "term": "physiological noise"
-    },
-    {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     }
   ],
   "related_identifiers": [
@@ -45,7 +46,7 @@
     {
       "identifier": "10.3389/fnins.2020.579353",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
     },
     {
       "identifier": "https://github.com/nemarDatasets/nm000733",
@@ -90,5 +91,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "8f99d2a214edc8d8ee856c298d2284fc4de9af4f0177e6cf05db11e7d9109d0a"
+  "source_hash": "48b8be48b824787c1cd1d35d2a40221836f788580b1ad2003c89704437ec9e5c"
 }
