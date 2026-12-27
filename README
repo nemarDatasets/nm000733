@@ -1,5 +1,8 @@
 # Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise
 
+This deposit contains only continuous resting-state fNIRS recordings from 14 participants with no events.
+
+
 [![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3389%2Ffnins.2020.579353-blue)](https://doi.org/10.3389/fnins.2020.579353)
 
 NEMAR BIDS-NIRS deposit containing 14 subjects and 14 continuous-wave SNIRF recordings (1.173 h total), with 68 channels per recording (34 source-detector pairs × 2 wavelengths), a verified sampling frequency of 50.0 Hz, 0 event markers, and 0 `*_events.tsv` tables. The source is the Mendeley Data Version 2 package "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise" (https://doi.org/10.17632/8h3693r3rc.2). All raw resting-state SNIRF signal samples originate from NITRC Dataset I / `resting_state_1` by von Lühmann et al., 2020, doi:10.3389/fnins.2020.579353. Please cite both the original NITRC dataset and the Mendeley Data v2 redistribution.
