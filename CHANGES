@@ -1,4 +1,5 @@
 1.0.30	2026-12-27
+	- README: corrected the description of the recording dates in the licence section; they are a fixed placeholder.
 	- Updated dataset Name, .nemar/metadata.json name, and README H1 to upstream title with '(14-participant continuous resting-state fNIRS subset)' qualifier.
 	- Added explicit opening sentence in README clarifying this deposit holds only continuous resting-state fNIRS recordings from 14 participants with no events.
 1.0.29	2026-12-27
