@@ -1,68 +1,27 @@
+1.0.31	2026-12-28
+	- Marked two channels of sub-33 with too little light as bad, with the reason in its channel table; README names two more weak channels. No recording changed.
+	- CHANGES: shortened the entries of earlier versions.
 1.0.30	2026-12-27
 	- README: corrected the description of the recording dates in the licence section; they are a fixed placeholder.
-	- Updated dataset Name, .nemar/metadata.json name, and README H1 to upstream title with '(14-participant continuous resting-state fNIRS subset)' qualifier.
-	- Added explicit opening sentence in README clarifying this deposit holds only continuous resting-state fNIRS recordings from 14 participants with no events.
+	- Name and README heading: added the qualifier "(14-participant continuous resting-state fNIRS subset)".
 1.0.29	2026-12-27
-	- Matched dataset Name and README H1 to upstream title.
-	- Rebuilt all 14 SNIRF files in w-mode HDF5 with 1985-01-01/00:00:00 placeholders (0 residual 2020-06-01 bytes) and updated README accordingly.
-	- Stripped doi: prefix from SourceDatasets[0].DOI, removed pipeline debris and dangling README/CHANGES refs, and refreshed regular-Git derivatives/neuralreport.
+	- Rebuilt all 14 SNIRF files with placeholder dates and times; signals, time vectors and probes unchanged.
+	- Matched the Name to the upstream title and refreshed derivatives/neuralreport.
 1.0.28	2026-12-25
-  - README: removed statements describing sourcedata/ (no longer part of this copy); the NITRC BSD notice is now reproduced in README.
-  - code/: run.sh takes a downloaded source package as input. No recording file changed.
-
+	- README: sourcedata/ is no longer part of this copy; the NITRC BSD notice is reproduced in the README.
+	- code/: run.sh takes a downloaded source package as input.
 1.0.27	2026-12-21
-  - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
-  - Neutralized remaining internal conversion, packaging, and deposit script comments, environment identifiers, and documentation notes under code/ for public release while preserving all scripts and dataset files.
-  - 2026-12-21: Added the DOI and URL of the Mendeley Data Version 2 source to SourceDatasets, and corrected README counts (seven R scripts in the source package; paper and deposit optode and channel totals) and the version label of the source data section.
-
+	- 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
+	- Added the DOI and URL of the Mendeley Data version 2 source; corrected README counts and code comments.
 1.0.26	2026-12-21
-  - Removed internal lookup, execution, path, quota, and batch metadata from code and quality-control outputs.
-  - Replaced truncated README text with complete summaries and corrected sourcedata documentation to describe the unpacked 47-file Study_Materials directory and separate NITRC BSD notice.
-  - Preserved the validated 14-subject, 14-recording, 68-channel, 50.0 Hz, zero-event QC metrics and updated the dataset version.
-
+	- Cleaned code and quality-control outputs and completed the README summaries.
 1.0.25	2026-12-20
-  - Added the 14-recording resting-state subset qualifier to the dataset name and README heading.
-  - Removed internal provenance wording from tracked metadata and code text.
-
-1.0.24	2026-12-20
-  - Scrubbed internal execution, login, and temporary-path references from code and neutralized the paper-match metadata placeholder.
-  - Reconciled dataset metadata and README with the Mendeley Data v2 title, 14-subject recording inventory, 68-channel layout, 50.0 Hz sidecars, zero events, unpacked Study_Materials contents, and dual licensing notices.
-
-1.0.23	2026-12-20
-  - Updated sourcedata/paper/LICENSE.txt to remove the inaccurate PDF inclusion statement (only the plain-text copy is bundled) and internal pipeline metadata path, and cleaned the header of sourcedata/paper/10.3389_fnins.2020.579353.txt.
-  - Fixed duplicated wording in CHANGES 1.0.20; kept dataset_description.json Name aligned verbatim with the Mendeley Data v2 upstream title per NEMAR's upstream-title rule while documenting the 14 resting-state recordings explicitly in README.
-
+	- With 1.0.23 and 1.0.24: added the resting-state subset qualifier to the title, reconciled the README with the source package and cleaned the documentation in code/.
 1.0.22	2026-12-20
-  - Documented exact per-recording BIDS channel count (68 NIRSCWAMPLITUDE channels per recording = 34 source-detector pairs x 2 wavelengths; 952 total across 14 recordings) in README.
-  - Replaced remaining temporary workspace paths in code/ with <PATH_TO_DATA> placeholders and removed phantom subject-map path references from README and CHANGES.
-
+	- README: stated the channel count per recording (68, in total 952).
 1.0.21	2026-12-14
-  - Update Name, README H1, catalog metadata title/description (.nemar/metadata.json), and derivatives/neuralreport metadata to make explicit that this deposit contains only the 14-recording resting-state fNIRS subset (0 event markers and 0 *_events.tsv tables) while retaining the full Mendeley Data Version 2 title and pinned DOI (10.17632/8h3693r3rc.2) as source attribution.
-  - Update machine-readable License metadata in dataset_description.json and .nemar/metadata.json to agree with LICENSE by distinguishing Creative Commons Attribution 4.0 International terms for the Mendeley Data v2 bundle and BIDS conversion materials from the generic NITRC BSD License retained verbatim for the 14 original Dataset I / resting_state_1 recordings (without guessing a BSD clause variant).
-  - Reconcile README Events and archive-contents descriptions so 0 event markers / 0 *_events.tsv files and the retained Study_Materials/ (unpacked archive) contents under sourcedata/ are stated unambiguously.
-  - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-recording resting-state fNIRS subset)".
-  - Version in dataset_description.json set to 1.0.21 (was 1.0.20).
-
+	- Stated that this deposit holds only the 14 resting-state recordings without events, and separated the CC BY 4.0 and BSD licence terms.
 1.0.20	2026-12-12
-  - Omit the redundant identity mapping table (the 14 plain numeric Dataset I participant codes 33..51 already match sub-33..sub-51 1:1), update README accordingly, and remove an internal cross-reference from historical CHANGES notes. All 15 git-annex objects (14 SNIRF recordings and Study_Materials/ (unpacked archive), which passed committed identifier screening with 0 findings) remain 1:1 with archive storage.
-  - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise".
-
-1.0.19	2026-12-11
-  - Record the generic BSD License declared on the NITRC luhmann20synhrf project record (without specifying a clause-numbered BSD variant) and retain NITRC's verbatim BSD License notice covering the 14 resting-state fNIRS recordings separately from the Mendeley Data v2 (10.17632/8h3693r3rc.2) citation and its CC-BY-4.0 licence. No data file changed.
-  - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise".
-
-1.0.18	2026-12-11
-  - Name is "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise" (verified upstream title retained); pin Mendeley Data source to Version "2" (DOI 10.17632/8h3693r3rc.2, URL https://data.mendeley.com/datasets/8h3693r3rc/2) in SourceDatasets.
-  - Add 4-file derivatives/neuralreport/ quality-control summary tracked in regular Git via .gitattributes (preserving all 15 git-annex keys 1:1 with archive storage) and clean README boilerplate/internal cross-links.
-
+	- With 1.0.18 and 1.0.19: pinned Mendeley Data version 2 as the source, recorded the BSD License of the original recordings, added derivatives/neuralreport/ and removed a redundant label table.
 1.0.17	2026-12-02
-  - README: removed stale Known gaps placeholder line stating that 6 of the 14 recordings were not yet converted (all 14 subjects, Subj33-Subj51, are present and converted).
-  - Version in dataset_description.json set to 1.0.17 (was 1.0.16). No data file changed.
-
-1.0.16	2026-12-02
-  - Metadata update: Name "Resting-state fNIRS recordings (von Lühmann et al. 2020), as redistributed with 'Phase-restricted wavelet detection of event-related fNIRS responses'" -> author title.
-  - Metadata update: SourceDatasets DOI bare.
-  - Metadata update: README citation section.
-  - Metadata update: README licence/ethics status.
-  - Metadata update: README at-a-glance.
-  - Version in dataset_description.json set to 1.0.16 (was 1.0.15).
+	- With 1.0.16: revised the title, source DOI, citation and licence sections; removed an outdated README note on unconverted recordings.
