@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-participant continuous resting-state fNIRS subset)",
-  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (about 1.17 hours in total, 68 channels, 50 Hz, TechEn CW6) with no event markers. The recordings originate from the open-access NITRC resting-state dataset of von Lühmann et al. (2020). They were redistributed in a Mendeley Data study-materials package supporting phase-restricted wavelet detection of event-related fNIRS responses under physiological noise.",
-  "methods_description": "Continuous-wave fNIRS was recorded with a TechEn CW6 system at 50 Hz, using 34 source-detector pairs at two wavelengths (68 channels) per participant. Raw SNIRF signal samples were preserved and converted to BIDS-NIRS.",
+  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (TechEn CW6, 50 Hz, 68 channels, about 1.17 hours in total) with no event markers. The recordings come from the open-access NITRC resting-state dataset of von Lühmann et al. (2020) and were redistributed in a Mendeley Data study-materials package on phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The data support calibration and evaluation of latency-robust response detection methods.",
+  "methods_description": "Continuous-wave fNIRS recorded with a TechEn CW6 system at 50 Hz, with 34 source-detector pairs at 2 wavelengths (68 channels) per participant. Original SNIRF signal samples were preserved and converted to BIDS-NIRS, with an automated quality-control summary generated across all recordings.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -22,19 +22,21 @@
       "term": "resting state"
     },
     {
-      "term": "near-infrared spectroscopy"
-    },
-    {
-      "term": "continuous-wave fNIRS"
-    },
-    {
-      "term": "BIDS-NIRS"
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
       "term": "wavelet detection"
     },
     {
+      "term": "hemodynamic response"
+    },
+    {
       "term": "physiological noise"
+    },
+    {
+      "term": "SNIRF"
     }
   ],
   "related_identifiers": [
@@ -46,7 +48,7 @@
     {
       "identifier": "10.3389/fnins.2020.579353",
       "identifier_type": "DOI",
-      "relation_type": "IsDescribedBy"
+      "relation_type": "References"
     },
     {
       "identifier": "https://github.com/nemarDatasets/nm000733",
@@ -78,7 +80,7 @@
     "nirs"
   ],
   "sizes": [
-    "686 MB (46 files)"
+    "374 MB (18 files)"
   ],
   "formats": [
     ".html",
@@ -91,5 +93,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "48b8be48b824787c1cd1d35d2a40221836f788580b1ad2003c89704437ec9e5c"
+  "source_hash": "8dae32ac4b9ee84a3732f2dd0d24d540b9313e74949e02aea0ef981441809dc3"
 }
