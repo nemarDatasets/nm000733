@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Phase-restricted wavelet detection of event-related fNIRS responses: calibrated and latency-robust detection under physiological noise (14-participant continuous resting-state fNIRS subset)",
-  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (TechEn CW6, 50 Hz, 68 channels, about 1.17 hours in total) with no event markers. The recordings come from the open-access NITRC resting-state dataset of von Lühmann et al. (2020) and were redistributed in a Mendeley Data study-materials package on phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The data support calibration and evaluation of latency-robust response detection methods.",
-  "methods_description": "Continuous-wave fNIRS recorded with a TechEn CW6 system at 50 Hz, with 34 source-detector pairs at 2 wavelengths (68 channels) per participant. Original SNIRF signal samples were preserved and converted to BIDS-NIRS, with an automated quality-control summary generated across all recordings.",
+  "description": "A BIDS-NIRS conversion of 14 continuous-wave resting-state fNIRS recordings (68 channels, 50 Hz, about 1.17 h in total, no event markers). The recordings were originally collected by von Lühmann et al. (2020) and redistributed in the Mendeley Data package supporting a study of phase-restricted wavelet detection of event-related fNIRS responses under physiological noise. The data were recorded with a TechEn CW6 system and are suited to evaluating fNIRS detection methods.",
+  "methods_description": "Continuous-wave fNIRS recordings acquired with a TechEn CW6 device at 50 Hz, with 34 source-detector pairs at two wavelengths (68 channels). Recordings are stored as SNIRF files with all raw signal samples preserved, and the conversion to BIDS-NIRS added sidecar files and a quality-control summary.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -34,9 +34,6 @@
     },
     {
       "term": "physiological noise"
-    },
-    {
-      "term": "SNIRF"
     }
   ],
   "related_identifiers": [
@@ -80,7 +77,7 @@
     "nirs"
   ],
   "sizes": [
-    "374 MB (18 files)"
+    "141 MB (15 files)"
   ],
   "formats": [
     ".html",
@@ -93,5 +90,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "8dae32ac4b9ee84a3732f2dd0d24d540b9313e74949e02aea0ef981441809dc3"
+  "source_hash": "97948ef3b2cf47c8a758d21719e78ddd4035d6698b4157803ab8905ca195e956"
 }
